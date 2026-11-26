@@ -89,9 +89,7 @@
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="." title="econpy" class="md-header__button md-logo" aria-label="econpy" data-md-component="logo">
-      
-  <img src="assets/econpy.svg" alt="logo">
-
+      <span class="docs-wordmark">econpy</span>
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
@@ -226,9 +224,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="." title="econpy" class="md-nav__button md-logo" aria-label="econpy" data-md-component="logo">
-      
-  <img src="assets/econpy.svg" alt="logo">
-
+      <span class="docs-wordmark">econpy</span>
     </a>
     econpy
   </label>
@@ -972,53 +968,37 @@
   
 
 
-<h1 id="economic-data-in-python">Economic data in Python<a class="headerlink" href="#economic-data-in-python" title="Permanent link">&para;</a></h1>
-<p>econpy is a collection of six Python packages for official economic data.
+<h1 class="docs-display" id="economic-data-in-python">Economic data in Python<a class="headerlink" href="#economic-data-in-python" title="Permanent link">&para;</a></h1>
+<p class="docs-intro">econpy is a collection of six Python packages for official economic data.
 Fetch a time series, open a country panel, or work with Mexican survey
 records, census tables, employment aggregates, and consumer prices.</p>
 <h2 id="install-your-first-package">Install your first package<a class="headerlink" href="#install-your-first-package" title="Permanent link">&para;</a></h2>
 <p>Each package installs separately and requires Python 3.11 or newer.
 From your own project directory, install Penn World Table support with <code>uv</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'pwtpy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=pwtpy'</span>
+<div class="docs-command">
+<div class="highlight"><span class="filename">Penn World Table · uv</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'pwtpy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=pwtpy'</span>
 </code></pre></div>
+</div>
 <p>The documentation is public. To install a package, you need access to the
 private GitHub repository. See <a href="install/">Installation</a> for authentication,
 reproducible installs, and the <code>pip</code> alternative.</p>
 <h2 id="find-a-package">Find a package<a class="headerlink" href="#find-a-package" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Package</th>
-<th>Data source</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="inegipy/"><code>inegipy</code></a></td>
-<td>INEGI Indicator Bank — Mexican activity and other indicators</td>
-</tr>
-<tr>
-<td><a href="banxicopy/"><code>banxicopy</code></a></td>
-<td>Banco de México (SIE) — exchange rates and monetary series</td>
-</tr>
-<tr>
-<td><a href="fredpy/"><code>fredpy</code></a></td>
-<td>FRED — economic time series with real-time dates</td>
-</tr>
-<tr>
-<td><a href="wdipy/"><code>wdipy</code></a></td>
-<td>World Bank (WDI) — development indicators by country</td>
-</tr>
-<tr>
-<td><a href="pwtpy/"><code>pwtpy</code></a></td>
-<td>Penn World Table 11.0 — output, inputs, and productivity</td>
-</tr>
-<tr>
-<td><a href="mxmicrodata/"><code>mxmicrodata</code></a></td>
-<td>INEGI, INSP, IMSS, and DOF — Mexican surveys, census data, jobs, and prices</td>
-</tr>
-</tbody>
-</table>
+<div class="docs-catalog">
+<ul>
+<li><a href="inegipy/"><code>inegipy</code></a>
+  INEGI Indicator Bank — Mexican activity and other indicators</li>
+<li><a href="banxicopy/"><code>banxicopy</code></a>
+  Banco de México (SIE) — exchange rates and monetary series</li>
+<li><a href="fredpy/"><code>fredpy</code></a>
+  FRED — economic time series with real-time dates</li>
+<li><a href="wdipy/"><code>wdipy</code></a>
+  World Bank (WDI) — development indicators by country</li>
+<li><a href="pwtpy/"><code>pwtpy</code></a>
+  Penn World Table 11.0 — output, inputs, and productivity</li>
+<li><a href="mxmicrodata/"><code>mxmicrodata</code></a>
+  INEGI, INSP, IMSS, and DOF — Mexican surveys, census data, jobs, and prices</li>
+</ul>
+</div>
 <h2 id="read-a-series">Read a series<a class="headerlink" href="#read-a-series" title="Permanent link">&para;</a></h2>
 <p>This example selects real GDP at constant national prices for Mexico from
 Penn World Table. It saves the original release file locally for reuse.</p>
