@@ -187,20 +187,54 @@
   font-weight: 750;
 }
 
-.md-nav--primary .md-nav__link--active {
-  margin-inline-start: -.35rem;
-  padding: .18rem .35rem;
-  border-radius: .16rem;
-  background: var(--docs-highlight);
-}
-
 .md-nav--secondary .md-nav__link--active {
   text-decoration: underline;
   text-underline-offset: .18em;
 }
 
-.md-nav--primary .md-nav__title[for="__drawer"] .md-logo {
+.docs-nav__drawer-bar,
+.docs-nav__contents,
+.docs-nav__source {
   display: none;
+}
+
+.docs-nav .md-nav__list {
+  padding: 0;
+}
+
+.docs-nav__body {
+  min-height: 0;
+}
+
+.docs-nav__group {
+  margin-block: .7rem .45rem;
+}
+
+.docs-nav__label,
+.docs-nav__link {
+  display: block;
+  padding: .23rem .45rem;
+}
+
+.docs-nav__label {
+  color: var(--md-default-fg-color--light);
+  font-weight: 750;
+}
+
+.docs-nav__link {
+  border-radius: .16rem;
+  color: var(--md-default-fg-color);
+}
+
+.docs-nav__link:hover {
+  background: var(--docs-surface);
+  color: var(--md-default-fg-color);
+}
+
+.docs-nav__link[aria-current="page"] {
+  background: var(--docs-highlight);
+  color: var(--docs-accent);
+  font-weight: 750;
 }
 
 .md-typeset pre > code,
@@ -315,6 +349,14 @@
 }
 
 @media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary {
+    visibility: hidden;
+  }
+
+  [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    visibility: visible;
+  }
+
   .md-header__button.md-logo {
     order: 1;
   }
@@ -325,6 +367,67 @@
 
   .md-header__title ~ * {
     order: 3;
+  }
+
+  .docs-nav__drawer-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: .8rem .35rem;
+    border-bottom: 1px solid var(--docs-rail);
+  }
+
+  .docs-nav__close {
+    display: grid;
+    width: 2.2rem;
+    min-height: 2.6rem;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .docs-nav__close:focus-visible {
+    outline-offset: -.2rem;
+  }
+
+  .docs-nav__body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .45rem .4rem .8rem;
+  }
+
+  .docs-nav__label,
+  .docs-nav__link {
+    padding-inline: .4rem;
+  }
+
+  .docs-nav__link,
+  .docs-nav__contents > summary {
+    align-content: center;
+    min-height: 2.2rem;
+    font-size: .75rem;
+  }
+
+  .docs-nav__contents,
+  .docs-nav__source {
+    display: block;
+    margin-block: .25rem;
+    border-block-end: 1px solid var(--docs-rail);
+  }
+
+  .docs-nav__contents > summary {
+    padding-inline: .4rem;
+    color: var(--md-default-fg-color--light);
+    font-weight: 750;
+    cursor: pointer;
+  }
+
+  .docs-nav__source {
+    margin-top: .65rem;
+    padding-inline: .4rem;
+    border-block-start: 1px solid var(--docs-rail);
+    border-block-end: 0;
+    color: var(--md-default-fg-color);
   }
 }
 
