@@ -501,6 +501,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Fetch historical vintages from ALFRED">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list-and-count-available-vintages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List and count available vintages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-two-vintages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare two vintages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#count-archived-values-for-one-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Count archived values for one observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -601,26 +640,48 @@ real-time date range. By default, <code>series()</code> fetches the current FRED
 Other examples include daily Treasury yields (<code>DGS10</code>), quarterly real GDP
 (<code>GDPC1</code>), and annual real GDP growth (<code>A191RL1A225NBEA</code>).</p>
 <h2 id="fetch-historical-vintages-from-alfred">Fetch historical vintages from ALFRED<a class="headerlink" href="#fetch-historical-vintages-from-alfred" title="Permanent link">&para;</a></h2>
-<p>Pass <code>vintage</code> to read the values that were available on a particular date.
-Use <code>vintages()</code> to discover the dates when ALFRED added or revised data for
-the series. An as-of date can be any date within the archive, including days
-without a new release.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">vintages</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-04-25"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-05-30"</span><span class="p">))</span>
+<h3 id="list-and-count-available-vintages">List and count available vintages<a class="headerlink" href="#list-and-count-available-vintages" title="Permanent link">&para;</a></h3>
+<p><code>vintages(series_id)</code> returns a sorted list of dates when ALFRED added or
+revised any observation in that series. Omit <code>start</code> and <code>end</code> for the
+full list, or use them to restrict the count to an inclusive range of
+<strong>vintage dates</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fredpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Compare two releases of the same GDP quarter.</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">quarter</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"start"</span><span class="p">:</span> <span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="s2">"2024-01-01"</span><span class="p">}</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">april</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="o">**</span><span class="n">quarter</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="s2">"2024-04-25"</span><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">may</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="o">**</span><span class="n">quarter</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="s2">"2024-05-30"</span><span class="p">)</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">april</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">may</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">dates</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">vintages</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Total vintage dates:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dates</span><span class="p">))</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">if</span> <span class="n">dates</span><span class="p">:</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"First and latest:"</span><span class="p">,</span> <span class="n">dates</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dates</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Five most recent:"</span><span class="p">,</span> <span class="n">dates</span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">:])</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">dates_2024</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">vintages</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-12-31"</span><span class="p">)</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Vintages in 2024:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dates_2024</span><span class="p">),</span> <span class="n">dates_2024</span><span class="p">)</span>
 </code></pre></div>
+<p>This counts change dates for the entire series. An individual quarter may
+have fewer archived values; use <code>revisions()</code> below to inspect that quarter.
+You can also browse the dates without an API key in ALFRED's
+<a href="https://alfred.stlouisfed.org/series/downloaddata?seid=GDPC1">Download Data form for GDPC1</a>
+under <strong>Select Vintage Dates When Data Were Revised</strong>.</p>
+<h3 id="compare-two-vintages">Compare two vintages<a class="headerlink" href="#compare-two-vintages" title="Permanent link">&para;</a></h3>
+<p>Pass <code>vintage</code> to read the values that were available on a particular date.
+An as-of date can be any date within the archive, including days without a
+new release.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Compare two releases of the same GDP quarter.</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">quarter</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"start"</span><span class="p">:</span> <span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="s2">"2024-01-01"</span><span class="p">}</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">april</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="o">**</span><span class="n">quarter</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="s2">"2024-04-25"</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">may</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="o">**</span><span class="n">quarter</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="s2">"2024-05-30"</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">april</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">may</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+</code></pre></div>
+<h3 id="count-archived-values-for-one-observation">Count archived values for one observation<a class="headerlink" href="#count-archived-values-for-one-observation" title="Permanent link">&para;</a></h3>
 <p>Use <code>revisions()</code> to get every archived version in one DataFrame. Its <code>start</code>
 and <code>end</code> select <strong>observation dates</strong>, and <code>realtime_start</code> and <code>realtime_end</code>
 select the <strong>window when a value was known</strong>. All dates use <code>YYYY-MM-DD</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">history</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">revisions</span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="s2">"GDPC1"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">realtime_start</span><span class="o">=</span><span class="s2">"2024-04-25"</span><span class="p">,</span> <span class="n">realtime_end</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">,</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">history</span><span class="p">[[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"realtime_start"</span><span class="p">,</span> <span class="s2">"realtime_end"</span><span class="p">]])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">history</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">revisions</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="s2">"GDPC1"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">realtime_start</span><span class="o">=</span><span class="s2">"2024-04-25"</span><span class="p">,</span> <span class="n">realtime_end</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Archived value intervals in this window:"</span><span class="p">,</span> <span class="n">history</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">history</span><span class="p">[[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"realtime_start"</span><span class="p">,</span> <span class="s2">"realtime_end"</span><span class="p">]])</span>
 </code></pre></div>
 <p>Omit the real-time bounds to fetch the full archive for the chosen
 observations. Each row represents one value and its inclusive validity

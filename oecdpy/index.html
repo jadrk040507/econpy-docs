@@ -475,6 +475,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Read short-term statistics by vintage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list-and-count-available-monthly-editions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List and count available monthly editions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-two-monthly-editions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare two monthly editions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -485,6 +513,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Compare Economic Outlook editions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list-and-count-available-outlook-editions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List and count available Outlook editions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fetch-selected-outlook-editions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fetch selected Outlook editions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -552,19 +608,41 @@ the inclusive bounds: to retrieve April, use <code>end="2024-04"</code> or
 <code>end="2024-04-30"</code>.</p>
 <h2 id="read-short-term-statistics-by-vintage">Read short-term statistics by vintage<a class="headerlink" href="#read-short-term-statistics-by-vintage" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_STES_REVISIONS%40DF_STES_REVISIONS&amp;df%5Bag%5D=OECD.SDD.STES">Short-term economic statistics revisions database</a>
-publishes historical observations by monthly edition. Here, two editions
-report different values for the same quarter of Mexican real GDP:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">gdp</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">revisions</span><span class="p">(</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="s2">"B1GQ_Q"</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">country</span><span class="o">=</span><span class="s2">"MEX"</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">,</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">unit</span><span class="o">=</span><span class="s2">"XDC"</span><span class="p">,</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">activity</span><span class="o">=</span><span class="s2">"_T"</span><span class="p">,</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">vintage</span><span class="o">=</span><span class="p">[</span><span class="s2">"2024-11"</span><span class="p">,</span> <span class="s2">"2024-12"</span><span class="p">],</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2024-Q2"</span><span class="p">,</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2024-Q2"</span><span class="p">,</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">gdp</span><span class="p">[[</span><span class="s2">"TIME_PERIOD"</span><span class="p">,</span> <span class="s2">"vintage"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"OBS_STATUS"</span><span class="p">]])</span>
+publishes historical observations by monthly edition.</p>
+<h3 id="list-and-count-available-monthly-editions">List and count available monthly editions<a class="headerlink" href="#list-and-count-available-monthly-editions" title="Permanent link">&para;</a></h3>
+<p>Omit <code>vintage</code> to get all published editions for your selection. Count unique
+edition codes, since a single edition can contain multiple observations.
+This example counts editions that report a numeric value for Mexico's
+2024 Q2 real GDP:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">oecdpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">history</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">revisions</span><span class="p">(</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="s2">"B1GQ_Q"</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"XDC"</span><span class="p">,</span> <span class="n">activity</span><span class="o">=</span><span class="s2">"_T"</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2024-Q2"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-Q2"</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">months</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">history</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">(),</span> <span class="s2">"vintage"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Editions with a value:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">months</span><span class="p">))</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Edition codes:"</span><span class="p">,</span> <span class="n">months</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">if</span> <span class="n">months</span><span class="p">:</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"First and latest:"</span><span class="p">,</span> <span class="n">months</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">months</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</code></pre></div>
+<p>The count depends on the measure, country, unit, activity, and observation
+period you select. <code>start</code> and <code>end</code> filter observation periods, so both
+are set to the same quarter here.</p>
+<h3 id="compare-two-monthly-editions">Compare two monthly editions<a class="headerlink" href="#compare-two-monthly-editions" title="Permanent link">&para;</a></h3>
+<p>Two editions report different values for the same quarter of Mexican real GDP:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">gdp</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">revisions</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"B1GQ_Q"</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">country</span><span class="o">=</span><span class="s2">"MEX"</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">unit</span><span class="o">=</span><span class="s2">"XDC"</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">activity</span><span class="o">=</span><span class="s2">"_T"</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">vintage</span><span class="o">=</span><span class="p">[</span><span class="s2">"2024-11"</span><span class="p">,</span> <span class="s2">"2024-12"</span><span class="p">],</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2024-Q2"</span><span class="p">,</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2024-Q2"</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="p">)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">gdp</span><span class="p">[[</span><span class="s2">"TIME_PERIOD"</span><span class="p">,</span> <span class="s2">"vintage"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"OBS_STATUS"</span><span class="p">]])</span>
 </code></pre></div>
 <p>Pass one edition, a list of editions, or omit <code>vintage</code> to fetch all
 available editions for the selection. Edition codes use <code>YYYYMM</code>; the
@@ -574,14 +652,23 @@ codes for that dimension. Coverage varies by measure, country, and edition.
 The edition identifies the publication month; the API does not supply an
 exact release date for each observation.</p>
 <h2 id="compare-economic-outlook-editions">Compare Economic Outlook editions<a class="headerlink" href="#compare-economic-outlook-editions" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">outlook_vintages</span><span class="p">())</span>  <span class="c1"># {edition number: versioned SDMX dataflow}</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">eo118</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">economic_outlook</span><span class="p">(</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="s2">"GDPV_ANNPCT"</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="mi">118</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2026"</span><span class="p">,</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">)</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">eo119</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">economic_outlook</span><span class="p">(</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="s2">"GDPV_ANNPCT"</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="mi">119</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2026"</span><span class="p">,</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">)</span>
+<h3 id="list-and-count-available-outlook-editions">List and count available Outlook editions<a class="headerlink" href="#list-and-count-available-outlook-editions" title="Permanent link">&para;</a></h3>
+<p><code>outlook_vintages()</code> returns a dictionary keyed by edition number. Count or
+list its keys to see which numbered editions the Data Explorer API offers:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">editions</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">outlook_vintages</span><span class="p">())</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Numbered editions in Data Explorer:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">editions</span><span class="p">))</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Edition numbers:"</span><span class="p">,</span> <span class="n">editions</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"First and latest:"</span><span class="p">,</span> <span class="n">editions</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">editions</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</code></pre></div>
+<p>This is a count of editions in the catalogue. Coverage for a particular
+country, measure, or period can differ by edition.</p>
+<h3 id="fetch-selected-outlook-editions">Fetch selected Outlook editions<a class="headerlink" href="#fetch-selected-outlook-editions" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">eo118</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">economic_outlook</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">"GDPV_ANNPCT"</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="mi">118</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2026"</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">eo119</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">economic_outlook</span><span class="p">(</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="s2">"GDPV_ANNPCT"</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="mi">119</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2026"</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">)</span>
 </code></pre></div>
 <p><code>vintage</code> is the numbered edition from the OECD catalogue. Omit it for the
 latest numbered edition available via the API. <code>frequency</code> defaults to
