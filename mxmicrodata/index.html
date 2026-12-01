@@ -238,6 +238,8 @@
           
             <li><a class="docs-nav__link" href="#install-from-github">Install from GitHub</a></li>
           
+            <li><a class="docs-nav__link" href="#choose-a-table">Choose a table</a></li>
+          
             <li><a class="docs-nav__link" href="#read-a-published-table">Read a published table</a></li>
           
             <li><a class="docs-nav__link" href="#census-tables-across-years">Census tables across years</a></li>
@@ -266,6 +268,14 @@
       <li>
         <a class="docs-nav__link" href="../install/">
           Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../data/">
+          Working with data
         </a>
       </li>
     
@@ -475,6 +485,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#choose-a-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose a table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#read-a-published-table" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -564,9 +585,10 @@
 
 
 <h1 id="mxmicrodata">mxmicrodata<a class="headerlink" href="#mxmicrodata" title="Permanent link">&para;</a></h1>
-<p>Read and harmonize public Mexican survey microdata from INEGI and INSP, and
-download population and economic census tables from INEGI. No API key is
-required. Survey records and census aggregates are separate products.</p>
+<p>Read public Mexican survey records, population and economic census
+aggregates, IMSS employment cells, and published consumer prices and
+indices. No provider API key is required; ENNViH uses locally obtained
+study files.</p>
 <h2 id="install-from-github">Install from GitHub<a class="headerlink" href="#install-from-github" title="Permanent link">&para;</a></h2>
 <p>Requires Python 3.11+ and access to this private repository.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/jadrk040507/econpy.git
@@ -586,6 +608,48 @@ the private repository:</p>
 </code></pre></div>
 <p>For historical INPC support, use <code>mxmicrodata[price-history]</code> in place of
 <code>mxmicrodata</code> before the <code>@</code>.</p>
+<h2 id="choose-a-table">Choose a table<a class="headerlink" href="#choose-a-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>I need…</th>
+<th>Use</th>
+<th>A row represents…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Published or harmonized survey responses</td>
+<td><a href="#read-a-published-table">Survey <code>Client</code></a></td>
+<td>A dwelling, household, person, questionnaire, or item, depending on the module</td>
+</tr>
+<tr>
+<td>Population counts by locality, municipality, state, urban AGEB, or block</td>
+<td><a href="#census-tables-across-years">Census <code>Client</code></a></td>
+<td>A published geographic aggregate for one year</td>
+</tr>
+<tr>
+<td>Establishment counts and economic measures</td>
+<td><a href="SAIC/">SAIC</a></td>
+<td>An official aggregate by geography, industry, and size stratum</td>
+</tr>
+<tr>
+<td>Follow-up survey records or interview status</td>
+<td><a href="PANELS/">ENOE, ENASEM, or ENNViH</a></td>
+<td>A roster, person-wave, or tracking record, depending on the study</td>
+</tr>
+<tr>
+<td>Monthly registered jobs or contribution wages</td>
+<td><a href="PANELS/#imss-published-monthly-asg-cells">IMSS ASG</a></td>
+<td>A published employment cell, or a group of cells you summarize</td>
+</tr>
+<tr>
+<td>Published product prices or the official CPI</td>
+<td><a href="INPC/">INPC</a></td>
+<td>A price by specification and period, or a separate index observation</td>
+</tr>
+</tbody>
+</table>
 <h2 id="read-a-published-table">Read a published table<a class="headerlink" href="#read-a-published-table" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
@@ -649,21 +713,34 @@ rest of the archive to disk.</p>
 <p><code>client.raw(...)</code> and the original survey <code>client.table(...)</code> return source
 strings, including leading zeros, blanks, and published special codes.
 See the <a href="MICRODATA/">microdata guide</a> for row units, dictionaries, weights,
-and limitations on linking records.</p>
+and limitations on linking records. Use the raw metadata fields <code>source_url</code>,
+<code>zip_member</code>, and <code>local_path</code> to identify what was read from which archive.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Client(*, download_dir=None, progress=False)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Client.table(survey, *, release, name, columns=None, path=None)
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Client.raw(survey, *, release, name, columns=None, path=None)
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Client.harmonized(survey, *, release, name, variables=None, path=None)
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>crosswalk(survey, *, name, release="all")
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>harmonize(frame, *, survey, release, name, variables=None)
+</code></pre></div>
+<p>Survey release codes are strings: <code>2026Q2</code> for ENOE, <code>2026-10</code> for ENCO,
+and <code>2024</code> for ENIGH or ENSANUT. <code>path=</code> expects an original ZIP for one
+release, even if the download contains several modules. Invalid selections
+raise <code>ValueError</code>; an unreadable source or failed harmonization raises
+<code>mxmicrodata.DataError</code>.</p>
 <h3 id="harmonized-survey-tables">Harmonized survey tables<a class="headerlink" href="#harmonized-survey-tables" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">crosswalk</span><span class="p">,</span> <span class="n">harmonize</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2025Q2"</span><span class="p">,</span> <span class="s2">"2026Q2"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"state_code"</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">,</span> <span class="s2">"employment_status"</span><span class="p">,</span> <span class="s2">"informal_main_job"</span><span class="p">],</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">households</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span><span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"concentradohogar"</span><span class="p">)</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">adults</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span><span class="s2">"ensanut"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2023"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"adultos"</span><span class="p">)</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">rules</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="s2">"enoe"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">)</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"poblacion"</span><span class="p">)</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="n">people</span> <span class="o">=</span> <span class="n">harmonize</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">survey</span><span class="o">=</span><span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"poblacion"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">crosswalk</span><span class="p">,</span> <span class="n">harmonize</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2025Q2"</span><span class="p">,</span> <span class="s2">"2026Q2"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"state_code"</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">,</span> <span class="s2">"employment_status"</span><span class="p">,</span> <span class="s2">"informal_main_job"</span><span class="p">],</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">households</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span><span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"concentradohogar"</span><span class="p">)</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">adults</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span><span class="s2">"ensanut"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2023"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"adultos"</span><span class="p">)</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">rules</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="s2">"enoe"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">)</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"poblacion"</span><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">people</span> <span class="o">=</span> <span class="n">harmonize</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">survey</span><span class="o">=</span><span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"poblacion"</span><span class="p">)</span>
 </code></pre></div>
 <p><code>harmonized()</code> takes one release, a list, or <code>"all"</code> and returns one module
 with a <code>release</code> column. It aligns verified fields and assigns documented
@@ -675,6 +752,17 @@ expenditure files. <code>crosswalk()</code> lists source codes, units, comparabi
 notes, and the official descriptors. The client does not join survey
 modules, create longitudinal identifiers, pool weights, or deflate amounts.
 For ENOE's separate longitudinal linkage, see the <a href="PANELS/">panel guide</a>.</p>
+<p>To find which releases have reviewed mappings for a table without
+downloading survey records, list and count <code>release</code> in its crosswalk:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">rules</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="s2">"enoe"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">releases</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rules</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Releases in the crosswalk:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">releases</span><span class="p">),</span> <span class="n">releases</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">rules</span><span class="p">[[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"source_codes"</span><span class="p">,</span> <span class="s2">"measure"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre></div>
+<p>This lists releases supported for that table and its reviewed fields.
+Check the official dictionary for source fields outside the crosswalk.
+After reading the data, <code>labor.groupby("release").size()</code> counts returned
+records rather than population totals.</p>
 <h2 id="census-tables-across-years">Census tables across years<a class="headerlink" href="#census-tables-across-years" title="Permanent link">&para;</a></h2>
 <p><code>mxmicrodata.census</code> reads published <strong>geographic aggregates</strong>, not census
 person records. It supports <a href="https://www.inegi.org.mx/app/scitel/Default?ev=9">ITER</a>
@@ -690,17 +778,17 @@ The client supports only the verified state-by-state SCITEL downloads for
 <a href="https://www.inegi.org.mx/app/scitel/Default?ev=7">2010</a> and 2020. It does
 not treat historical maps as census counts or substitute urban AGEBs for
 rural AGEBs.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.census</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">crosswalk</span><span class="p">,</span> <span class="n">harmonize</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">census</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/census"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">localities</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">2010</span><span class="p">,</span> <span class="mi">2020</span><span class="p">],</span> <span class="n">states</span><span class="o">=</span><span class="p">[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"09"</span><span class="p">])</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">areas</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"ageb"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">2020</span><span class="p">],</span> <span class="n">states</span><span class="o">=</span><span class="s2">"01"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"ageb"</span><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">blocks</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"ageb"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="mi">2020</span><span class="p">,</span> <span class="n">states</span><span class="o">=</span><span class="s2">"01"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"block"</span><span class="p">)</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">rules</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">2020</span><span class="p">])</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">source_codes</span> <span class="o">=</span> <span class="n">localities</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"source_variables"</span><span class="p">]</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="mi">1990</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"01"</span><span class="p">)</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">offline</span> <span class="o">=</span> <span class="n">harmonize</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="mi">1990</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.census</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">crosswalk</span><span class="p">,</span> <span class="n">harmonize</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">census</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/census"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">localities</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">2010</span><span class="p">,</span> <span class="mi">2020</span><span class="p">],</span> <span class="n">states</span><span class="o">=</span><span class="p">[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"09"</span><span class="p">])</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">areas</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"ageb"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">2020</span><span class="p">],</span> <span class="n">states</span><span class="o">=</span><span class="s2">"01"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"ageb"</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">blocks</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"ageb"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="mi">2020</span><span class="p">,</span> <span class="n">states</span><span class="o">=</span><span class="s2">"01"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"block"</span><span class="p">)</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">rules</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">2020</span><span class="p">])</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">source_codes</span> <span class="o">=</span> <span class="n">localities</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"source_variables"</span><span class="p">]</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="mi">1990</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"01"</span><span class="p">)</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">offline</span> <span class="o">=</span> <span class="n">harmonize</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="mi">1990</span><span class="p">)</span>
 </code></pre></div>
 <p><code>states="all"</code> requests all 32 state files per year. <code>table()</code> returns one
 geographic level at a time: ITER defaults to localities and can return
@@ -728,6 +816,17 @@ suppression. For large requests (especially national block tables), use
 <code>variables=["population_total", "dwellings_total"]</code> to load just those
 reviewed fields and the geographic keys. Each selected variable must have
 a mapping in at least one of the requested years.</p>
+<p>To check mapping and row coverage for the locality example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">rules</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rules</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"population_total"</span><span class="p">,</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>                <span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"source_code"</span><span class="p">,</span> <span class="s2">"universe"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]])</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">localities</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"state_code"</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">locality_rows</span><span class="o">=</span><span class="p">(</span><span class="s2">"geo_id"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">rows_with_population</span><span class="o">=</span><span class="p">(</span><span class="s2">"population_total"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">))</span>
+</code></pre></div>
+<p>Use two-digit state codes such as <code>"01"</code> and keep <code>geo_id</code> as text when
+saving or reopening a table. Use the published higher-level rows when
+you need official municipality or state totals.</p>
 <p>The design follows <a href="https://international.ipums.org/international/harmonization.shtml">IPUMS's principle of documenting source variables and
 universes separately from geography</a>.
 The crosswalk uses INEGI descriptors; it does not reproduce IPUMS microdata

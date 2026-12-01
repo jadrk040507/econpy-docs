@@ -263,6 +263,14 @@
     
   
     
+      <li>
+        <a class="docs-nav__link" href="../../data/">
+          Working with data
+        </a>
+      </li>
+    
+  
+    
       <li class="docs-nav__group">
         <span class="docs-nav__label">Time series</span>
         <ul class="md-nav__list">
@@ -447,6 +455,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Coverage and row units">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list-supported-months-and-inspect-the-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List supported months and inspect the variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -581,6 +606,18 @@ INEGI descriptor. From August 2025, INEGI renamed <code>ENT</code> and <code>MPI
 <code>CVE_ENT</code> and <code>CVE_MUN</code>, and added <code>CVEGEO</code>. Harmonization aligns reviewed
 codes; it does not assert that boundaries, questionnaires, or sampling
 designs are constant.</p>
+<h3 id="list-supported-months-and-inspect-the-variables">List supported months and inspect the variables<a class="headerlink" href="#list-supported-months-and-inspect-the-variables" title="Permanent link">&para;</a></h3>
+<p>Call <code>crosswalk()</code> without a <code>release</code> filter to see the verified months
+for one module. This reads the included mappings without downloading
+the survey ZIPs:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">for</span> <span class="n">survey</span><span class="p">,</span> <span class="n">table</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"enco"</span><span class="p">,</span> <span class="s2">"modulo"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"enco"</span><span class="p">,</span> <span class="s2">"cb"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"enco_ampliada"</span><span class="p">,</span> <span class="s2">"cb"</span><span class="p">)]:</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">rules</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="n">survey</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">table</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">months</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rules</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">survey</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">months</span><span class="p">),</span> <span class="n">months</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">months</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</code></pre></div>
+<p>Count distinct months, since the crosswalk has one row per mapped
+variable per month. To limit a download, pass selected month codes from
+that list as <code>release=</code> and reviewed field names as <code>variables=</code>.</p>
 <h2 id="geography-weights-and-linkage">Geography, weights, and linkage<a class="headerlink" href="#geography-weights-and-linkage" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>CD</code> identifies the survey city, not a store or a municipality. The

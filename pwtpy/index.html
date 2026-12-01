@@ -240,7 +240,11 @@
           
             <li><a class="docs-nav__link" href="#load-the-full-panel">Load the full panel</a></li>
           
+            <li><a class="docs-nav__link" href="#discover-variables-and-measure-coverage">Discover variables and measure coverage</a></li>
+          
             <li><a class="docs-nav__link" href="#fetch-one-variable-in-long-format">Fetch one variable in long format</a></li>
+          
+            <li><a class="docs-nav__link" href="#query-options">Query options</a></li>
           
         </ul>
       </details>
@@ -260,6 +264,14 @@
       <li>
         <a class="docs-nav__link" href="../install/">
           Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../data/">
+          Working with data
         </a>
       </li>
     
@@ -480,10 +492,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#discover-variables-and-measure-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discover variables and measure coverage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fetch-one-variable-in-long-format" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fetch one variable in long format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#query-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query options
       
     </span>
   </a>
@@ -544,13 +578,30 @@ identifiers, in the original wide format. The column names <code>countrycode</co
 <code>year</code> are kept as published; the pair identifies a row and is always included.
 Optional bounds compare against January 1 of each year. The client does not
 balance the panel, fill values, or compute derived variables.</p>
+<h2 id="discover-variables-and-measure-coverage">Discover variables and measure coverage<a class="headerlink" href="#discover-variables-and-measure-coverage" title="Permanent link">&para;</a></h2>
+<p>Use the published Stata labels to choose variables and the panel to check
+which country–year values are actually present:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">labels</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"variable_labels"</span><span class="p">]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"rgdpna"</span><span class="p">,</span> <span class="s2">"rgdpe"</span><span class="p">,</span> <span class="s2">"pop"</span><span class="p">,</span> <span class="s2">"rtfpna"</span><span class="p">,</span> <span class="s2">"hc"</span><span class="p">]:</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">labels</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">mexico</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">panel</span><span class="p">[</span><span class="s2">"countrycode"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"MEX"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"rgdpna"</span><span class="p">]]</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">available</span> <span class="o">=</span> <span class="n">mexico</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"rgdpna"</span><span class="p">])</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Years with data:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">available</span><span class="p">))</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"First and latest:"</span><span class="p">,</span> <span class="n">available</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">available</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Countries in the release:"</span><span class="p">,</span> <span class="n">panel</span><span class="p">[</span><span class="s2">"countrycode"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+</code></pre></div>
+<p>Choose <code>rgdpna</code> for real GDP at constant national prices or consult the
+label for <code>rgdpe</code> when working with expenditure-side output at chained
+PPPs. The two series serve different comparisons; check the original
+variable definitions before combining them.</p>
 <h2 id="fetch-one-variable-in-long-format">Fetch one variable in long format<a class="headerlink" href="#fetch-one-variable-in-long-format" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pwtpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">version</span><span class="o">=</span><span class="s2">"11.0"</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">df</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"rgdpna"</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="p">[</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="s2">"USA"</span><span class="p">],</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2000-01-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2023-12-31"</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">tail</span><span class="p">())</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"variable_label"</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pwtpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">version</span><span class="o">=</span><span class="s2">"11.0"</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">df</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"rgdpna"</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="p">[</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="s2">"USA"</span><span class="p">],</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2000-01-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2023-12-31"</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">tail</span><span class="p">())</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"variable_label"</span><span class="p">])</span>
 </code></pre></div>
 <p>Pass one three-letter country code, a list of codes, or <code>"all"</code>. The columns
 are <code>series_id</code>, <code>date</code>, <code>value</code>, and <code>country_code</code>, sorted by series,
@@ -569,8 +620,15 @@ Metadata distinguishes local files from official downloads; the client does not
 independently verify the release of a local copy. <code>local_path</code> records the
 path when the file was read from or saved to disk.
 Only the main 11.0 file is supported, not the supplementary datasets.</p>
-<p>Other numeric variables include <code>pop</code> (population), <code>rgdpe</code> (expenditure-side real GDP
-at chained PPPs), <code>rtfpna</code> (TFP), and <code>hc</code> (human capital index).</p>
+<h2 id="query-options">Query options<a class="headerlink" href="#query-options" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Client(*, version="11.0", path=None, download_dir=None, progress=False)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Client.panel(*, country="all", variables=None, start=None, end=None)
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Client.series(series_id, *, country, start=None, end=None)
+</code></pre></div>
+<p><code>panel()</code> accepts a list of published column names, including nonnumeric
+columns. <code>series()</code> accepts one numeric variable and requires <code>country=</code>.
+Unsupported releases, unknown country codes, and unknown variables
+raise <code>ValueError</code>. Download or Stata file errors raise <code>pwtpy.APIError</code>.</p>
 <p>The code is <a href="../license/">MIT licensed</a>. The data is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
 and requires attribution: Feenstra, Robert C., Robert Inklaar, and Marcel P.
 Timmer (2015), “The Next Generation of the Penn World Table,” <em>American Economic

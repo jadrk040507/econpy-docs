@@ -240,9 +240,13 @@
           
             <li><a class="docs-nav__link" href="#configure-your-credential">Configure your credential</a></li>
           
+            <li><a class="docs-nav__link" href="#find-a-series-id">Find a series ID</a></li>
+          
             <li><a class="docs-nav__link" href="#fetch-a-series">Fetch a series</a></li>
           
             <li><a class="docs-nav__link" href="#fetch-historical-vintages-from-alfred">Fetch historical vintages from ALFRED</a></li>
+          
+            <li><a class="docs-nav__link" href="#query-options-and-returned-keys">Query options and returned keys</a></li>
           
         </ul>
       </details>
@@ -262,6 +266,14 @@
       <li>
         <a class="docs-nav__link" href="../install/">
           Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../data/">
+          Working with data
         </a>
       </li>
     
@@ -482,6 +494,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#find-a-series-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find a series ID
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fetch-a-series" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -539,6 +562,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#query-options-and-returned-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query options and returned keys
+      
+    </span>
+  </a>
   
 </li>
       
@@ -620,6 +654,14 @@ The client's file lookup does not modify <code>os.environ</code>.</p>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">load_dotenv</span><span class="p">(</span><span class="s2">".env"</span><span class="p">)</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"MY_FRED_KEY"</span><span class="p">])</span>
 </code></pre></div>
+<h2 id="find-a-series-id">Find a series ID<a class="headerlink" href="#find-a-series-id" title="Permanent link">&para;</a></h2>
+<p>Search <a href="https://fred.stlouisfed.org/">FRED</a> by name or keyword and copy the
+ID from the series page. For example, the URL for
+<a href="https://fred.stlouisfed.org/series/GDPC1">real GDP</a> ends in <code>GDPC1</code>;
+the same ID opens the <a href="https://alfred.stlouisfed.org/series?seid=GDPC1">ALFRED series page</a>.
+Check the title, units, frequency, seasonal adjustment, and notes on the
+series page. A level series (such as <code>GDPC1</code>) and a growth-rate series
+are different inputs.</p>
 <h2 id="fetch-a-series">Fetch a series<a class="headerlink" href="#fetch-a-series" title="Permanent link">&para;</a></h2>
 <p>This example fetches the Industrial Production index:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fredpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
@@ -640,6 +682,28 @@ real-time date range. By default, <code>series()</code> fetches the current FRED
 Other examples include daily Treasury yields (<code>DGS10</code>), quarterly real GDP
 (<code>GDPC1</code>), and annual real GDP growth (<code>A191RL1A225NBEA</code>).</p>
 <h2 id="fetch-historical-vintages-from-alfred">Fetch historical vintages from ALFRED<a class="headerlink" href="#fetch-historical-vintages-from-alfred" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What you need</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dates when any observation in a series was added or revised</td>
+<td><code>vintages(series_id)</code></td>
+</tr>
+<tr>
+<td>Values available on one date, including unchanged observations</td>
+<td><code>series(series_id, vintage="YYYY-MM-DD")</code></td>
+</tr>
+<tr>
+<td>Archived values and when each was in effect</td>
+<td><code>revisions(series_id, realtime_start=..., realtime_end=...)</code></td>
+</tr>
+</tbody>
+</table>
 <h3 id="list-and-count-available-vintages">List and count available vintages<a class="headerlink" href="#list-and-count-available-vintages" title="Permanent link">&para;</a></h3>
 <p><code>vintages(series_id)</code> returns a sorted list of dates when ALFRED added or
 revised any observation in that series. Omit <code>start</code> and <code>end</code> for the
@@ -672,6 +736,11 @@ new release.</p>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">may</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="o">**</span><span class="n">quarter</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="s2">"2024-05-30"</span><span class="p">)</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">april</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">may</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
 </code></pre></div>
+<p>Both rows have <code>date=2024-01-01</code> (the start of the measured quarter).
+The April 25 snapshot reports <code>22768.866</code> and the May 30 snapshot
+reports <code>22749.846</code>, in billions of chained 2017 dollars. When comparing
+vintages farther apart, check the <code>unit</code> and notes in each snapshot's
+metadata before interpreting a difference as a revision.</p>
 <h3 id="count-archived-values-for-one-observation">Count archived values for one observation<a class="headerlink" href="#count-archived-values-for-one-observation" title="Permanent link">&para;</a></h3>
 <p>Use <code>revisions()</code> to get every archived version in one DataFrame. Its <code>start</code>
 and <code>end</code> select <strong>observation dates</strong>, and <code>realtime_start</code> and <code>realtime_end</code>
@@ -694,6 +763,24 @@ indicates an open-ended interval in the archive.</p>
 returned for the real-time window. <code>unit</code> and <code>frequency</code> are reported only
 when the returned metadata versions agree. Coverage and definitions can
 change over time; the client keeps values in their published units.</p>
+<h2 id="query-options-and-returned-keys">Query options and returned keys<a class="headerlink" href="#query-options-and-returned-keys" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Client(*, token=None, token_env="FRED_API_KEY", env_file=".env")
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Client.series(series_id, *, start=None, end=None, vintage=None)
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Client.vintages(series_id, *, start=None, end=None)
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Client.revisions(series_id, *, start=None, end=None, realtime_start=None, realtime_end=None)
+</code></pre></div>
+<ul>
+<li><code>start</code> and <code>end</code> filter observation dates in <code>series()</code> and
+  <code>revisions()</code>, and vintage dates in <code>vintages()</code>.</li>
+<li>Within a single snapshot, use <code>series_id</code> and <code>date</code> as the observation
+  key. In a revision history the same <code>date</code> can appear repeatedly; keep
+  <code>realtime_start</code> and <code>realtime_end</code> to identify the archived interval.</li>
+<li>Use <code>len(frame)</code> to count rows and <code>frame["value"].count()</code> to count
+  nonmissing values. A historical snapshot can be empty if the selected
+  observations had not yet been published in the archive.</li>
+<li>Invalid arguments raise <code>ValueError</code>. Request failures, rate limits,
+  and invalid or inconsistent provider responses raise <code>fredpy.APIError</code>.</li>
+</ul>
 <p>The code is licensed under the <a href="../license/">MIT License</a>. FRED data remains
 subject to the applicable terms of use.</p>
 

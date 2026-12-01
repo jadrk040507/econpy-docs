@@ -240,7 +240,11 @@
           
             <li><a class="docs-nav__link" href="#configure-your-credential">Configure your credential</a></li>
           
+            <li><a class="docs-nav__link" href="#find-a-series-id">Find a series ID</a></li>
+          
             <li><a class="docs-nav__link" href="#fetch-a-series">Fetch a series</a></li>
+          
+            <li><a class="docs-nav__link" href="#query-options-and-coverage">Query options and coverage</a></li>
           
         </ul>
       </details>
@@ -260,6 +264,14 @@
       <li>
         <a class="docs-nav__link" href="../install/">
           Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../data/">
+          Working with data
         </a>
       </li>
     
@@ -480,10 +492,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#find-a-series-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find a series ID
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fetch-a-series" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fetch a series
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#query-options-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query options and coverage
       
     </span>
   </a>
@@ -566,6 +600,38 @@ The client's file lookup does not modify <code>os.environ</code>.</p>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">load_dotenv</span><span class="p">(</span><span class="s2">".env"</span><span class="p">)</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"MY_BANXICO_KEY"</span><span class="p">])</span>
 </code></pre></div>
+<h2 id="find-a-series-id">Find a series ID<a class="headerlink" href="#find-a-series-id" title="Permanent link">&para;</a></h2>
+<p>In Banxico's <a href="https://www.banxico.org.mx/SieAPIRest/service/v1/doc/catalogoSeries">SIE series catalogue</a>,
+choose a sector and the corresponding table, then select the series to
+view its ID, frequency, units, and description. Examples:</p>
+<table>
+<thead>
+<tr>
+<th><code>series_id</code></th>
+<th>Published series</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"SF17908"</code></td>
+<td>Monthly FIX exchange rate</td>
+</tr>
+<tr>
+<td><code>"SF43718"</code></td>
+<td>Daily FIX exchange rate, determination date</td>
+</tr>
+<tr>
+<td><code>"SF61745"</code></td>
+<td>Monetary policy target rate</td>
+</tr>
+<tr>
+<td><code>"SF43707"</code></td>
+<td>International reserves</td>
+</tr>
+</tbody>
+</table>
+<p>FIX determination and settlement dates have separate SIE series. Use the
+identifier whose definition matches your analysis.</p>
 <h2 id="fetch-a-series">Fetch a series<a class="headerlink" href="#fetch-a-series" title="Permanent link">&para;</a></h2>
 <p>This example fetches Banxico's published monthly FIX exchange rate. The client
 does not calculate monthly averages from daily rates.</p>
@@ -585,6 +651,23 @@ Banxico. Missing values become <code>NaN</code>; observations are not filled or 
 original series metadata. The client rejects duplicate dates and conflicting
 frequency, unit, or source labels from the two API endpoints. For daily FIX
 instead, use <code>client.series("SF43718", start=..., end=...)</code>.</p>
+<h2 id="query-options-and-coverage">Query options and coverage<a class="headerlink" href="#query-options-and-coverage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Client(*, token=None, token_env="BANXICO_TOKEN", env_file=".env")
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Client.series(series_id, *, start=None, end=None)
+</code></pre></div>
+<p>Use <code>YYYY-MM-DD</code> for date bounds. When both bounds are supplied, the
+client requests the interval from Banxico. With only one bound, it
+requests the history and filters locally. This reads the current SIE
+series; there is no historical vintage selector.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">available</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"value"</span><span class="p">])</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Returned rows:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="s2">"Nonmissing:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">available</span><span class="p">))</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"First and latest nonmissing:"</span><span class="p">,</span> <span class="n">available</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">available</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"raw"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"titulo"</span><span class="p">))</span>
+</code></pre></div>
+<p>Use the dates Banxico returns, including gaps in daily series. Missing
+or absent rows are not filled. Invalid arguments raise <code>ValueError</code>.
+Request failures, rate limits, unknown series, and unexpected responses
+raise <code>banxicopy.APIError</code>.</p>
 <p>The code is licensed under the <a href="../license/">MIT License</a>. Banxico data remains
 subject to the provider's terms of use.</p>
 

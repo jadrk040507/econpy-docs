@@ -16,7 +16,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../inegipy/">
+        <link rel="next" href="../data/">
       
       
         
@@ -242,6 +242,8 @@
           
             <li><a class="docs-nav__link" href="#install-with-pip">Install with pip</a></li>
           
+            <li><a class="docs-nav__link" href="#troubleshoot-installation-and-requests">Troubleshoot installation and requests</a></li>
+          
         </ul>
       </details>
     
@@ -260,6 +262,14 @@
       <li>
         <a class="docs-nav__link" href="./" aria-current="page">
           Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../data/">
+          Working with data
         </a>
       </li>
     
@@ -460,6 +470,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Add a dependency with uv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commands-for-each-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands for each package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scripts-and-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripts and notebooks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -467,6 +505,17 @@
     <span class="md-ellipsis">
       
         Install with pip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshoot-installation-and-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshoot installation and requests
       
     </span>
   </a>
@@ -505,9 +554,38 @@ helper:</p>
 </code></pre></div>
 <p>GitHub credentials grant access to the code. The
 <a href="../inegipy/">INEGI</a>, <a href="../banxicopy/">Banxico</a>, and
-<a href="../fredpy/">FRED</a> clients separately require their provider's API key
-or token. WDI, Penn World Table, OECD Data Explorer, and mxmicrodata do not
-require API keys.</p>
+<a href="../fredpy/">FRED and ALFRED</a> clients separately require their
+provider's API key or token.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Provider credential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inegipy</code></td>
+<td><code>INEGI_TOKEN</code></td>
+</tr>
+<tr>
+<td><code>banxicopy</code></td>
+<td><code>BANXICO_TOKEN</code></td>
+</tr>
+<tr>
+<td><code>fredpy</code></td>
+<td><code>FRED_API_KEY</code> (same key for FRED and ALFRED)</td>
+</tr>
+<tr>
+<td><code>wdipy</code>, <code>pwtpy</code>, <code>oecdpy</code>, <code>mxmicrodata</code></td>
+<td>No provider API key. The ENNViH reader in <code>mxmicrodata</code> uses <a href="../mxmicrodata/PANELS/#ennvih-mexican-family-life-survey">files obtained separately</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>For the three token-based clients, <code>Client()</code> checks the process environment
+and then <code>.env</code> in the current working directory. You can pass
+<code>env_file="path/to/.env"</code> or use a custom <code>token_env=</code>. Do not commit the
+credential file. The API credential is separate from your GitHub account.</p>
 <h2 id="add-a-dependency-with-uv">Add a dependency with uv<a class="headerlink" href="#add-a-dependency-with-uv" title="Permanent link">&para;</a></h2>
 <p>Run <code>uv add</code> from the project where you want to use the package. Use the
 package name both before <code>@</code> and in <code>subdirectory=</code>:</p>
@@ -517,19 +595,72 @@ package name both before <code>@</code> and in <code>subdirectory=</code>:</p>
 <p>For a Git revision that stays fixed when you update the lockfile, replace
 <code>@main</code> with the commit SHA in the Git URL. Keep <code>uv.lock</code> with your
 project so others can reproduce the resolved environment.</p>
+<h3 id="commands-for-each-package">Commands for each package<a class="headerlink" href="#commands-for-each-package" title="Permanent link">&para;</a></h3>
+<p>Run only the commands for packages your project uses:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'inegipy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=inegipy'</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'banxicopy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=banxicopy'</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'fredpy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=fredpy'</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'wdipy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=wdipy'</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'pwtpy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=pwtpy'</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'oecdpy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=oecdpy'</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'mxmicrodata @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=mxmicrodata'</span>
+</code></pre></div>
+<p>For the optional <a href="../mxmicrodata/INPC/#monthly-price-history-from-the-dof">historical INPC workflow</a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'mxmicrodata[price-history] @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=mxmicrodata'</span>
+</code></pre></div>
+<h3 id="scripts-and-notebooks">Scripts and notebooks<a class="headerlink" href="#scripts-and-notebooks" title="Permanent link">&para;</a></h3>
 <p>If uv reports <code>Expected a Python module at: src/.../__init__.py</code>, it is
 trying to build your local project. For a scripts or notebooks project
 that is not meant to be an importable package, add the setting below to
 your project's <code>pyproject.toml</code> (reuse an existing <code>[tool.uv]</code> section),
 then retry <code>uv add</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[tool.uv]</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">package</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[tool.uv]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">package</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </code></pre></div>
 <h2 id="install-with-pip">Install with pip<a class="headerlink" href="#install-with-pip" title="Permanent link">&para;</a></h2>
-<p>In an activated virtual environment:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'git+https://github.com/jadrk040507/econpy.git#subdirectory=pwtpy'</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from pwtpy import Client; print(Client)"</span>
+<p>Create and activate a virtual environment (macOS/Linux), then install the
+package you need:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>.<span class="w"> </span>.venv/bin/activate
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'pwtpy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=pwtpy'</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from pwtpy import Client; print(Client)"</span>
 </code></pre></div>
+<p>On Windows PowerShell, activate it with <code>.\.venv\Scripts\Activate.ps1</code>.
+For a local clone, run <code>python -m pip install -e ./pwtpy</code> from the
+repository root. Substitute the package directory you need.
+For historical INPC, use <code>python -m pip install -e './mxmicrodata[price-history]'</code>
+from the same directory.</p>
+<h2 id="troubleshoot-installation-and-requests">Troubleshoot installation and requests<a class="headerlink" href="#troubleshoot-installation-and-requests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git reports <code>Repository not found</code> or prompts for credentials</td>
+<td>Check private repository access, run <code>gh auth status</code>, and configure the Git credential helper with <code>gh auth setup-git</code>.</td>
+</tr>
+<tr>
+<td>Python imports an unexpected package</td>
+<td>Install from the Git URL. The names <code>fredpy</code> and <code>inegipy</code> on PyPI are unrelated. Check <code>python -c "import fredpy; print(fredpy.__file__)"</code> in the same interpreter as your script or notebook kernel.</td>
+</tr>
+<tr>
+<td>The client reports <code>Missing credential</code></td>
+<td>Check the package's environment variable or supply an explicit <code>.env</code> path. Verify that the variable is visible to the process running Python.</td>
+</tr>
+<tr>
+<td>The provider refuses or limits requests</td>
+<td>Check the provider credential for authenticated endpoints. For rate limits, reduce repeated calls or narrow the query and retry later.</td>
+</tr>
+<tr>
+<td>The request succeeds but the result is empty</td>
+<td>Check the ID, country, bank or dataflow, date convention, and vintage where applicable. See <a href="../data/#check-coverage-and-units-before-analysis">coverage and units</a> for how to distinguish absent rows from missing values.</td>
+</tr>
+</tbody>
+</table>
 
 
 
@@ -582,13 +713,13 @@ then retry <code>uv add</code>.</p>
         
         
           
-          <a href="../inegipy/" class="md-footer__link md-footer__link--next" aria-label="Next: INEGI Indicator Bank">
+          <a href="../data/" class="md-footer__link md-footer__link--next" aria-label="Next: Working with data">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                INEGI Indicator Bank
+                Working with data
               </div>
             </div>
             <div class="md-footer__button md-icon">

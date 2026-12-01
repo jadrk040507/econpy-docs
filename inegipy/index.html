@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/inegipy/">
       
       
-        <link rel="prev" href="../install/">
+        <link rel="prev" href="../data/">
       
       
         <link rel="next" href="../banxicopy/">
@@ -240,7 +240,11 @@
           
             <li><a class="docs-nav__link" href="#configure-your-credential">Configure your credential</a></li>
           
+            <li><a class="docs-nav__link" href="#find-an-indicator-id-and-bank">Find an indicator ID and bank</a></li>
+          
             <li><a class="docs-nav__link" href="#fetch-a-series">Fetch a series</a></li>
+          
+            <li><a class="docs-nav__link" href="#query-options-and-coverage">Query options and coverage</a></li>
           
         </ul>
       </details>
@@ -260,6 +264,14 @@
       <li>
         <a class="docs-nav__link" href="../install/">
           Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../data/">
+          Working with data
         </a>
       </li>
     
@@ -480,10 +492,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#find-an-indicator-id-and-bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find an indicator ID and bank
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fetch-a-series" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fetch a series
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#query-options-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query options and coverage
       
     </span>
   </a>
@@ -566,6 +600,46 @@ The client's file lookup does not modify <code>os.environ</code>.</p>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">load_dotenv</span><span class="p">(</span><span class="s2">".env"</span><span class="p">)</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"MY_INEGI_KEY"</span><span class="p">])</span>
 </code></pre></div>
+<h2 id="find-an-indicator-id-and-bank">Find an indicator ID and bank<a class="headerlink" href="#find-an-indicator-id-and-bank" title="Permanent link">&para;</a></h2>
+<p>Browse the <a href="https://www.inegi.org.mx/app/indicadores/">Banco de Indicadores</a>
+by topic. In the <a href="https://www.inegi.org.mx/servicios/api-indicadores/">API documentation</a>,
+open <strong>Constructor de consultas</strong> and select the indicator. Copy both the
+numeric <code>IdIndicador</code> and the <strong>Fuente de datos</strong> (<code>BIE-BISE</code> or <code>BISE</code>)
+from the query. The client requests the national series (<code>00</code>) with
+Spanish metadata; the portal may also show state and municipal series
+that this client does not request.</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th><code>series_id</code></th>
+<th><code>database</code></th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global Indicator of Economic Activity (IGAE)</td>
+<td><code>"737219"</code></td>
+<td><code>"BIE-BISE"</code></td>
+<td>Monthly</td>
+</tr>
+<tr>
+<td>Gross domestic product (GDP)</td>
+<td><code>"736181"</code></td>
+<td><code>"BIE-BISE"</code></td>
+<td>Quarterly</td>
+</tr>
+<tr>
+<td>Total population</td>
+<td><code>"1002000001"</code></td>
+<td><code>"BISE"</code></td>
+<td>Annual</td>
+</tr>
+</tbody>
+</table>
+<p>Check the indicator's notes for its definition, price base and seasonal
+adjustment before comparing it with another series.</p>
 <h2 id="fetch-a-series">Fetch a series<a class="headerlink" href="#fetch-a-series" title="Permanent link">&para;</a></h2>
 <p>This example fetches the Global Indicator of Economic Activity (IGAE):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">inegipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
@@ -588,6 +662,26 @@ rejects ambiguous periods or conflicting frequency, unit, scale, or source metad
 Missing values become <code>NaN</code>; observations are not filled or adjusted.
 <code>df.attrs["metadata"]</code> preserves the provider's frequency, unit, multiplier, and source codes,
 the selected data bank, and the original series metadata.</p>
+<h2 id="query-options-and-coverage">Query options and coverage<a class="headerlink" href="#query-options-and-coverage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Client(*, token=None, token_env="INEGI_TOKEN", env_file=".env")
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Client.series(series_id, *, start=None, end=None, database="BIE-BISE")
+</code></pre></div>
+<p>Pass the indicator ID as a string of digits and dates as <code>YYYY-MM-DD</code>.
+The client fetches the provider's current history and filters it by date.
+For example, <code>start="2025-04-02"</code> excludes a quarterly observation dated
+<code>2025-04-01</code>. There is no historical vintage selector.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Returned rows:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">available</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"value"</span><span class="p">])</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Nonmissing values:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">available</span><span class="p">))</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"First and latest nonmissing:"</span><span class="p">,</span> <span class="n">available</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">available</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">metadata</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">]</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"database"</span><span class="p">],</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">],</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"unit_multiplier"</span><span class="p">])</span>
+</code></pre></div>
+<p>The multiplier is kept as source metadata; <code>value</code> is not rescaled.
+Look up source codes (e.g., <code>UNIT</code> and <code>SOURCE</code>) in INEGI's API metadata
+catalogues. Invalid arguments raise <code>ValueError</code>; request failures,
+unknown indicators, and unexpected responses raise <code>inegipy.APIError</code>.</p>
 <p>The code is licensed under the <a href="../license/">MIT License</a>. INEGI data remains
 subject to INEGI's terms of use.</p>
 
@@ -625,7 +719,7 @@ subject to INEGI's terms of use.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Installation">
+          <a href="../data/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Working with data">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -635,7 +729,7 @@ subject to INEGI's terms of use.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Installation
+                Working with data
               </div>
             </div>
           </a>

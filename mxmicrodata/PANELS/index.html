@@ -267,6 +267,14 @@
     
   
     
+      <li>
+        <a class="docs-nav__link" href="../../data/">
+          Working with data
+        </a>
+      </li>
+    
+  
+    
       <li class="docs-nav__group">
         <span class="docs-nav__label">Time series</span>
         <ul class="md-nav__list">
@@ -504,6 +512,37 @@
 
 
 <h1 id="longitudinal-survey-files-and-monthly-employment-registers">Longitudinal survey files and monthly employment registers<a class="headerlink" href="#longitudinal-survey-files-and-monthly-employment-registers" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Release selection</th>
+<th>What the reader links or summarizes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENOE</td>
+<td>Quarter strings such as <code>"2026Q2"</code>; 2023 Q1–2026 Q3</td>
+<td>Candidate roster links between adjacent quarters</td>
+</tr>
+<tr>
+<td>ENASEM</td>
+<td>Core interviews: 2018, 2021, 2024; master-file tracking: seven waves from 2001 through 2024</td>
+<td>Published person identifiers and interview or mortality records</td>
+</tr>
+<tr>
+<td>ENNViH</td>
+<td>Local files keyed by <code>"2002"</code>, <code>"2005-2006"</code>, <code>"2009-2012"</code></td>
+<td>Published person links in Book C rosters</td>
+</tr>
+<tr>
+<td>IMSS ASG</td>
+<td>Month strings such as <code>"2024-12"</code> from the official portal</td>
+<td>Aggregate employment counts and wage sums; no person links</td>
+</tr>
+</tbody>
+</table>
 <h2 id="enoe-rotating-dwelling-sample">ENOE: rotating dwelling sample<a class="headerlink" href="#enoe-rotating-dwelling-sample" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">enoe</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -517,7 +556,8 @@
 <p>The client reads the official SDem roster, with reviewed harmonized fields
 from <a href="../MICRODATA/">the survey crosswalk</a>. The supported range is 2023 Q1
 through 2026 Q3. For a local analysis, pass one official ZIP per quarter
-in <code>paths=</code> or pass source DataFrames to <code>enoe.link_panel()</code>.</p>
+in <code>paths={"2025Q2": "...", "2025Q3": "..."}</code> or pass a mapping from
+quarter strings to raw SDem DataFrames to <code>enoe.link_panel()</code>.</p>
 <p>Linkage uses consecutive quarters only, the official roster-key fields,
 sample type, and rotation cohort (quarter minus visit progression). A
 subsequent record must be a continuing resident with the same reported
@@ -531,6 +571,9 @@ person identifier, does not identify movers, and can change if the
 requested quarters change. No longitudinal weights are constructed.
 Do not report paired transition estimates as nationally representative
 without addressing sampling, attrition, and weights.</p>
+<p>Use <code>labor.groupby(["release", "link_status"]).size()</code> to see which rows
+linked, started a new segment, or failed a linkage check. A nonmissing
+<code>panel_id</code> alone does not imply a link to any other quarter.</p>
 <p>See INEGI's <a href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/enoe_325_fd_c_bas_amp.pdf">file structure</a>
 and <a href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/seguimiento_enoe-etoe-enoen.pdf">follow-up note</a>.
 The 2020 interruption and telephone-sample transition are outside the
@@ -561,17 +604,24 @@ type and wave when comparing direct and proxy responses. INEGI's
 methods and instruments. Use <code>members()</code> and <code>raw()</code> for the full set of
 published tables in the 2018, 2021 and 2024 archives. <code>harmonize()</code> and
 <code>harmonize_tracking()</code> also work on local DataFrames.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tables</span> <span class="o">=</span> <span class="n">aging</span><span class="o">.</span><span class="n">members</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="mi">2024</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Published CSV tables:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tables</span><span class="p">),</span> <span class="n">tables</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">interviews</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)[</span><span class="s2">"tracker_matched"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">]))</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">status_history</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+</code></pre></div>
+<p>The first count refers to CSV members, the second to core rows and
+successful tracker matches, and the third to master-file records.</p>
 <h2 id="ennvih-mexican-family-life-survey">ENNViH / Mexican Family Life Survey<a class="headerlink" href="#ennvih-mexican-family-life-survey" title="Permanent link">&para;</a></h2>
 <p>Register and download the original <strong>Book C</strong> Stata archives from the
 <a href="https://www.ennvih-mxfls.org/english/">study website</a>. The package does not
 automate registration or distribute those files.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ennvih</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">family</span> <span class="o">=</span> <span class="n">ennvih</span><span class="o">.</span><span class="n">panel</span><span class="p">({</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="s2">"2002"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/hh02dta_bc.zip"</span><span class="p">,</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="s2">"2005-2006"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/hh05dta_bc.zip"</span><span class="p">,</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="s2">"2009-2012"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/round3/c_ls.dta"</span><span class="p">,</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">})</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ennvih</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">family</span> <span class="o">=</span> <span class="n">ennvih</span><span class="o">.</span><span class="n">panel</span><span class="p">({</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="s2">"2002"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/hh02dta_bc.zip"</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="s2">"2005-2006"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/hh05dta_bc.zip"</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="s2">"2009-2012"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/round3/c_ls.dta"</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">})</span>
 </code></pre></div>
 <p><code>raw()</code> accepts original Stata files or their ZIPs. <code>panel()</code> harmonizes
 Book C roster IDs, age, sex, and residency. It constructs the baseline
@@ -586,14 +636,17 @@ for audit. When multiple current entries have the same person ID in a
 wave, the records are flagged and not assigned a link. This API does
 not harmonize other questionnaire books or apply longitudinal weights;
 consult the provider's separate weight files for the target population.</p>
+<p><code>family.attrs["metadata"]["link_diagnostics"]</code> reports original roster
+rows, uniquely linkable rows, and ambiguous rows per release, before the
+<code>current_only</code> output filter.</p>
 <h2 id="imss-published-monthly-asg-cells">IMSS: published monthly ASG cells<a class="headerlink" href="#imss-published-monthly-asg-cells" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.imss</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">imss</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/imss"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">jobs</span> <span class="o">=</span> <span class="n">imss</span><span class="o">.</span><span class="n">series</span><span class="p">(</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">months</span><span class="o">=</span><span class="p">[</span><span class="s2">"2024-11"</span><span class="p">,</span> <span class="s2">"2024-12"</span><span class="p">],</span> <span class="n">group_by</span><span class="o">=</span><span class="s2">"imss_state_code"</span><span class="p">,</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"registered_jobs"</span><span class="p">,</span> <span class="s2">"permanent_urban_jobs"</span><span class="p">],</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.imss</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">imss</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/imss"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">jobs</span> <span class="o">=</span> <span class="n">imss</span><span class="o">.</span><span class="n">series</span><span class="p">(</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">months</span><span class="o">=</span><span class="p">[</span><span class="s2">"2024-11"</span><span class="p">,</span> <span class="s2">"2024-12"</span><span class="p">],</span> <span class="n">group_by</span><span class="o">=</span><span class="s2">"imss_state_code"</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"registered_jobs"</span><span class="p">,</span> <span class="s2">"permanent_urban_jobs"</span><span class="p">],</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
 </code></pre></div>
 <p>The <a href="https://datos.imss.gob.mx/group/asegurados">ASG portal</a> publishes
 monthly employer-registration aggregates, <strong>not worker or firm records</strong>.
@@ -609,6 +662,19 @@ wage, use the summed wage bill divided by <code>jobs_with_contribution_wage</cod
 not the total number of jobs. Published ASG fields outside the reviewed
 crosswalk remain accessible under their source names in <code>raw()</code> or as
 <code>source__</code> fields in <code>table()</code>.</p>
+<p>To compute a monthly mean daily contribution wage for a state, request
+its wage bill and the corresponding job count:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">state_wages</span> <span class="o">=</span> <span class="n">imss</span><span class="o">.</span><span class="n">series</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">months</span><span class="o">=</span><span class="p">[</span><span class="s2">"2024-11"</span><span class="p">,</span> <span class="s2">"2024-12"</span><span class="p">],</span> <span class="n">group_by</span><span class="o">=</span><span class="s2">"imss_state_code"</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"daily_contribution_wage_bill_mxn"</span><span class="p">,</span> <span class="s2">"jobs_with_contribution_wage"</span><span class="p">],</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">wage_jobs</span> <span class="o">=</span> <span class="n">state_wages</span><span class="p">[</span><span class="s2">"jobs_with_contribution_wage"</span><span class="p">]</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">state_wages</span><span class="p">[</span><span class="s2">"mean_daily_contribution_wage_mxn"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">state_wages</span><span class="p">[</span><span class="s2">"daily_contribution_wage_bill_mxn"</span><span class="p">]</span> <span class="o">/</span> <span class="n">wage_jobs</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wage_jobs</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">)</span>
+</code></pre></div>
+<p>The result is missing when the wage sum or matching denominator is
+unavailable or the denominator is zero.</p>
 <p>Employment is measured at the employer's registered location, not the
 worker's residence. Jobs need not correspond one-to-one to people.
 Delegation, employer municipality, and economic-sector codes belong to

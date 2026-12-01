@@ -267,6 +267,14 @@
     
   
     
+      <li>
+        <a class="docs-nav__link" href="../../data/">
+          Working with data
+        </a>
+      </li>
+    
+  
+    
       <li class="docs-nav__group">
         <span class="docs-nav__label">Time series</span>
         <ul class="md-nav__list">
@@ -569,15 +577,16 @@ needed.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc_history</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">history</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">coverage</span><span class="p">()</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"segment"</span><span class="p">)[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">]))</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">october</span><span class="p">,</span> <span class="o">=</span> <span class="n">history</span><span class="o">.</span><span class="n">iter_tables</span><span class="p">(</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2026-10"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2026-10"</span><span class="p">,</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">reference</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">include_replacements</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">rice</span> <span class="o">=</span> <span class="n">october</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"city_code == '01' and generic_code == '001'"</span><span class="p">)</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">rice</span><span class="p">[[</span><span class="s2">"dof_key"</span><span class="p">,</span> <span class="s2">"specification"</span><span class="p">,</span> <span class="s2">"average_price_mxn"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">october</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"inegi_reference_check"</span><span class="p">])</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">coverage</span> <span class="o">=</span> <span class="n">history</span><span class="o">.</span><span class="n">coverage</span><span class="p">()</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">coverage</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"segment"</span><span class="p">,</span> <span class="s2">"coverage_basis"</span><span class="p">])[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">,</span> <span class="s2">"nunique"</span><span class="p">]))</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">october</span><span class="p">,</span> <span class="o">=</span> <span class="n">history</span><span class="o">.</span><span class="n">iter_tables</span><span class="p">(</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2026-10"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2026-10"</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">reference</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">include_replacements</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">rice</span> <span class="o">=</span> <span class="n">october</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"city_code == '01' and generic_code == '001'"</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">rice</span><span class="p">[[</span><span class="s2">"dof_key"</span><span class="p">,</span> <span class="s2">"specification"</span><span class="p">,</span> <span class="s2">"average_price_mxn"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">october</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"inegi_reference_check"</span><span class="p">])</span>
 </code></pre></div>
 <table>
 <thead>
@@ -834,10 +843,13 @@ again:</p>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">prices</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">catalog</span><span class="p">(</span><span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">)</span>  <span class="c1"># separate "city" and "generic" codes</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">available</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">months</span><span class="p">(</span><span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">)</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">culiacan</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">table</span><span class="p">(</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-10"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-12"</span><span class="p">,</span> <span class="n">cities</span><span class="o">=</span><span class="s2">"09"</span><span class="p">,</span> <span class="n">generics</span><span class="o">=</span><span class="s2">"014"</span><span class="p">,</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Months in the export catalogue:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">available</span><span class="p">),</span> <span class="n">available</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">available</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)[</span><span class="s2">"code"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">catalog</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"09"</span><span class="p">,</span> <span class="s2">"014"</span><span class="p">]),</span> <span class="p">[</span><span class="s2">"kind"</span><span class="p">,</span> <span class="s2">"code"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">]])</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">culiacan</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">table</span><span class="p">(</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-10"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-12"</span><span class="p">,</span> <span class="n">cities</span><span class="o">=</span><span class="s2">"09"</span><span class="p">,</span> <span class="n">generics</span><span class="o">=</span><span class="s2">"014"</span><span class="p">,</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -866,7 +878,9 @@ again:</p>
 </tbody>
 </table>
 <p>The counts describe the selector catalogs, not the number of cities or
-generics with a price in every month. The 2024 update changed the basket
+generics with a price in every month. Check a particular selection with
+<code>culiacan.groupby("period")["average_price_mxn"].agg(["size", "count"])</code>
+to distinguish rows from nonmissing prices. The 2024 update changed the basket
 and weights, not the index reference period (second half of July 2018 =
 100). The monthly price records are averages of field quotes, not the
 individual weekly or semimonthly observations, and their prices are nominal
@@ -930,7 +944,16 @@ not the city code in the price export; do not join them by number.
 Historical coverage varies by series. The client reads the official
 general series in INEGI's 2024-update tables, including its published
 history, rather than averaging prices or splicing historical indices
-itself. <code>raw()</code> accepts one area or a previously downloaded CSV.</p>
+itself. <code>raw()</code> accepts one area or a previously downloaded CSV.
+<code>end_year</code> defaults to <code>start_year</code> when omitted. Monthly observations
+use the last day of the month for <code>period_end</code>; semimonthly observations
+use day 15 or the last day and carry <code>half_month</code> equal to 1 or 2.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">regional</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"area_name"</span><span class="p">,</span> <span class="s2">"series_id"</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">first</span><span class="o">=</span><span class="p">(</span><span class="s2">"period_end"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="n">last</span><span class="o">=</span><span class="p">(</span><span class="s2">"period_end"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">rows_with_index</span><span class="o">=</span><span class="p">(</span><span class="s2">"index"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">))</span>
+</code></pre></div>
 
 
 

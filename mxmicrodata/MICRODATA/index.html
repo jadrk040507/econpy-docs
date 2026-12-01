@@ -267,6 +267,14 @@
     
   
     
+      <li>
+        <a class="docs-nav__link" href="../../data/">
+          Working with data
+        </a>
+      </li>
+    
+  
+    
       <li class="docs-nav__group">
         <span class="docs-nav__label">Time series</span>
         <ul class="md-nav__list">
@@ -590,7 +598,8 @@ read unchanged through <code>raw()</code>.</p>
   quarters. Within-quarter keys are not longitudinal person IDs and
   <code>n_ent</code> is the interview number. Panel construction requires checking
   the rotating sample, moves, attrition, questionnaire changes, and the
-  choice of weights. The client does not attempt those links.</li>
+  choice of weights. See the <a href="../PANELS/#enoe-rotating-dwelling-sample">separate ENOE linkage reader</a>
+  for candidate links between consecutive quarters.</li>
 </ul>
 <h2 id="enigh-household-income-and-expenditure-new-series">ENIGH · Household income and expenditure, New Series<a class="headerlink" href="#enigh-household-income-and-expenditure-new-series" title="Permanent link">&para;</a></h2>
 <table>
@@ -643,6 +652,23 @@ not panels.</p>
 is 63,695 in the original <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2023/ENIGH/ENIGH2022.pdf">2022 release's prices</a>
 and 77,864 in the original <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enigh/ENIGH2024_RR.pdf">2024 release's prices</a>.
 These are not a real-income growth comparison.</p>
+<p>To reproduce those household-weighted means, compute a separate
+denominator for each release after excluding missing incomes or weights:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">households</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">)</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2022"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"concentradohogar"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">],</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">complete</span> <span class="o">=</span> <span class="n">households</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">])</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">weighted</span> <span class="o">=</span> <span class="n">complete</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">weighted_income</span><span class="o">=</span><span class="n">complete</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">]</span> <span class="o">*</span> <span class="n">complete</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">],</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">totals</span> <span class="o">=</span> <span class="n">weighted</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)[[</span><span class="s2">"weighted_income"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">((</span><span class="n">totals</span><span class="p">[</span><span class="s2">"weighted_income"</span><span class="p">]</span> <span class="o">/</span> <span class="n">totals</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">())</span>
+</code></pre></div>
+<p>This estimates means, not sampling variances. Use the official survey
+design information for standard errors.</p>
 <p>See the official variable dictionaries for <a href="https://www.inegi.org.mx/rnm/index.php/catalog/901/data-dictionary/F64?file_name=concentradohogar">2022</a>
 and <a href="https://www.inegi.org.mx/rnm/index.php/catalog/1116/data-dictionary/F34?file_name=concentradohogar">2024</a>,
 the <a href="https://www.inegi.org.mx/contenidos/programas/enigh/nc/2024/microdatos/889463924494.pdf">2024 database description</a>,

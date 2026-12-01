@@ -246,6 +246,8 @@
           
             <li><a class="docs-nav__link" href="#returned-data">Returned data</a></li>
           
+            <li><a class="docs-nav__link" href="#query-options-and-coverage">Query options and coverage</a></li>
+          
         </ul>
       </details>
     
@@ -264,6 +266,14 @@
       <li>
         <a class="docs-nav__link" href="../install/">
           Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../data/">
+          Working with data
         </a>
       </li>
     
@@ -555,6 +565,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#query-options-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query options and coverage
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -583,8 +604,12 @@ economic statistics and numbered editions of the OECD Economic Outlook.</p>
 <p>From a local clone, run <code>python -m pip install -e ./oecdpy</code>. Run the package's
 example with <code>python oecdpy/example.py</code>.</p>
 <h2 id="fetch-a-data-explorer-series">Fetch a Data Explorer series<a class="headerlink" href="#fetch-a-data-explorer-series" title="Permanent link">&para;</a></h2>
-<p>In Data Explorer, filter a dataset and open <strong>Developer API</strong>. Use the dataflow
-and the key from the <strong>Flat</strong> data query (<code>/data/&lt;dataflow&gt;/&lt;key&gt;</code>).</p>
+<p>In Data Explorer, select a dataset and filter the countries, measures,
+and frequency you need. Open <strong>Developer API</strong> and select the <strong>Flat</strong>
+data query. In <code>/data/&lt;dataflow&gt;/&lt;key&gt;?...</code>, copy <code>&lt;dataflow&gt;</code> to
+<code>dataflow=</code> and <code>&lt;key&gt;</code> to <code>series_id</code>. Use the URL's <code>startPeriod</code>
+and <code>endPeriod</code> as <code>start=</code> and <code>end=</code>. Decode any percent escapes in the
+two path components before passing them to the client.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">oecdpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span>
@@ -601,7 +626,12 @@ and the key from the <strong>Flat</strong> data query (<code>/data/&lt;dataflow&
 the current flow. SDMX keys are positional: <code>.</code> separates dimensions, <code>+</code>
 selects multiple codes within a dimension, and an empty dimension selects
 all its codes. Include the trailing dots from the query. Select only the
-dimensions and periods you need; the public API limits requests.</p>
+dimensions and periods you need; the public API limits requests.
+For the flow shown above, <code>MEX+USA.M.IRSTCI.PA...</code> selects two reference
+areas. The dimension order can differ for another dataflow. Use the
+structure query in <strong>Developer API</strong> or OECD's
+<a href="https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html">API guide</a>
+to interpret unfamiliar dimensions.</p>
 <p><code>start</code> and <code>end</code> filter <strong>observation periods</strong>. Use forms such as <code>2024</code>,
 <code>2024-Q2</code>, <code>2024-04</code>, or <code>2024-04-01</code>. The API returns complete periods within
 the inclusive bounds: to retrieve April, use <code>end="2024-04"</code> or
@@ -678,6 +708,19 @@ The client covers numbered editions in Data Explorer. Older or interim
 be available as Data Explorer dataflows. An Outlook edition may include
 both historical values and projections. See the edition's <strong>Last historical
 points</strong> file in Data Explorer to distinguish them.</p>
+<p>To count which editions actually report a value for a specific
+country, measure, and year, query that same selection in each edition.
+This uses the versioned dataflows returned by <code>outlook_vintages()</code>, so
+the catalogue is fetched once:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">available</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">for</span> <span class="n">edition</span><span class="p">,</span> <span class="n">dataflow</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">outlook_vintages</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"MEX.GDPV_ANNPCT.A"</span><span class="p">,</span> <span class="n">dataflow</span><span class="o">=</span><span class="n">dataflow</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2025"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2025"</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        <span class="n">available</span><span class="p">[</span><span class="n">edition</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Editions reporting Mexico's 2025 GDP growth:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">available</span><span class="p">))</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">available</span><span class="p">)</span>  <span class="c1"># edition number → published value</span>
+</code></pre></div>
 <h2 id="returned-data">Returned data<a class="headerlink" href="#returned-data" title="Permanent link">&para;</a></h2>
 <p>Each method that fetches observations returns a pandas DataFrame with
 <code>series_id</code>, <code>date</code> (the first day of the calendar period), and numeric
@@ -690,6 +733,30 @@ does not rescale or fill missing observations. Vintage methods add a
 requested dataflow and API URL are in <code>frame.attrs["metadata"]</code>. A selection
 with no records returns an empty frame. Service and response errors raise
 <code>oecdpy.APIError</code>.</p>
+<h2 id="query-options-and-coverage">Query options and coverage<a class="headerlink" href="#query-options-and-coverage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Client()
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Client.series(series_id, *, dataflow, start=None, end=None)
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>Client.revisions(series_id, *, country, frequency, unit=None, activity=None,
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>                 vintage=None, start=None, end=None)
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>Client.outlook_vintages()
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>Client.economic_outlook(series_id, *, country, frequency="A", vintage=None,
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>                        start=None, end=None)
+</code></pre></div>
+<p>For the example policy-rate query, count observations and check which
+country and frequency codes were returned:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">rates</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"REF_AREA"</span><span class="p">,</span> <span class="s2">"FREQ"</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="n">first_period</span><span class="o">=</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="n">last_period</span><span class="o">=</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        <span class="n">rows</span><span class="o">=</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="n">nonmissing</span><span class="o">=</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="p">))</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">rates</span><span class="p">[[</span><span class="s2">"DATAFLOW"</span><span class="p">,</span> <span class="s2">"UNIT_MEASURE"</span><span class="p">,</span> <span class="s2">"UNIT_MULT"</span><span class="p">]]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">())</span>
+</code></pre></div>
+<p>Identify a row by the published dimensions and <code>TIME_PERIOD</code>, plus the
+edition when comparing Outlook releases. <code>date</code> and <code>series_id</code> alone
+may recur across countries, activities, or units. <code>UNIT_MULT</code> describes
+the source scale; the client keeps <code>value</code> as published.</p>
 
 
 
