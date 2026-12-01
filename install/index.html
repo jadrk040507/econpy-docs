@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation for six Python packages for economic data.">
+        <meta name="description" content="Documentation for seven Python packages for economic data.">
       
       
       
@@ -289,7 +289,7 @@
     
       <li>
         <a class="docs-nav__link" href="../fredpy/">
-          FRED
+          FRED and ALFRED
         </a>
       </li>
     
@@ -317,6 +317,14 @@
       <li>
         <a class="docs-nav__link" href="../pwtpy/">
           Penn World Table
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../oecdpy/">
+          OECD Data Explorer
         </a>
       </li>
     
@@ -486,7 +494,7 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
-<p>The six packages require Python 3.11 or newer. Install only what you need
+<p>The packages require Python 3.11 or newer. Install only what you need
 from the private <a href="https://github.com/jadrk040507/econpy">econpy repository</a>.</p>
 <h2 id="configure-github-access">Configure GitHub access<a class="headerlink" href="#configure-github-access" title="Permanent link">&para;</a></h2>
 <p>Your Git credentials must belong to an account that can access the private
@@ -498,7 +506,8 @@ helper:</p>
 <p>GitHub credentials grant access to the code. The
 <a href="../inegipy/">INEGI</a>, <a href="../banxicopy/">Banxico</a>, and
 <a href="../fredpy/">FRED</a> clients separately require their provider's API key
-or token. WDI, Penn World Table, and mxmicrodata do not require API keys.</p>
+or token. WDI, Penn World Table, OECD Data Explorer, and mxmicrodata do not
+require API keys.</p>
 <h2 id="add-a-dependency-with-uv">Add a dependency with uv<a class="headerlink" href="#add-a-dependency-with-uv" title="Permanent link">&para;</a></h2>
 <p>Run <code>uv add</code> from the project where you want to use the package. Use the
 package name both before <code>@</code> and in <code>subdirectory=</code>:</p>

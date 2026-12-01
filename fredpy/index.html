@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation for six Python packages for economic data.">
+        <meta name="description" content="Documentation for seven Python packages for economic data.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>FRED - econpy</title>
+        <title>FRED and ALFRED - econpy</title>
       
     
     
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              FRED
+              FRED and ALFRED
             
           </span>
         </div>
@@ -242,6 +242,8 @@
           
             <li><a class="docs-nav__link" href="#fetch-a-series">Fetch a series</a></li>
           
+            <li><a class="docs-nav__link" href="#fetch-historical-vintages-from-alfred">Fetch historical vintages from ALFRED</a></li>
+          
         </ul>
       </details>
     
@@ -289,7 +291,7 @@
     
       <li>
         <a class="docs-nav__link" href="./" aria-current="page">
-          FRED
+          FRED and ALFRED
         </a>
       </li>
     
@@ -317,6 +319,14 @@
       <li>
         <a class="docs-nav__link" href="../pwtpy/">
           Penn World Table
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../oecdpy/">
+          OECD Data Explorer
         </a>
       </li>
     
@@ -482,6 +492,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#fetch-historical-vintages-from-alfred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fetch historical vintages from ALFRED
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -500,7 +521,9 @@
 
 
 <h1 id="fredpy">fredpy<a class="headerlink" href="#fredpy" title="Permanent link">&para;</a></h1>
-<p>Fetch economic time series from the Federal Reserve Bank of St. Louis <a href="https://fred.stlouisfed.org/docs/api/fred/">FRED API v1</a>.</p>
+<p>Fetch economic time series and <a href="https://alfred.stlouisfed.org/">ALFRED</a>
+historical vintages through the Federal Reserve Bank of St. Louis
+<a href="https://fred.stlouisfed.org/docs/api/fred/">FRED API v1</a>. Both use the same API key.</p>
 <h2 id="install-from-github">Install from GitHub<a class="headerlink" href="#install-from-github" title="Permanent link">&para;</a></h2>
 <p>Requires Python 3.11+ and access to the private repository. Clone the repository
 and install only this package:</p>
@@ -574,9 +597,42 @@ The client's file lookup does not modify <code>os.environ</code>.</p>
 <code>realtime_end</code> for each observation. Missing values become <code>NaN</code>; observations
 are not filled or adjusted. <code>df.attrs["metadata"]</code> preserves frequency, unit,
 release and source details, the original series metadata, and the response's
-real-time date range. The client uses FRED's default current vintage; it does
-not fetch historical vintages. Other examples include daily Treasury yields (<code>DGS10</code>),
-quarterly real GDP (<code>GDPC1</code>), and annual real GDP growth (<code>A191RL1A225NBEA</code>).</p>
+real-time date range. By default, <code>series()</code> fetches the current FRED vintage.
+Other examples include daily Treasury yields (<code>DGS10</code>), quarterly real GDP
+(<code>GDPC1</code>), and annual real GDP growth (<code>A191RL1A225NBEA</code>).</p>
+<h2 id="fetch-historical-vintages-from-alfred">Fetch historical vintages from ALFRED<a class="headerlink" href="#fetch-historical-vintages-from-alfred" title="Permanent link">&para;</a></h2>
+<p>Pass <code>vintage</code> to read the values that were available on a particular date.
+Use <code>vintages()</code> to discover the dates when ALFRED added or revised data for
+the series. An as-of date can be any date within the archive, including days
+without a new release.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">vintages</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-04-25"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-05-30"</span><span class="p">))</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Compare two releases of the same GDP quarter.</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">quarter</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"start"</span><span class="p">:</span> <span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="s2">"2024-01-01"</span><span class="p">}</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">april</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="o">**</span><span class="n">quarter</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="s2">"2024-04-25"</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">may</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">,</span> <span class="o">**</span><span class="n">quarter</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="s2">"2024-05-30"</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">april</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">may</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+</code></pre></div>
+<p>Use <code>revisions()</code> to get every archived version in one DataFrame. Its <code>start</code>
+and <code>end</code> select <strong>observation dates</strong>, and <code>realtime_start</code> and <code>realtime_end</code>
+select the <strong>window when a value was known</strong>. All dates use <code>YYYY-MM-DD</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">history</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">revisions</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="s2">"GDPC1"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">realtime_start</span><span class="o">=</span><span class="s2">"2024-04-25"</span><span class="p">,</span> <span class="n">realtime_end</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">history</span><span class="p">[[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"realtime_start"</span><span class="p">,</span> <span class="s2">"realtime_end"</span><span class="p">]])</span>
+</code></pre></div>
+<p>Omit the real-time bounds to fetch the full archive for the chosen
+observations. Each row represents one value and its inclusive validity
+interval. ALFRED can clip intervals to the requested window, so a row's
+<code>realtime_start</code> may be the window start rather than the date of a new
+release. Use <code>vintages()</code> for actual series change dates. <code>9999-12-31</code>
+indicates an open-ended interval in the archive.</p>
+<p>Nonempty snapshots use metadata for the requested vintage. For <code>revisions()</code>,
+<code>frame.attrs["metadata"]["series_versions"]</code> holds the series metadata
+returned for the real-time window. <code>unit</code> and <code>frequency</code> are reported only
+when the returned metadata versions agree. Coverage and definitions can
+change over time; the client keeps values in their published units.</p>
 <p>The code is licensed under the <a href="../license/">MIT License</a>. FRED data remains
 subject to the applicable terms of use.</p>
 
