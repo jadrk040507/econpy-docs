@@ -266,9 +266,9 @@
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Time series</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Time series</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -294,16 +294,16 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">International datasets</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">International datasets</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -329,61 +329,36 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Mexico</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Mexico</span>
+          <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="../../">
-          mxmicrodata overview
+          Browse Mexican data
         </a>
       </li>
     
   
     
-      <li>
-        <a class="docs-nav__link" href="../../catalog/">
-          Release and field catalogues
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../../DICTIONARY/">
-          Variable dictionaries
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../../OUTPUT_FIELDS/">
-          Derived and administrative fields
-        </a>
-      </li>
-    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Data guides</summary>
+            <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="../../MICRODATA/">
-          Survey microdata
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../../PANELS/">
-          Panels and IMSS
+          Surveys
         </a>
       </li>
     
@@ -398,16 +373,16 @@
   
     
       <li>
-        <a class="docs-nav__link" href="../../CENSUS/">
-          Population census (ITER and AGEB)
+        <a class="docs-nav__link" href="../../PANELS/">
+          Longitudinal surveys
         </a>
       </li>
     
   
     
       <li>
-        <a class="docs-nav__link" href="../../INPC/">
-          Consumer prices (INPC)
+        <a class="docs-nav__link" href="../../CENSUS/">
+          Population census
         </a>
       </li>
     
@@ -422,14 +397,73 @@
   
     
       <li>
-        <a class="docs-nav__link" href="../../REFERENCE/">
-          mxmicrodata API reference
+        <a class="docs-nav__link" href="../../IMSS/">
+          Jobs and wages (IMSS)
         </a>
       </li>
     
   
-
-        </ul>
+    
+      <li>
+        <a class="docs-nav__link" href="../../INPC/">
+          Prices and CPI (INPC)
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Reference</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../DICTIONARY/">
+          Variable dictionaries
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../catalog/">
+          Release files and CSVs
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../OUTPUT_FIELDS/">
+          Derived output fields
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../REFERENCE/">
+          Python API
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+</ul>
+        
       </li>
     
   
@@ -489,34 +523,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="asg">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#harmonized-variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Harmonized variables
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#original-variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Original variables
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
     </ul>
@@ -537,134 +543,20 @@
 
 
 <h1 id="imss-asg-employment-variable-dictionary">IMSS · ASG employment variable dictionary<a class="headerlink" href="#imss-asg-employment-variable-dictionary" title="Permanent link">&para;</a></h1>
-<p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="original.csv">Original fields and definitions (CSV)</a></p>
+<p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../IMSS/">Dataset guide</a></p>
+<p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open the edition list under a module to see which periods its ranges include. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p><strong>Harmonized variables</strong> shows the Python names and their source inputs. See the harmonized CSV for units and comparability notes by edition.</p>
 <p>Under <strong>Original variables</strong>, a <code>source_…</code> name in <strong>Python column</strong> means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <p>The <a href="https://datos.imss.gob.mx/dataset/diccionario-de-datos-puestos-de-trabajo-afiliados-y-asegurados-sin-un-empleo-asociado">official IMSS workbook</a> has the original definitions and dimension codes. <code>layout-2026-07-21</code> is the workbook's update, not a data month. <code>2024-12</code> is a checked monthly header with definitions from that workbook. Check later or earlier actual headers before assuming the same columns.</p>
 <h2 id="asg"><code>asg</code><a class="headerlink" href="#asg" title="Permanent link">&para;</a></h2>
-<details>
+<details class="docs-edition-list">
 <summary>2 documented editions · 2024-12 to layout-2026-07-21</summary>
 <p>2024-12, layout-2026-07-21</p>
 </details>
 
-<h3 id="harmonized-variables">Harmonized variables<a class="headerlink" href="#harmonized-variables" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Python column</th>
-<th>Original inputs</th>
-<th>Definition</th>
-<th>Available in</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>age_band_code</code></td>
-<td><code>rango_edad</code></td>
-<td>Identificador de rango de edad</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>daily_contribution_wage_bill_mxn</code></td>
-<td><code>masa_sal_ta</code></td>
-<td>Masa salarial asociada a puestos de trabajo afiliados</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>imss_delegation_code</code></td>
-<td><code>cve_delegacion</code></td>
-<td>Identificador de la delegación de adscripción al IMSS</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>imss_industry_level_1_code</code></td>
-<td><code>sector_economico_1</code></td>
-<td>Identificador de sector económico a 1 posición (división, catálogo IMSS)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>imss_industry_level_2_code</code></td>
-<td><code>sector_economico_2</code></td>
-<td>Identificador de sector económico a 2 posiciones (grupo, catálogo IMSS)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>imss_industry_level_4_code</code></td>
-<td><code>sector_economico_4</code></td>
-<td>Identificador de sector económico a 4 posiciones (fracción, catálogo IMSS)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>imss_municipality_code</code></td>
-<td><code>cve_municipio</code></td>
-<td>Identificador del municipio (catálogo IMSS)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>imss_state_code</code></td>
-<td><code>cve_entidad</code></td>
-<td>Identificador de la entidad federativa (catálogo IMSS)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>imss_subdelegation_code</code></td>
-<td><code>cve_subdelegacion</code></td>
-<td>Identificador de la subdelegación de adscripción al IMSS</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>insured_total</code></td>
-<td><code>asegurados</code></td>
-<td>Número de asegurados</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>jobs_with_contribution_wage</code></td>
-<td><code>ta_sal</code></td>
-<td>Puestos de trabajo afiliados con un salario asociado</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>permanent_rural_jobs</code></td>
-<td><code>tpc</code></td>
-<td>Puestos de trabajo permanentes del campo</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>permanent_urban_jobs</code></td>
-<td><code>tpu</code></td>
-<td>Puestos de trabajo permanentes urbanos</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>registered_jobs</code></td>
-<td><code>ta</code></td>
-<td>Puestos de trabajo afiliados al IMSS (empleos asegurados o asegurados asociados a un empleo)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>sex_code</code></td>
-<td><code>sexo</code></td>
-<td>1: hombre 2: mujer</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>temporary_rural_jobs</code></td>
-<td><code>tec</code></td>
-<td>Puestos de trabajo eventuales del campo</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>temporary_urban_jobs</code></td>
-<td><code>teu</code></td>
-<td>Puestos de trabajo eventuales urbanos</td>
-<td>All (2)</td>
-</tr>
-</tbody>
-</table>
-<h3 id="original-variables">Original variables<a class="headerlink" href="#original-variables" title="Permanent link">&para;</a></h3>
+<details class="docs-variable-list">
+<summary>Original variables (30 source names)</summary>
 <table>
 <thead>
 <tr>
@@ -919,6 +811,125 @@
 </tr>
 </tbody>
 </table>
+</details>
+<h3>Harmonized variables</h3>
+
+<div class="docs-harmonized-table">
+<table>
+<thead>
+<tr>
+<th>Python column</th>
+<th>Original inputs</th>
+<th>Definition</th>
+<th>Available in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>age_band_code</code></td>
+<td><code>rango_edad</code></td>
+<td>Identificador de rango de edad</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>daily_contribution_wage_bill_mxn</code></td>
+<td><code>masa_sal_ta</code></td>
+<td>Masa salarial asociada a puestos de trabajo afiliados</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>imss_delegation_code</code></td>
+<td><code>cve_delegacion</code></td>
+<td>Identificador de la delegación de adscripción al IMSS</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>imss_industry_level_1_code</code></td>
+<td><code>sector_economico_1</code></td>
+<td>Identificador de sector económico a 1 posición (división, catálogo IMSS)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>imss_industry_level_2_code</code></td>
+<td><code>sector_economico_2</code></td>
+<td>Identificador de sector económico a 2 posiciones (grupo, catálogo IMSS)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>imss_industry_level_4_code</code></td>
+<td><code>sector_economico_4</code></td>
+<td>Identificador de sector económico a 4 posiciones (fracción, catálogo IMSS)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>imss_municipality_code</code></td>
+<td><code>cve_municipio</code></td>
+<td>Identificador del municipio (catálogo IMSS)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>imss_state_code</code></td>
+<td><code>cve_entidad</code></td>
+<td>Identificador de la entidad federativa (catálogo IMSS)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>imss_subdelegation_code</code></td>
+<td><code>cve_subdelegacion</code></td>
+<td>Identificador de la subdelegación de adscripción al IMSS</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>insured_total</code></td>
+<td><code>asegurados</code></td>
+<td>Número de asegurados</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>jobs_with_contribution_wage</code></td>
+<td><code>ta_sal</code></td>
+<td>Puestos de trabajo afiliados con un salario asociado</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>permanent_rural_jobs</code></td>
+<td><code>tpc</code></td>
+<td>Puestos de trabajo permanentes del campo</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>permanent_urban_jobs</code></td>
+<td><code>tpu</code></td>
+<td>Puestos de trabajo permanentes urbanos</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>registered_jobs</code></td>
+<td><code>ta</code></td>
+<td>Puestos de trabajo afiliados al IMSS (empleos asegurados o asegurados asociados a un empleo)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>sex_code</code></td>
+<td><code>sexo</code></td>
+<td>1: hombre 2: mujer</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>temporary_rural_jobs</code></td>
+<td><code>tec</code></td>
+<td>Puestos de trabajo eventuales del campo</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>temporary_urban_jobs</code></td>
+<td><code>teu</code></td>
+<td>Puestos de trabajo eventuales urbanos</td>
+<td>All (2)</td>
+</tr>
+</tbody>
+</table>
+</div>
 
 
 

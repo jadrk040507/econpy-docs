@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/DICTIONARY/">
       
       
-        <link rel="prev" href="../catalog/">
+        <link rel="prev" href="../INPC/">
       
       
-        <link rel="next" href="../OUTPUT_FIELDS/">
+        <link rel="next" href="../catalog/">
       
       
         
@@ -236,6 +236,12 @@
         <summary>On this page</summary>
         <ul class="md-nav__list">
           
+            <li><a class="docs-nav__link" href="#surveys">Surveys</a></li>
+          
+            <li><a class="docs-nav__link" href="#population-and-economic-censuses">Population and economic censuses</a></li>
+          
+            <li><a class="docs-nav__link" href="#jobs-wages-and-prices">Jobs, wages, and prices</a></li>
+          
             <li><a class="docs-nav__link" href="#how-to-read-a-dictionary">How to read a dictionary</a></li>
           
             <li><a class="docs-nav__link" href="#use-the-same-name-across-editions">Use the same name across editions</a></li>
@@ -274,9 +280,9 @@
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Time series</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Time series</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -302,16 +308,16 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">International datasets</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">International datasets</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -337,61 +343,36 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Mexico</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Mexico</span>
+          <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="../">
-          mxmicrodata overview
+          Browse Mexican data
         </a>
       </li>
     
   
     
-      <li>
-        <a class="docs-nav__link" href="../catalog/">
-          Release and field catalogues
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="./" aria-current="page">
-          Variable dictionaries
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../OUTPUT_FIELDS/">
-          Derived and administrative fields
-        </a>
-      </li>
-    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Data guides</summary>
+            <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="../MICRODATA/">
-          Survey microdata
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../PANELS/">
-          Panels and IMSS
+          Surveys
         </a>
       </li>
     
@@ -406,16 +387,16 @@
   
     
       <li>
-        <a class="docs-nav__link" href="../CENSUS/">
-          Population census (ITER and AGEB)
+        <a class="docs-nav__link" href="../PANELS/">
+          Longitudinal surveys
         </a>
       </li>
     
   
     
       <li>
-        <a class="docs-nav__link" href="../INPC/">
-          Consumer prices (INPC)
+        <a class="docs-nav__link" href="../CENSUS/">
+          Population census
         </a>
       </li>
     
@@ -430,14 +411,73 @@
   
     
       <li>
-        <a class="docs-nav__link" href="../REFERENCE/">
-          mxmicrodata API reference
+        <a class="docs-nav__link" href="../IMSS/">
+          Jobs and wages (IMSS)
         </a>
       </li>
     
   
-
-        </ul>
+    
+      <li>
+        <a class="docs-nav__link" href="../INPC/">
+          Prices and CPI (INPC)
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup" open>
+            <summary class="docs-nav__label">Reference</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
+        <a class="docs-nav__link" href="./" aria-current="page">
+          Variable dictionaries
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release files and CSVs
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../OUTPUT_FIELDS/">
+          Derived output fields
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          Python API
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+</ul>
+        
       </li>
     
   
@@ -487,6 +527,39 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#surveys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surveys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#population-and-economic-censuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Population and economic censuses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jobs-wages-and-prices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jobs, wages, and prices
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#how-to-read-a-dictionary" class="md-nav__link">
@@ -539,64 +612,31 @@
 
 
 <h1 id="variable-dictionaries">Variable dictionaries<a class="headerlink" href="#variable-dictionaries" title="Permanent link">&para;</a></h1>
-<p>Look up the provider's variable name, what it measures, and its
-<code>mxmicrodata</code> name. Provider labels and descriptions retain their
-original language. The tables are documentation, with no observations
-or respondent data.</p>
-<table>
-<thead>
-<tr>
-<th>Source</th>
-<th>Dictionaries and coverage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>ENOE</td>
-<td><a href="../dictionary/enoe/">Employment and occupation</a>, all five modules by quarter</td>
-</tr>
-<tr>
-<td>ENIGH</td>
-<td><a href="../dictionary/enigh/">Household income and expenditure</a>, all 17 tables in 2022 and 2024</td>
-</tr>
-<tr>
-<td>ENCO</td>
-<td><a href="../dictionary/enco/">Standard consumer confidence</a> and <a href="../dictionary/enco_ampliada/">ENCO Ampliada</a>, by month and module</td>
-</tr>
-<tr>
-<td>ENIM</td>
-<td><a href="../dictionary/enim/">Mexico MICS, 2015</a>, all five modules</td>
-</tr>
-<tr>
-<td>ENSANUT</td>
-<td><a href="../dictionary/ensanut/">ENSANUT Continua 2023 and 2024</a>, including the INSP response-code labels</td>
-</tr>
-<tr>
-<td>ENASEM</td>
-<td><a href="../dictionary/enasem/">Aging study</a>, original files for the 2018, 2021, and 2024 archives; <a href="../OUTPUT_FIELDS/#enasem">harmonized fields</a></td>
-</tr>
-<tr>
-<td>ENNViH</td>
-<td><a href="../OUTPUT_FIELDS/#ennvih">Book C roster</a>, harmonized fields and how to read the full original dictionary from each local Stata file</td>
-</tr>
-<tr>
-<td>Population census</td>
-<td><a href="../dictionary/iter/">ITER</a> and <a href="../dictionary/ageb/">urban AGEBs and blocks</a>, by census year</td>
-</tr>
-<tr>
-<td>Economic census</td>
-<td><a href="../dictionary/saic/">SAIC</a>, all published measure definitions and source codes across the five reference years</td>
-</tr>
-<tr>
-<td>IMSS</td>
-<td><a href="../dictionary/imss/">ASG employment cells</a>, all fields in the official layout, their definitions, and the package's output name</td>
-</tr>
-<tr>
-<td>INPC</td>
-<td><a href="../OUTPUT_FIELDS/#inegi-average-prices">Prices, quotes, replacements, change flags, and general CPI</a></td>
-</tr>
-</tbody>
-</table>
+<p>Look up a field's original name, official definition, and harmonized Python
+name. Definitions retain the provider's language. Each dataset page links
+to the CSV downloads for its documented releases.</p>
+<h2 id="surveys">Surveys<a class="headerlink" href="#surveys" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../dictionary/enoe/">ENOE</a>: employment and occupation.</li>
+<li><a href="../dictionary/enigh/">ENIGH</a>: household income and expenditure.</li>
+<li><a href="../dictionary/enco/">ENCO</a> and <a href="../dictionary/enco_ampliada/">ENCO Ampliada</a>: consumer confidence.</li>
+<li><a href="../dictionary/enim/">ENIM</a>: Mexico MICS.</li>
+<li><a href="../dictionary/ensanut/">ENSANUT Continua</a>: health and nutrition, including response labels.</li>
+<li><a href="../dictionary/enasem/">ENASEM</a>: health and aging; see also <a href="../OUTPUT_FIELDS/#enasem">core and tracking fields</a>.</li>
+<li><a href="../OUTPUT_FIELDS/#ennvih">ENNViH Book C</a>: roster fields and original Stata labels.</li>
+</ul>
+<h2 id="population-and-economic-censuses">Population and economic censuses<a class="headerlink" href="#population-and-economic-censuses" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Population census: <a href="../dictionary/iter/">ITER</a> and <a href="../dictionary/ageb/">urban AGEBs and blocks</a>.</li>
+<li><a href="../dictionary/saic/">SAIC</a>: Economic Census measures and definitions.</li>
+</ul>
+<h2 id="jobs-wages-and-prices">Jobs, wages, and prices<a class="headerlink" href="#jobs-wages-and-prices" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../dictionary/imss/">IMSS ASG</a>: registered jobs and contribution wages.</li>
+<li>INPC: <a href="../OUTPUT_FIELDS/#inegi-average-prices">average prices</a>,
+  <a href="../OUTPUT_FIELDS/#dof-notices-and-replication">DOF notices and replication</a>, and
+  <a href="../OUTPUT_FIELDS/#official-general-cpi">official CPI</a>.</li>
+</ul>
 <h2 id="how-to-read-a-dictionary">How to read a dictionary<a class="headerlink" href="#how-to-read-a-dictionary" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The web tables cover every documented edition of each module. Start with
@@ -697,7 +737,7 @@ that returns each output.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../catalog/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Release and field catalogues">
+          <a href="../INPC/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Prices and CPI (INPC)">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -707,20 +747,20 @@ that returns each output.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Release and field catalogues
+                Prices and CPI (INPC)
               </div>
             </div>
           </a>
         
         
           
-          <a href="../OUTPUT_FIELDS/" class="md-footer__link md-footer__link--next" aria-label="Next: Derived and administrative fields">
+          <a href="../catalog/" class="md-footer__link md-footer__link--next" aria-label="Next: Release files and CSVs">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Derived and administrative fields
+                Release files and CSVs
               </div>
             </div>
             <div class="md-footer__button md-icon">

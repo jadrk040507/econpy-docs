@@ -16,7 +16,7 @@
         <link rel="prev" href="../oecdpy/">
       
       
-        <link rel="next" href="catalog/">
+        <link rel="next" href="MICRODATA/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>mxmicrodata overview - econpy</title>
+        <title>Browse Mexican data - econpy</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#mxmicrodata" class="md-skip">
+        <a href="#mexican-data" class="md-skip">
           Skip to content
         </a>
       
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              mxmicrodata overview
+              Browse Mexican data
             
           </span>
         </div>
@@ -236,9 +236,11 @@
         <summary>On this page</summary>
         <ul class="md-nav__list">
           
-            <li><a class="docs-nav__link" href="#install-from-github">Install from GitHub</a></li>
+            <li><a class="docs-nav__link" href="#choose-a-table">Choose a dataset</a></li>
           
-            <li><a class="docs-nav__link" href="#choose-a-table">Choose a table</a></li>
+            <li><a class="docs-nav__link" href="#find-a-variable-or-release">Find a variable or release</a></li>
+          
+            <li><a class="docs-nav__link" href="#install-from-github">Install from GitHub</a></li>
           
             <li><a class="docs-nav__link" href="#read-a-published-table">Read a published table</a></li>
           
@@ -282,9 +284,9 @@
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Time series</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Time series</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -310,16 +312,16 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">International datasets</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">International datasets</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -345,61 +347,36 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Mexico</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Mexico</span>
+          <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="./" aria-current="page">
-          mxmicrodata overview
+          Browse Mexican data
         </a>
       </li>
     
   
     
-      <li>
-        <a class="docs-nav__link" href="catalog/">
-          Release and field catalogues
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="DICTIONARY/">
-          Variable dictionaries
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="OUTPUT_FIELDS/">
-          Derived and administrative fields
-        </a>
-      </li>
-    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Data guides</summary>
+            <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="MICRODATA/">
-          Survey microdata
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="PANELS/">
-          Panels and IMSS
+          Surveys
         </a>
       </li>
     
@@ -414,16 +391,16 @@
   
     
       <li>
-        <a class="docs-nav__link" href="CENSUS/">
-          Population census (ITER and AGEB)
+        <a class="docs-nav__link" href="PANELS/">
+          Longitudinal surveys
         </a>
       </li>
     
   
     
       <li>
-        <a class="docs-nav__link" href="INPC/">
-          Consumer prices (INPC)
+        <a class="docs-nav__link" href="CENSUS/">
+          Population census
         </a>
       </li>
     
@@ -438,14 +415,73 @@
   
     
       <li>
-        <a class="docs-nav__link" href="REFERENCE/">
-          mxmicrodata API reference
+        <a class="docs-nav__link" href="IMSS/">
+          Jobs and wages (IMSS)
         </a>
       </li>
     
   
-
-        </ul>
+    
+      <li>
+        <a class="docs-nav__link" href="INPC/">
+          Prices and CPI (INPC)
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Reference</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
+        <a class="docs-nav__link" href="DICTIONARY/">
+          Variable dictionaries
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="catalog/">
+          Release files and CSVs
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="OUTPUT_FIELDS/">
+          Derived output fields
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="REFERENCE/">
+          Python API
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+</ul>
+        
       </li>
     
   
@@ -497,6 +533,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#choose-a-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose a dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-a-variable-or-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find a variable or release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install-from-github" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -521,17 +579,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#choose-a-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Choose a table
-      
-    </span>
-  </a>
   
 </li>
       
@@ -624,13 +671,37 @@
 
 
 
-<h1 id="mxmicrodata">mxmicrodata<a class="headerlink" href="#mxmicrodata" title="Permanent link">&para;</a></h1>
-<p>Read public Mexican survey records, population and economic census
-aggregates, IMSS employment cells, and published consumer prices and
-indices. No provider API key is required; ENNViH uses locally obtained
-study files.</p>
+<h1 id="mexican-data">Mexican data<a class="headerlink" href="#mexican-data" title="Permanent link">&para;</a></h1>
+<p>Use <code>mxmicrodata</code> to read Mexican surveys, census aggregates, IMSS
+employment files, and consumer prices in Python.</p>
+<h2 id="choose-a-table">Choose a dataset<a class="headerlink" href="#choose-a-table" title="Permanent link">&para;</a></h2>
+<div class="docs-catalog">
+<ul>
+<li><a href="MICRODATA/">Survey records</a>
+  Employment, income, expenditure, health, and nutrition (ENOE, ENIGH, ENIM, ENSANUT).</li>
+<li><a href="ENCO/">Consumer confidence</a>
+  Household expectations and purchasing plans (ENCO and ENCO Ampliada).</li>
+<li><a href="PANELS/">Longitudinal surveys</a>
+  Interview history and links across survey waves (ENOE, ENASEM, ENNViH).</li>
+<li><a href="CENSUS/">Population census</a>
+  Population and housing by locality, municipality, AGEB, or block (ITER and AGEB).</li>
+<li><a href="SAIC/">Economic census</a>
+  Establishments, employment, and production by industry and area (SAIC).</li>
+<li><a href="IMSS/">Jobs and wages</a>
+  Monthly registered jobs and contribution wages by employer location (IMSS ASG).</li>
+<li><a href="INPC/">Prices and CPI</a>
+  Published product prices, substitutions, and the official consumer price index (INPC).</li>
+</ul>
+</div>
+<h2 id="find-a-variable-or-release">Find a variable or release<a class="headerlink" href="#find-a-variable-or-release" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><a href="DICTIONARY/">Variable dictionaries</a>:</strong> Original names, definitions, and harmonized names by dataset.</li>
+<li><strong><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/catalog/">Release files and CSVs</a>:</strong> Supported periods, source archives, and machine-readable crosswalks.</li>
+<li><strong><a href="REFERENCE/">Python API</a>:</strong> Reader arguments, return types, and metadata.</li>
+</ul>
 <h2 id="install-from-github">Install from GitHub<a class="headerlink" href="#install-from-github" title="Permanent link">&para;</a></h2>
-<p>Requires Python 3.11+ and access to this private repository.</p>
+<p>Requires Python 3.11+ and access to this private repository. No provider
+API key is required. ENNViH uses files obtained separately from the study.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/jadrk040507/econpy.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>econpy/mxmicrodata
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
@@ -650,55 +721,6 @@ the private repository:</p>
 install the optional readers for MATLAB, spreadsheet, and PDF files:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'mxmicrodata[price-history] @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=mxmicrodata'</span>
 </code></pre></div>
-<h2 id="choose-a-table">Choose a table<a class="headerlink" href="#choose-a-table" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>I need…</th>
-<th>Use</th>
-<th>A row represents…</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Published or harmonized survey responses</td>
-<td><a href="#read-a-published-table">Survey <code>Client</code></a></td>
-<td>A dwelling, household, person, questionnaire, or item, depending on the module</td>
-</tr>
-<tr>
-<td>Population counts by locality, municipality, state, urban AGEB, or block</td>
-<td><a href="CENSUS/">Population census</a></td>
-<td>A published geographic aggregate for one year</td>
-</tr>
-<tr>
-<td>Establishment counts and economic measures</td>
-<td><a href="SAIC/">SAIC</a></td>
-<td>An official aggregate by geography, industry, and size stratum</td>
-</tr>
-<tr>
-<td>Follow-up survey records or interview status</td>
-<td><a href="PANELS/">ENOE, ENASEM, or ENNViH</a></td>
-<td>A roster, person-wave, or tracking record, depending on the study</td>
-</tr>
-<tr>
-<td>Monthly registered jobs or contribution wages</td>
-<td><a href="PANELS/#imss-published-monthly-asg-cells">IMSS ASG</a></td>
-<td>A published employment cell, or a group of cells you summarize</td>
-</tr>
-<tr>
-<td>Published product prices or the official CPI</td>
-<td><a href="INPC/">INPC</a></td>
-<td>A price by specification and period, or a separate index observation</td>
-</tr>
-</tbody>
-</table>
-<p>The <a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/catalog/">release and field catalogues</a>
-list exact coverage by module and provide downloadable CSV crosswalks.
-The <a href="DICTIONARY/">variable dictionaries</a> show original provider names and
-definitions alongside the package's harmonized names, including original
-fields outside the reviewed mappings.
-The <a href="REFERENCE/">API reference</a> lists the options and return values for
-all readers.</p>
 <h2 id="read-a-published-table">Read a published table<a class="headerlink" href="#read-a-published-table" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
@@ -838,11 +860,9 @@ SCIAN Mexico 2023 classification and can attach municipal context to
 ITER, AGEB, or block tables. See the <a href="SAIC/">SAIC guide</a> for examples
 and the geography and price-basis caveats.</p>
 <h2 id="longitudinal-surveys-and-imss">Longitudinal surveys and IMSS<a class="headerlink" href="#longitudinal-surveys-and-imss" title="Permanent link">&para;</a></h2>
-<p>The <a href="PANELS/">panel and monthly employment guide</a> covers the ENOE
-rotating sample (<code>mxmicrodata.enoe</code>), ENASEM/MHAS (<code>mxmicrodata.enasem</code>),
-the three ENNViH/MxFLS rounds from locally downloaded official files
-(<code>mxmicrodata.ennvih</code>), and IMSS ASG monthly employment aggregates
-(<code>mxmicrodata.imss</code>). These products have distinct units and identifiers.</p>
+<p>Use the <a href="PANELS/">longitudinal survey guide</a> for follow-up records from
+ENOE, ENASEM, and ENNViH. Use the <a href="IMSS/">IMSS guide</a> for monthly job
+counts and contribution wages by employer location.</p>
 <h2 id="inpc-prices-and-indices">INPC prices and indices<a class="headerlink" href="#inpc-prices-and-indices" title="Permanent link">&para;</a></h2>
 <p>The <a href="INPC/">INPC guide</a> shows how to read Gagnon's 1993–2010 release
 and the subsequent DOF monthly price annexes in Python, as well as INEGI's public monthly
@@ -904,13 +924,13 @@ the original providers' access, attribution, and use terms.</p>
         
         
           
-          <a href="catalog/" class="md-footer__link md-footer__link--next" aria-label="Next: Release and field catalogues">
+          <a href="MICRODATA/" class="md-footer__link md-footer__link--next" aria-label="Next: Surveys">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Release and field catalogues
+                Surveys
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/CENSUS/">
       
       
-        <link rel="prev" href="../ENCO/">
+        <link rel="prev" href="../PANELS/">
       
       
-        <link rel="next" href="../INPC/">
+        <link rel="next" href="../SAIC/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Population census (ITER and AGEB) - econpy</title>
+        <title>Population census - econpy</title>
       
     
     
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Population census (ITER and AGEB)
+              Population census
             
           </span>
         </div>
@@ -278,9 +278,9 @@
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Time series</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Time series</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -306,16 +306,16 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">International datasets</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">International datasets</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -341,61 +341,36 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Mexico</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Mexico</span>
+          <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="../">
-          mxmicrodata overview
+          Browse Mexican data
         </a>
       </li>
     
   
     
-      <li>
-        <a class="docs-nav__link" href="../catalog/">
-          Release and field catalogues
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../DICTIONARY/">
-          Variable dictionaries
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../OUTPUT_FIELDS/">
-          Derived and administrative fields
-        </a>
-      </li>
-    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup" open>
+            <summary class="docs-nav__label">Data guides</summary>
+            <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="../MICRODATA/">
-          Survey microdata
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../PANELS/">
-          Panels and IMSS
+          Surveys
         </a>
       </li>
     
@@ -410,16 +385,16 @@
   
     
       <li>
-        <a class="docs-nav__link" href="./" aria-current="page">
-          Population census (ITER and AGEB)
+        <a class="docs-nav__link" href="../PANELS/">
+          Longitudinal surveys
         </a>
       </li>
     
   
     
       <li>
-        <a class="docs-nav__link" href="../INPC/">
-          Consumer prices (INPC)
+        <a class="docs-nav__link" href="./" aria-current="page">
+          Population census
         </a>
       </li>
     
@@ -434,14 +409,73 @@
   
     
       <li>
-        <a class="docs-nav__link" href="../REFERENCE/">
-          mxmicrodata API reference
+        <a class="docs-nav__link" href="../IMSS/">
+          Jobs and wages (IMSS)
         </a>
       </li>
     
   
-
-        </ul>
+    
+      <li>
+        <a class="docs-nav__link" href="../INPC/">
+          Prices and CPI (INPC)
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Reference</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../DICTIONARY/">
+          Variable dictionaries
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release files and CSVs
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../OUTPUT_FIELDS/">
+          Derived output fields
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          Python API
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+</ul>
+        
       </li>
     
   
@@ -568,6 +602,8 @@
 <p><code>mxmicrodata.census</code> reads official INEGI geographic aggregates. It does
 not read person or household records. For municipal establishment and
 employment measures, see the separate <a href="../SAIC/">Economic Census (SAIC)</a>.</p>
+<p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/iter/">ITER variable dictionary</a> ·
+<a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/ageb/">Urban AGEB and block variable dictionary</a></p>
 <h2 id="coverage-and-geographic-levels">Coverage and geographic levels<a class="headerlink" href="#coverage-and-geographic-levels" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -783,7 +819,7 @@ AGEB or block correspondence.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../ENCO/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Consumer confidence (ENCO)">
+          <a href="../PANELS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Longitudinal surveys">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -793,20 +829,20 @@ AGEB or block correspondence.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Consumer confidence (ENCO)
+                Longitudinal surveys
               </div>
             </div>
           </a>
         
         
           
-          <a href="../INPC/" class="md-footer__link md-footer__link--next" aria-label="Next: Consumer prices (INPC)">
+          <a href="../SAIC/" class="md-footer__link md-footer__link--next" aria-label="Next: Economic census (SAIC)">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Consumer prices (INPC)
+                Economic census (SAIC)
               </div>
             </div>
             <div class="md-footer__button md-icon">

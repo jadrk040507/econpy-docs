@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/PANELS/">
       
       
-        <link rel="prev" href="../MICRODATA/">
+        <link rel="prev" href="../ENCO/">
       
       
-        <link rel="next" href="../ENCO/">
+        <link rel="next" href="../CENSUS/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Panels and IMSS - econpy</title>
+        <title>Longitudinal surveys - econpy</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#longitudinal-survey-files-and-monthly-employment-registers" class="md-skip">
+        <a href="#longitudinal-surveys-enoe-enasem-and-ennvih" class="md-skip">
           Skip to content
         </a>
       
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Panels and IMSS
+              Longitudinal surveys
             
           </span>
         </div>
@@ -242,8 +242,6 @@
           
             <li><a class="docs-nav__link" href="#ennvih-mexican-family-life-survey">ENNViH / Mexican Family Life Survey</a></li>
           
-            <li><a class="docs-nav__link" href="#imss-published-monthly-asg-cells">IMSS: published monthly ASG cells</a></li>
-          
         </ul>
       </details>
     
@@ -276,9 +274,9 @@
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Time series</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Time series</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -304,16 +302,16 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">International datasets</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">International datasets</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -339,61 +337,36 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Mexico</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Mexico</span>
+          <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="../">
-          mxmicrodata overview
+          Browse Mexican data
         </a>
       </li>
     
   
     
-      <li>
-        <a class="docs-nav__link" href="../catalog/">
-          Release and field catalogues
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../DICTIONARY/">
-          Variable dictionaries
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../OUTPUT_FIELDS/">
-          Derived and administrative fields
-        </a>
-      </li>
-    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup" open>
+            <summary class="docs-nav__label">Data guides</summary>
+            <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="../MICRODATA/">
-          Survey microdata
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="./" aria-current="page">
-          Panels and IMSS
+          Surveys
         </a>
       </li>
     
@@ -408,16 +381,16 @@
   
     
       <li>
-        <a class="docs-nav__link" href="../CENSUS/">
-          Population census (ITER and AGEB)
+        <a class="docs-nav__link" href="./" aria-current="page">
+          Longitudinal surveys
         </a>
       </li>
     
   
     
       <li>
-        <a class="docs-nav__link" href="../INPC/">
-          Consumer prices (INPC)
+        <a class="docs-nav__link" href="../CENSUS/">
+          Population census
         </a>
       </li>
     
@@ -432,14 +405,73 @@
   
     
       <li>
-        <a class="docs-nav__link" href="../REFERENCE/">
-          mxmicrodata API reference
+        <a class="docs-nav__link" href="../IMSS/">
+          Jobs and wages (IMSS)
         </a>
       </li>
     
   
-
-        </ul>
+    
+      <li>
+        <a class="docs-nav__link" href="../INPC/">
+          Prices and CPI (INPC)
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Reference</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../DICTIONARY/">
+          Variable dictionaries
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release files and CSVs
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../OUTPUT_FIELDS/">
+          Derived output fields
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          Python API
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+</ul>
+        
       </li>
     
   
@@ -523,34 +555,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#imss-published-monthly-asg-cells" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        IMSS: published monthly ASG cells
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="IMSS: published monthly ASG cells">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#imss-grouping-fields-and-measures" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        IMSS grouping fields and measures
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -568,7 +572,7 @@
 
 
 
-<h1 id="longitudinal-survey-files-and-monthly-employment-registers">Longitudinal survey files and monthly employment registers<a class="headerlink" href="#longitudinal-survey-files-and-monthly-employment-registers" title="Permanent link">&para;</a></h1>
+<h1 id="longitudinal-surveys-enoe-enasem-and-ennvih">Longitudinal surveys: ENOE, ENASEM, and ENNViH<a class="headerlink" href="#longitudinal-surveys-enoe-enasem-and-ennvih" title="Permanent link">&para;</a></h1>
 <table>
 <thead>
 <tr>
@@ -593,14 +597,10 @@
 <td>Local files keyed by <code>"2002"</code>, <code>"2005-2006"</code>, <code>"2009-2012"</code></td>
 <td>Published person links in Book C rosters</td>
 </tr>
-<tr>
-<td>IMSS ASG</td>
-<td>Month strings such as <code>"2024-12"</code> from the official portal</td>
-<td>Aggregate employment counts and wage sums; no person links</td>
-</tr>
 </tbody>
 </table>
 <h2 id="enoe-rotating-dwelling-sample">ENOE: rotating dwelling sample<a class="headerlink" href="#enoe-rotating-dwelling-sample" title="Permanent link">&para;</a></h2>
+<p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enoe/">ENOE variable dictionary</a> · <a href="../MICRODATA/#enoe-employment-and-occupation">Survey guide</a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">enoe</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">enoe</span><span class="o">.</span><span class="n">panel</span><span class="p">(</span>
@@ -666,6 +666,7 @@ and <a href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/segui
 The 2020 interruption and telephone-sample transition are outside the
 supported range.</p>
 <h2 id="enasem-mexican-health-and-aging-study">ENASEM / Mexican Health and Aging Study<a class="headerlink" href="#enasem-mexican-health-and-aging-study" title="Permanent link">&para;</a></h2>
+<p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enasem/">ENASEM variable dictionary</a> · <a href="../OUTPUT_FIELDS/#enasem">Core and tracking fields</a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.enasem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">aging</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/enasem"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -699,6 +700,7 @@ published tables in the 2018, 2021 and 2024 archives. <code>harmonize()</code> a
 <p>The first count refers to CSV members, the second to core rows and
 successful tracker matches, and the third to master-file records.</p>
 <h2 id="ennvih-mexican-family-life-survey">ENNViH / Mexican Family Life Survey<a class="headerlink" href="#ennvih-mexican-family-life-survey" title="Permanent link">&para;</a></h2>
+<p><a href="../OUTPUT_FIELDS/#ennvih">Book C fields and Stata labels</a></p>
 <p>Register and download the original <strong>Book C</strong> Stata archives from the
 <a href="https://www.ennvih-mxfls.org/english/">study website</a>. The package does not
 automate registration or distribute those files.</p>
@@ -726,93 +728,9 @@ consult the provider's separate weight files for the target population.</p>
 <p><code>family.attrs["metadata"]["link_diagnostics"]</code> reports original roster
 rows, uniquely linkable rows, and ambiguous rows per release, before the
 <code>current_only</code> output filter.</p>
-<h2 id="imss-published-monthly-asg-cells">IMSS: published monthly ASG cells<a class="headerlink" href="#imss-published-monthly-asg-cells" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.imss</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">imss</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/imss"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">jobs</span> <span class="o">=</span> <span class="n">imss</span><span class="o">.</span><span class="n">series</span><span class="p">(</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">months</span><span class="o">=</span><span class="p">[</span><span class="s2">"2024-11"</span><span class="p">,</span> <span class="s2">"2024-12"</span><span class="p">],</span> <span class="n">group_by</span><span class="o">=</span><span class="s2">"imss_state_code"</span><span class="p">,</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"registered_jobs"</span><span class="p">,</span> <span class="s2">"permanent_urban_jobs"</span><span class="p">],</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
-</code></pre></div>
-<p>The <a href="https://datos.imss.gob.mx/group/asegurados">ASG portal</a> publishes
-monthly employer-registration aggregates, <strong>not worker or firm records</strong>.
-For an online query, set <code>download_dir</code>. For a local CSV, <code>path=</code> can be
-used without it. If an older file uses a different encoding, pass
-its encoding to <code>Client(encoding=...)</code>; the default is <code>utf-8-sig</code>.
-If the portal refuses programmatic access, download the official files and
-pass <code>paths={"2024-11": "...", "2024-12": "..."}</code> to <code>series()</code>, or pass a
-single <code>path=</code> to <code>raw()</code> or <code>iter_table()</code>. The client also accepts direct
-resource URLs supplied by the caller. Distinct URLs for the same month
-have separate cache files; catalog downloads retain their source URL on
-cache hits. <code>series()</code> processes large files in
-chunks, summing cell counts within each requested month before stacking;
-an incomplete sum stays missing. To compute the average daily contribution
-wage, use the summed wage bill divided by <code>jobs_with_contribution_wage</code>,
-not the total number of jobs. Published ASG fields outside the reviewed
-crosswalk remain accessible under their source names in <code>raw()</code> or as
-<code>source__</code> fields in <code>table()</code>.</p>
-<h3 id="imss-grouping-fields-and-measures">IMSS grouping fields and measures<a class="headerlink" href="#imss-grouping-fields-and-measures" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Source field</th>
-<th>Normalized field</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>cve_delegacion</code>, <code>cve_subdelegacion</code></td>
-<td><code>imss_delegation_code</code>, <code>imss_subdelegation_code</code></td>
-</tr>
-<tr>
-<td><code>cve_entidad</code>, <code>cve_municipio</code></td>
-<td><code>imss_state_code</code>, <code>imss_municipality_code</code></td>
-</tr>
-<tr>
-<td><code>sector_economico_1</code> through <code>sector_economico_4</code></td>
-<td><code>imss_industry_level_1_code</code> through <code>imss_industry_level_4_code</code></td>
-</tr>
-<tr>
-<td><code>sexo</code>, <code>rango_edad</code></td>
-<td><code>sex_code</code>, <code>age_band_code</code></td>
-</tr>
-<tr>
-<td><code>ta</code>, <code>asegurados</code>, <code>ta_sal</code></td>
-<td><code>registered_jobs</code>, <code>insured_total</code>, <code>jobs_with_contribution_wage</code></td>
-</tr>
-<tr>
-<td><code>tpu</code>, <code>tpc</code>, <code>teu</code>, <code>tec</code></td>
-<td><code>permanent_urban_jobs</code>, <code>permanent_rural_jobs</code>, <code>temporary_urban_jobs</code>, <code>temporary_rural_jobs</code></td>
-</tr>
-<tr>
-<td><code>masa_sal_ta</code></td>
-<td><code>daily_contribution_wage_bill_mxn</code></td>
-</tr>
-</tbody>
-</table>
-<p><code>series()</code> accepts one or several normalized grouping fields and sums
-the selected measures within each month. Its output key is <code>month</code>
-plus the fields in <code>group_by=</code>. Include both state and municipality
-when the analysis needs to retain both code levels.</p>
-<p>To compute a monthly mean daily contribution wage for a state, request
-its wage bill and the corresponding job count:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">state_wages</span> <span class="o">=</span> <span class="n">imss</span><span class="o">.</span><span class="n">series</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">months</span><span class="o">=</span><span class="p">[</span><span class="s2">"2024-11"</span><span class="p">,</span> <span class="s2">"2024-12"</span><span class="p">],</span> <span class="n">group_by</span><span class="o">=</span><span class="s2">"imss_state_code"</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"daily_contribution_wage_bill_mxn"</span><span class="p">,</span> <span class="s2">"jobs_with_contribution_wage"</span><span class="p">],</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">wage_jobs</span> <span class="o">=</span> <span class="n">state_wages</span><span class="p">[</span><span class="s2">"jobs_with_contribution_wage"</span><span class="p">]</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">state_wages</span><span class="p">[</span><span class="s2">"mean_daily_contribution_wage_mxn"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">state_wages</span><span class="p">[</span><span class="s2">"daily_contribution_wage_bill_mxn"</span><span class="p">]</span> <span class="o">/</span> <span class="n">wage_jobs</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wage_jobs</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">)</span>
-</code></pre></div>
-<p>The result is missing when the wage sum or matching denominator is
-unavailable or the denominator is zero.</p>
-<p>Employment is measured at the employer's registered location, not the
-worker's residence. Jobs need not correspond one-to-one to people.
-Delegation, employer municipality, and economic-sector codes belong to
-IMSS catalogs. This API does not equate them with INEGI municipalities,
-SAIC/SCIAN sectors, or survey estimates of formal employment.</p>
+<p><span id="imss-published-monthly-asg-cells"></span>
+<span id="imss-grouping-fields-and-measures"></span></p>
+<p>Looking for administrative employment records? See <a href="../IMSS/">IMSS monthly jobs and wages</a>.</p>
 
 
 
@@ -848,7 +766,7 @@ SAIC/SCIAN sectors, or survey estimates of formal employment.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../MICRODATA/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Survey microdata">
+          <a href="../ENCO/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Consumer confidence (ENCO)">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -858,20 +776,20 @@ SAIC/SCIAN sectors, or survey estimates of formal employment.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Survey microdata
+                Consumer confidence (ENCO)
               </div>
             </div>
           </a>
         
         
           
-          <a href="../ENCO/" class="md-footer__link md-footer__link--next" aria-label="Next: Consumer confidence (ENCO)">
+          <a href="../CENSUS/" class="md-footer__link md-footer__link--next" aria-label="Next: Population census">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Consumer confidence (ENCO)
+                Population census
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/MICRODATA/">
       
       
-        <link rel="prev" href="../OUTPUT_FIELDS/">
+        <link rel="prev" href="../">
       
       
-        <link rel="next" href="../PANELS/">
+        <link rel="next" href="../ENCO/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Survey microdata - econpy</title>
+        <title>Surveys - econpy</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#survey-microdata-reference" class="md-skip">
+        <a href="#survey-records-enoe-enigh-enim-and-ensanut" class="md-skip">
           Skip to content
         </a>
       
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Survey microdata
+              Surveys
             
           </span>
         </div>
@@ -278,9 +278,9 @@
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Time series</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Time series</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -306,16 +306,16 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">International datasets</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">International datasets</span>
+          <ul class="md-nav__list">
   
     
       <li>
@@ -341,61 +341,36 @@
       </li>
     
   
-
-        </ul>
+</ul>
+        
       </li>
     
   
     
       <li class="docs-nav__group">
-        <span class="docs-nav__label">Mexico</span>
-        <ul class="md-nav__list">
-          
+        
+          <span class="docs-nav__label">Mexico</span>
+          <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="../">
-          mxmicrodata overview
+          Browse Mexican data
         </a>
       </li>
     
   
     
-      <li>
-        <a class="docs-nav__link" href="../catalog/">
-          Release and field catalogues
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../DICTIONARY/">
-          Variable dictionaries
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../OUTPUT_FIELDS/">
-          Derived and administrative fields
-        </a>
-      </li>
-    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup" open>
+            <summary class="docs-nav__label">Data guides</summary>
+            <ul class="md-nav__list">
   
     
       <li>
         <a class="docs-nav__link" href="./" aria-current="page">
-          Survey microdata
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../PANELS/">
-          Panels and IMSS
+          Surveys
         </a>
       </li>
     
@@ -410,16 +385,16 @@
   
     
       <li>
-        <a class="docs-nav__link" href="../CENSUS/">
-          Population census (ITER and AGEB)
+        <a class="docs-nav__link" href="../PANELS/">
+          Longitudinal surveys
         </a>
       </li>
     
   
     
       <li>
-        <a class="docs-nav__link" href="../INPC/">
-          Consumer prices (INPC)
+        <a class="docs-nav__link" href="../CENSUS/">
+          Population census
         </a>
       </li>
     
@@ -434,14 +409,73 @@
   
     
       <li>
-        <a class="docs-nav__link" href="../REFERENCE/">
-          mxmicrodata API reference
+        <a class="docs-nav__link" href="../IMSS/">
+          Jobs and wages (IMSS)
         </a>
       </li>
     
   
-
-        </ul>
+    
+      <li>
+        <a class="docs-nav__link" href="../INPC/">
+          Prices and CPI (INPC)
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Reference</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../DICTIONARY/">
+          Variable dictionaries
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release files and CSVs
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../OUTPUT_FIELDS/">
+          Derived output fields
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          Python API
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+</ul>
+        
       </li>
     
   
@@ -581,19 +615,18 @@
 
 
 
-<h1 id="survey-microdata-reference">Survey microdata reference<a class="headerlink" href="#survey-microdata-reference" title="Permanent link">&para;</a></h1>
-<p>The <a href="../#read-a-published-table">package README</a> lists supported
-releases. Survey <code>Client.table()</code> and <code>Client.raw()</code> return the same source
-records and column names. Columns are strings: keep identifiers as text
-and interpret blanks, skip codes, and nonresponse using the release's
-dictionary before converting analysis variables. Rows can include listed
-or selected units without a completed interview.</p>
-<p><code>Client.harmonized()</code> keeps the same rows, adds <code>release</code>, and applies the
-reviewed mappings listed by <code>crosswalk()</code>. Releases can be stacked but are
-never linked respondent by respondent. Where no mapping has been verified,
-the column remains original text under a release-specific name, or can be
-read unchanged through <code>raw()</code>.</p>
-<h3 id="choose-raw-fields-harmonized-fields-or-a-join">Choose raw fields, harmonized fields, or a join<a class="headerlink" href="#choose-raw-fields-harmonized-fields-or-a-join" title="Permanent link">&para;</a></h3>
+<h1 id="survey-records-enoe-enigh-enim-and-ensanut">Survey records: ENOE, ENIGH, ENIM, and ENSANUT<a class="headerlink" href="#survey-records-enoe-enigh-enim-and-ensanut" title="Permanent link">&para;</a></h1>
+<p>Use this guide to choose a survey module, identify its row unit, and
+check weights and keys. See <a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/catalog/">release files and CSVs</a>
+for supported periods and archive names.</p>
+<p>For consumer confidence, see <a href="../ENCO/">ENCO and ENCO Ampliada</a>.
+For follow-up records, see <a href="../PANELS/">ENOE, ENASEM, and ENNViH panels</a>.</p>
+<h2 id="choose-raw-fields-harmonized-fields-or-a-join">Choose raw fields, harmonized fields, or a join<a class="headerlink" href="#choose-raw-fields-harmonized-fields-or-a-join" title="Permanent link">&para;</a></h2>
+<p><code>Client.raw()</code> and <code>Client.table()</code> return the original codes as strings,
+including identifiers, blanks, and survey-specific special codes.
+<code>Client.harmonized()</code> adds <code>release</code>, applies the mappings in <code>crosswalk()</code>,
+and can stack releases. It does not link respondents over time. It keeps
+unmapped fields as source text under release-specific names by default.</p>
 <p>Use <code>columns=</code> for original mnemonics and <code>variables=</code> for reviewed
 output names. Include both identifiers and analysis fields when reading
 raw tables for a join. Use tables from the same release, check each
@@ -625,6 +658,7 @@ to both <code>raw()</code> calls.</p>
 Inspect blanks or unmatched keys before applying an estimation filter.
 For stacks with multiple releases, include the release code in the key.</p>
 <h2 id="enoe-employment-and-occupation">ENOE · Employment and occupation<a class="headerlink" href="#enoe-employment-and-occupation" title="Permanent link">&para;</a></h2>
+<p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enoe/">Original and harmonized ENOE variables</a></p>
 <table>
 <thead>
 <tr>
@@ -715,6 +749,7 @@ For stacks with multiple releases, include the release code in the key.</p>
 <p>These are expansion-weighted point totals. Use the appropriate design
 strata and PSUs to estimate standard errors.</p>
 <h2 id="enigh-household-income-and-expenditure-new-series">ENIGH · Household income and expenditure, New Series<a class="headerlink" href="#enigh-household-income-and-expenditure-new-series" title="Permanent link">&para;</a></h2>
+<p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enigh/">Original and harmonized ENIGH variables</a></p>
 <table>
 <thead>
 <tr>
@@ -787,6 +822,7 @@ and <a href="https://www.inegi.org.mx/rnm/index.php/catalog/1116/data-dictionary
 the <a href="https://www.inegi.org.mx/contenidos/programas/enigh/nc/2024/microdatos/889463924494.pdf">2024 database description</a>,
 and INEGI's <a href="https://www.inegi.org.mx/contenidos/programas/enigh/nc/2024/microdatos/889463924845.pdf">example calculations</a>.</p>
 <h2 id="enim-2015-mexico-mics">ENIM 2015 · Mexico MICS<a class="headerlink" href="#enim-2015-mexico-mics" title="Permanent link">&para;</a></h2>
+<p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enim/">Original and harmonized ENIM variables</a></p>
 <table>
 <thead>
 <tr>
@@ -853,6 +889,7 @@ questionnaire items, use its crosswalk:</p>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>                <span class="p">[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"source_codes"</span><span class="p">,</span> <span class="s2">"comparability"</span><span class="p">]])</span>
 </code></pre></div>
 <h2 id="ensanut-continua-health-and-nutrition">ENSANUT Continua · Health and nutrition<a class="headerlink" href="#ensanut-continua-health-and-nutrition" title="Permanent link">&para;</a></h2>
+<p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/ensanut/">Original and harmonized ENSANUT variables and response codes</a></p>
 <table>
 <thead>
 <tr>
@@ -950,7 +987,7 @@ apply the module's eligibility and weighting rules.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../OUTPUT_FIELDS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Derived and administrative fields">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Browse Mexican data">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -960,20 +997,20 @@ apply the module's eligibility and weighting rules.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Derived and administrative fields
+                Browse Mexican data
               </div>
             </div>
           </a>
         
         
           
-          <a href="../PANELS/" class="md-footer__link md-footer__link--next" aria-label="Next: Panels and IMSS">
+          <a href="../ENCO/" class="md-footer__link md-footer__link--next" aria-label="Next: Consumer confidence (ENCO)">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Panels and IMSS
+                Consumer confidence (ENCO)
               </div>
             </div>
             <div class="md-footer__button md-icon">
