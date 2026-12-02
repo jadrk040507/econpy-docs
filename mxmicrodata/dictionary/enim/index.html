@@ -1,0 +1,7155 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for seven Python packages for economic data.">
+      
+      
+      
+        <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enim/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/econpy.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>ENIM variable dictionary - econpy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/reference.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#enim-variable-dictionary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="econpy" class="md-header__button md-logo" aria-label="econpy" data-md-component="logo">
+      <span class="docs-wordmark">econpy</span>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            econpy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ENIM variable dictionary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jadrk040507/econpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    econpy on GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav id="docs-navigation" class="md-nav md-nav--primary docs-nav" aria-label="Navigation" data-md-level="0">
+  <div class="docs-nav__drawer-bar">
+    <a class="docs-wordmark" href="../../..">econpy</a>
+    <button class="docs-nav__close md-icon" type="button" aria-label="Close navigation">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+  <div class="docs-nav__body" data-md-scrollfix>
+    
+    
+    
+      <details class="docs-nav__contents">
+        <summary>On this page</summary>
+        <ul class="md-nav__list">
+          
+            <li><a class="docs-nav__link" href="#cd-2015">cd · 2015</a></li>
+          
+            <li><a class="docs-nav__link" href="#ch-2015">ch · 2015</a></li>
+          
+            <li><a class="docs-nav__link" href="#hh-2015">hh · 2015</a></li>
+          
+            <li><a class="docs-nav__link" href="#hl-2015">hl · 2015</a></li>
+          
+            <li><a class="docs-nav__link" href="#wm-2015">wm · 2015</a></li>
+          
+        </ul>
+      </details>
+    
+    <ul class="md-nav__list">
+      
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../..">
+          Overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../install/">
+          Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../data/">
+          Working with data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">Time series</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../inegipy/">
+          INEGI Indicator Bank
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../banxicopy/">
+          Banxico SIE
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../fredpy/">
+          FRED and ALFRED
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">International datasets</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../wdipy/">
+          World Development Indicators
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../pwtpy/">
+          Penn World Table
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../oecdpy/">
+          OECD Data Explorer
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">Mexico</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../">
+          mxmicrodata overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../catalog/">
+          Release and field catalogues
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../DICTIONARY/">
+          Variable dictionaries
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../OUTPUT_FIELDS/">
+          Derived and administrative fields
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../MICRODATA/">
+          Survey microdata
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../PANELS/">
+          Panels and IMSS
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../ENCO/">
+          Consumer confidence (ENCO)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../CENSUS/">
+          Population census (ITER and AGEB)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../INPC/">
+          Consumer prices (INPC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../SAIC/">
+          Economic census (SAIC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../REFERENCE/">
+          mxmicrodata API reference
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../license/">
+          License
+        </a>
+      </li>
+    
+  
+
+    </ul>
+    
+      <div class="docs-nav__source"><a href="https://github.com/jadrk040507/econpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    econpy on GitHub
+  </div>
+</a></div>
+    
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cd-2015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cd · 2015
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ch-2015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ch · 2015
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hh-2015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hh · 2015
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hl-2015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hl · 2015
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wm-2015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wm · 2015
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="enim-variable-dictionary">ENIM variable dictionary<a class="headerlink" href="#enim-variable-dictionary" title="Permanent link">&para;</a></h1>
+<p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="original.csv">Original fields and definitions (CSV)</a></p>
+<p>This page shows each table's latest covered release. The CSV includes <strong>all covered releases</strong>, including earlier codes, descriptions, source types, lengths, catalogues and valid ranges where supplied. For uncatalogued fields, an empty description means no label is available in the checked material.</p>
+<p><a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
+<h2 id="cd-2015"><code>cd</code> · 2015<a class="headerlink" href="#cd-2015" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Original code</th>
+<th>Official label</th>
+<th>Definition</th>
+<th>Harmonized output or use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cdweight</code></td>
+<td>5-17 sample weight</td>
+<td></td>
+<td>module_weight</td>
+</tr>
+<tr>
+<td><code>CF1</code></td>
+<td>Numero de conglomerado</td>
+<td></td>
+<td>source_enim_2015_cd__CF1</td>
+</tr>
+<tr>
+<td><code>CF12H</code></td>
+<td>Inicio de la entrevista - Hora</td>
+<td></td>
+<td>source_enim_2015_cd__CF12H</td>
+</tr>
+<tr>
+<td><code>CF12M</code></td>
+<td>Inicio de la entrevista - Minutos</td>
+<td></td>
+<td>source_enim_2015_cd__CF12M</td>
+</tr>
+<tr>
+<td><code>CF13H</code></td>
+<td>Fin de la entrevista - Hora</td>
+<td></td>
+<td>source_enim_2015_cd__CF13H</td>
+</tr>
+<tr>
+<td><code>CF13M</code></td>
+<td>Fin de la entrevista - Minutos</td>
+<td></td>
+<td>source_enim_2015_cd__CF13M</td>
+</tr>
+<tr>
+<td><code>CF2</code></td>
+<td>Numero de hogar</td>
+<td></td>
+<td>source_enim_2015_cd__CF2</td>
+</tr>
+<tr>
+<td><code>CF4</code></td>
+<td>Numero de linea del niño</td>
+<td></td>
+<td>person_line</td>
+</tr>
+<tr>
+<td><code>CF6</code></td>
+<td>Numero de linea de la madre / cuidadora</td>
+<td></td>
+<td>source_enim_2015_cd__CF6</td>
+</tr>
+<tr>
+<td><code>CF7</code></td>
+<td>Resultado de la entrevista de personas de 5 a 17 años</td>
+<td></td>
+<td>source_enim_2015_cd__CF7</td>
+</tr>
+<tr>
+<td><code>CF8D</code></td>
+<td>Día de la entrevista</td>
+<td></td>
+<td>source_enim_2015_cd__CF8D</td>
+</tr>
+<tr>
+<td><code>CF8M</code></td>
+<td>Mes de la entrevista</td>
+<td></td>
+<td>source_enim_2015_cd__CF8M</td>
+</tr>
+<tr>
+<td><code>CF8Y</code></td>
+<td>Año de la entrevista</td>
+<td></td>
+<td>source_enim_2015_cd__CF8Y</td>
+</tr>
+<tr>
+<td><code>CFD1</code></td>
+<td>Usa lentes</td>
+<td></td>
+<td>source_enim_2015_cd__CFD1</td>
+</tr>
+<tr>
+<td><code>CFD10</code></td>
+<td>Dificultad para caminar con aparato</td>
+<td></td>
+<td>source_enim_2015_cd__CFD10</td>
+</tr>
+<tr>
+<td><code>CFD11</code></td>
+<td>Dificultad para caminar 500 mts con aparato</td>
+<td></td>
+<td>source_enim_2015_cd__CFD11</td>
+</tr>
+<tr>
+<td><code>CFD11A</code></td>
+<td>Tipo de dificultad para caminar 500 mts con aparato</td>
+<td></td>
+<td>source_enim_2015_cd__CFD11A</td>
+</tr>
+<tr>
+<td><code>CFD11B</code></td>
+<td>Preocupacion sobre esta discapacidad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD11B</td>
+</tr>
+<tr>
+<td><code>CFD12</code></td>
+<td>Dificultad para caminar 100 mts comparado con otros</td>
+<td></td>
+<td>source_enim_2015_cd__CFD12</td>
+</tr>
+<tr>
+<td><code>CFD13</code></td>
+<td>Dificultad para caminar 500 mts comparado con otros</td>
+<td></td>
+<td>source_enim_2015_cd__CFD13</td>
+</tr>
+<tr>
+<td><code>CFD13A</code></td>
+<td>Tipo de dificultad para caminar 500 mts</td>
+<td></td>
+<td>source_enim_2015_cd__CFD13A</td>
+</tr>
+<tr>
+<td><code>CFD13B</code></td>
+<td>Preocupacion sobre esta discapacidad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD13B</td>
+</tr>
+<tr>
+<td><code>CFD14</code></td>
+<td>Dificultad en cuidado personal</td>
+<td></td>
+<td>source_enim_2015_cd__CFD14</td>
+</tr>
+<tr>
+<td><code>CFD14AA</code></td>
+<td>Cuidado personal: Disposición para comer</td>
+<td></td>
+<td>source_enim_2015_cd__CFD14AA</td>
+</tr>
+<tr>
+<td><code>CFD14AB</code></td>
+<td>Cuidado personal: Elección de la ropa</td>
+<td></td>
+<td>source_enim_2015_cd__CFD14AB</td>
+</tr>
+<tr>
+<td><code>CFD14AC</code></td>
+<td>Cuidado personal: Necesita repetidos recordatorios</td>
+<td></td>
+<td>source_enim_2015_cd__CFD14AC</td>
+</tr>
+<tr>
+<td><code>CFD14AD</code></td>
+<td>Cuidado personal: Capacidad física para comer</td>
+<td></td>
+<td>source_enim_2015_cd__CFD14AD</td>
+</tr>
+<tr>
+<td><code>CFD14AE</code></td>
+<td>Cuidado personal: Capacidad física para vestirse</td>
+<td></td>
+<td>source_enim_2015_cd__CFD14AE</td>
+</tr>
+<tr>
+<td><code>CFD14AQ</code></td>
+<td>Cuidado personal: NR</td>
+<td></td>
+<td>source_enim_2015_cd__CFD14AQ</td>
+</tr>
+<tr>
+<td><code>CFD14AX</code></td>
+<td>Cuidado personal: Otro</td>
+<td></td>
+<td>source_enim_2015_cd__CFD14AX</td>
+</tr>
+<tr>
+<td><code>CFD14B</code></td>
+<td>Preocupacion sobre esta discapacidad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD14B</td>
+</tr>
+<tr>
+<td><code>CFD15</code></td>
+<td>Dificultad para ser entendido dentro del hogar cuando habla</td>
+<td></td>
+<td>source_enim_2015_cd__CFD15</td>
+</tr>
+<tr>
+<td><code>CFD16</code></td>
+<td>Dificultad para ser entendido fuera del hogar cuando habla</td>
+<td></td>
+<td>source_enim_2015_cd__CFD16</td>
+</tr>
+<tr>
+<td><code>CFD17</code></td>
+<td>Dificultad para aprender comparado con otros</td>
+<td></td>
+<td>source_enim_2015_cd__CFD17</td>
+</tr>
+<tr>
+<td><code>CFD18</code></td>
+<td>Dificultad para recordar cosas comparado con otros</td>
+<td></td>
+<td>source_enim_2015_cd__CFD18</td>
+</tr>
+<tr>
+<td><code>CFD18AA</code></td>
+<td>Es normal la dificultad para recordar cosas</td>
+<td></td>
+<td>source_enim_2015_cd__CFD18AA</td>
+</tr>
+<tr>
+<td><code>CFD18AB</code></td>
+<td>Necesita ayuda para superar discapacidad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD18AB</td>
+</tr>
+<tr>
+<td><code>CFD18AC</code></td>
+<td>Problemas a largo plazo</td>
+<td></td>
+<td>source_enim_2015_cd__CFD18AC</td>
+</tr>
+<tr>
+<td><code>CFD18B</code></td>
+<td>Preocupacion sobre esta discapacidad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD18B</td>
+</tr>
+<tr>
+<td><code>CFD19</code></td>
+<td>Frecuencia anciedad/nervioso/preocupado</td>
+<td></td>
+<td>source_enim_2015_cd__CFD19</td>
+</tr>
+<tr>
+<td><code>CFD1A</code></td>
+<td>Asistio a escuela especial</td>
+<td></td>
+<td>source_enim_2015_cd__CFD1A</td>
+</tr>
+<tr>
+<td><code>CFD1AA</code></td>
+<td>Edad en su ultimo cumpleaños</td>
+<td></td>
+<td>source_enim_2015_cd__CFD1AA</td>
+</tr>
+<tr>
+<td><code>CFD2</code></td>
+<td>Dificutades para ver con lentes</td>
+<td></td>
+<td>source_enim_2015_cd__CFD2</td>
+</tr>
+<tr>
+<td><code>CFD20</code></td>
+<td>Frecuencia triste/deprimido</td>
+<td></td>
+<td>source_enim_2015_cd__CFD20</td>
+</tr>
+<tr>
+<td><code>CFD21</code></td>
+<td>Dificultad para controlar comportamiento comparado con otros</td>
+<td></td>
+<td>source_enim_2015_cd__CFD21</td>
+</tr>
+<tr>
+<td><code>CFD21AA</code></td>
+<td>Es normal la dificultad para controlarse</td>
+<td></td>
+<td>source_enim_2015_cd__CFD21AA</td>
+</tr>
+<tr>
+<td><code>CFD21AB</code></td>
+<td>Necesita ayuda para superar esta dificultad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD21AB</td>
+</tr>
+<tr>
+<td><code>CFD21AC</code></td>
+<td>Problemas a largo plazo</td>
+<td></td>
+<td>source_enim_2015_cd__CFD21AC</td>
+</tr>
+<tr>
+<td><code>CFD21B</code></td>
+<td>Preocupacion sobre esta discapacidad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD21B</td>
+</tr>
+<tr>
+<td><code>CFD22</code></td>
+<td>Dificultad para concentrarse en actividad que disfruta</td>
+<td></td>
+<td>source_enim_2015_cd__CFD22</td>
+</tr>
+<tr>
+<td><code>CFD23</code></td>
+<td>Dificultad para aceptar cambios en rutina</td>
+<td></td>
+<td>source_enim_2015_cd__CFD23</td>
+</tr>
+<tr>
+<td><code>CFD23AA</code></td>
+<td>Es normal la dificultad para aceptar cambios en rutina</td>
+<td></td>
+<td>source_enim_2015_cd__CFD23AA</td>
+</tr>
+<tr>
+<td><code>CFD23AB</code></td>
+<td>Necesita ayuda para superar esta discapacidad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD23AB</td>
+</tr>
+<tr>
+<td><code>CFD23AC</code></td>
+<td>Problemas a largo plazo</td>
+<td></td>
+<td>source_enim_2015_cd__CFD23AC</td>
+</tr>
+<tr>
+<td><code>CFD23B</code></td>
+<td>Que tanta preocupacion tiene sobre esta dificultad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD23B</td>
+</tr>
+<tr>
+<td><code>CFD24</code></td>
+<td>Dificultad para hacer amigos</td>
+<td></td>
+<td>source_enim_2015_cd__CFD24</td>
+</tr>
+<tr>
+<td><code>CFD3</code></td>
+<td>Dificultades para ver</td>
+<td></td>
+<td>source_enim_2015_cd__CFD3</td>
+</tr>
+<tr>
+<td><code>CFD4</code></td>
+<td>Usa aparato auditivo</td>
+<td></td>
+<td>source_enim_2015_cd__CFD4</td>
+</tr>
+<tr>
+<td><code>CFD5</code></td>
+<td>Dificultad para oir con aparato</td>
+<td></td>
+<td>source_enim_2015_cd__CFD5</td>
+</tr>
+<tr>
+<td><code>CFD6</code></td>
+<td>Dificultad para oir</td>
+<td></td>
+<td>source_enim_2015_cd__CFD6</td>
+</tr>
+<tr>
+<td><code>CFD7</code></td>
+<td>Usa aparato para caminar</td>
+<td></td>
+<td>source_enim_2015_cd__CFD7</td>
+</tr>
+<tr>
+<td><code>CFD8</code></td>
+<td>Dificultad para caminar sin aparato</td>
+<td></td>
+<td>source_enim_2015_cd__CFD8</td>
+</tr>
+<tr>
+<td><code>CFD9</code></td>
+<td>Dificultad para caminar 500 mts sin aparato</td>
+<td></td>
+<td>source_enim_2015_cd__CFD9</td>
+</tr>
+<tr>
+<td><code>CFD9A</code></td>
+<td>Tipo dificultad para caminar 500 mts sin aparato</td>
+<td></td>
+<td>source_enim_2015_cd__CFD9A</td>
+</tr>
+<tr>
+<td><code>CFD9B</code></td>
+<td>Preocupacion sobre esta discapacidad</td>
+<td></td>
+<td>source_enim_2015_cd__CFD9B</td>
+</tr>
+<tr>
+<td><code>est_var</code></td>
+<td>&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
+<td></td>
+<td>design_stratum_code</td>
+</tr>
+<tr>
+<td><code>ethnicity</code></td>
+<td>Etnia del jefe del hogar</td>
+<td></td>
+<td>source_enim_2015_cd__ethnicity</td>
+</tr>
+<tr>
+<td><code>HH1</code></td>
+<td>Número de conglomerado</td>
+<td></td>
+<td>cluster_code</td>
+</tr>
+<tr>
+<td><code>HH2</code></td>
+<td>Número de hogar</td>
+<td></td>
+<td>household_number</td>
+</tr>
+<tr>
+<td><code>HH4</code></td>
+<td>Número de supervisor</td>
+<td></td>
+<td>source_enim_2015_cd__HH4</td>
+</tr>
+<tr>
+<td><code>HH6</code></td>
+<td>Área</td>
+<td></td>
+<td>source_enim_2015_cd__HH6</td>
+</tr>
+<tr>
+<td><code>HH7</code></td>
+<td>Región</td>
+<td></td>
+<td>source_enim_2015_cd__HH7</td>
+</tr>
+<tr>
+<td><code>hhweight</code></td>
+<td>Household sample weight</td>
+<td></td>
+<td>source_enim_2015_cd__hhweight</td>
+</tr>
+<tr>
+<td><code>HL4</code></td>
+<td>Sexo</td>
+<td></td>
+<td>source_enim_2015_cd__HL4</td>
+</tr>
+<tr>
+<td><code>melevel</code></td>
+<td>Educación de la madre</td>
+<td></td>
+<td>source_enim_2015_cd__melevel</td>
+</tr>
+<tr>
+<td><code>MWM5</code></td>
+<td>Numero de entrevistador</td>
+<td></td>
+<td>source_enim_2015_cd__MWM5</td>
+</tr>
+<tr>
+<td><code>ninos</code></td>
+<td>Tenencia de niños según la muestra</td>
+<td></td>
+<td>source_enim_2015_cd__ninos</td>
+</tr>
+<tr>
+<td><code>tipo_x</code></td>
+<td>&lt;C&gt; Tipo de hogar considerando hogar_h HOUSEHOLD TYPE</td>
+<td></td>
+<td>source_enim_2015_cd__tipo_x</td>
+</tr>
+<tr>
+<td><code>upm</code></td>
+<td>&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
+<td></td>
+<td>psu_code</td>
+</tr>
+<tr>
+<td><code>windex5</code></td>
+<td>Quintiles índice de riqueza</td>
+<td></td>
+<td>source_enim_2015_cd__windex5</td>
+</tr>
+<tr>
+<td><code>windex5r</code></td>
+<td>Quintiles índice de riqueza-rural</td>
+<td></td>
+<td>source_enim_2015_cd__windex5r</td>
+</tr>
+<tr>
+<td><code>windex5u</code></td>
+<td>Quintiles índice de riqueza-urbano</td>
+<td></td>
+<td>source_enim_2015_cd__windex5u</td>
+</tr>
+<tr>
+<td><code>wscore</code></td>
+<td>Combined wealth score</td>
+<td></td>
+<td>source_enim_2015_cd__wscore</td>
+</tr>
+<tr>
+<td><code>wscorer</code></td>
+<td>Rural wealth score</td>
+<td></td>
+<td>source_enim_2015_cd__wscorer</td>
+</tr>
+<tr>
+<td><code>wscoreu</code></td>
+<td>Urban wealth score</td>
+<td></td>
+<td>source_enim_2015_cd__wscoreu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ch-2015"><code>ch</code> · 2015<a class="headerlink" href="#ch-2015" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Original code</th>
+<th>Official label</th>
+<th>Definition</th>
+<th>Harmonized output or use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AG1D</code></td>
+<td>Dia de nacimiento del niño</td>
+<td></td>
+<td>source_enim_2015_ch__AG1D</td>
+</tr>
+<tr>
+<td><code>AG1M</code></td>
+<td>Mes de nacimiento del niño</td>
+<td></td>
+<td>source_enim_2015_ch__AG1M</td>
+</tr>
+<tr>
+<td><code>AG1Y</code></td>
+<td>Año de nacimiento del niño</td>
+<td></td>
+<td>source_enim_2015_ch__AG1Y</td>
+</tr>
+<tr>
+<td><code>AG2</code></td>
+<td>Edad del niño/a</td>
+<td></td>
+<td>source_enim_2015_ch__AG2</td>
+</tr>
+<tr>
+<td><code>AG3A</code></td>
+<td>Seguro Social (IMSS)</td>
+<td></td>
+<td>source_enim_2015_ch__AG3A</td>
+</tr>
+<tr>
+<td><code>AG3B</code></td>
+<td>IMSS-Solidaridad-Oportunidades-Prospera</td>
+<td></td>
+<td>source_enim_2015_ch__AG3B</td>
+</tr>
+<tr>
+<td><code>AG3C</code></td>
+<td>ISSSTE o ISSSTE Estatal</td>
+<td></td>
+<td>source_enim_2015_ch__AG3C</td>
+</tr>
+<tr>
+<td><code>AG3D</code></td>
+<td>Pemex, Defensa o Marina</td>
+<td></td>
+<td>source_enim_2015_ch__AG3D</td>
+</tr>
+<tr>
+<td><code>AG3E</code></td>
+<td>Seguro Popular o Para una nueva generación o Siglo XXI?</td>
+<td></td>
+<td>source_enim_2015_ch__AG3E</td>
+</tr>
+<tr>
+<td><code>AG3F</code></td>
+<td>Seguro Privado</td>
+<td></td>
+<td>source_enim_2015_ch__AG3F</td>
+</tr>
+<tr>
+<td><code>AG3X</code></td>
+<td>Otro seguro</td>
+<td></td>
+<td>source_enim_2015_ch__AG3X</td>
+</tr>
+<tr>
+<td><code>AG3Z</code></td>
+<td>No responde</td>
+<td></td>
+<td>source_enim_2015_ch__AG3Z</td>
+</tr>
+<tr>
+<td><code>AN1</code></td>
+<td>Codigo de la persona que toma las medidas</td>
+<td></td>
+<td>source_enim_2015_ch__AN1</td>
+</tr>
+<tr>
+<td><code>AN2</code></td>
+<td>Resultado de la medicion de la estratura / talla y el peso</td>
+<td></td>
+<td>source_enim_2015_ch__AN2</td>
+</tr>
+<tr>
+<td><code>AN3</code></td>
+<td>Peso del niño/a (kilogramos)</td>
+<td></td>
+<td>source_enim_2015_ch__AN3</td>
+</tr>
+<tr>
+<td><code>AN3A</code></td>
+<td>El niño/a estaba desvestido al mínimo</td>
+<td></td>
+<td>source_enim_2015_ch__AN3A</td>
+</tr>
+<tr>
+<td><code>AN3AA</code></td>
+<td>Peso del niño/a (Primera medicion)</td>
+<td></td>
+<td>source_enim_2015_ch__AN3AA</td>
+</tr>
+<tr>
+<td><code>AN3AB</code></td>
+<td>Peso del niño/a (Segunda medicion)</td>
+<td></td>
+<td>source_enim_2015_ch__AN3AB</td>
+</tr>
+<tr>
+<td><code>AN3AC</code></td>
+<td>Peso del niño/a (Tercera medicion)</td>
+<td></td>
+<td>source_enim_2015_ch__AN3AC</td>
+</tr>
+<tr>
+<td><code>AN4</code></td>
+<td>Longitud o talla del niño/a (centímetros)</td>
+<td></td>
+<td>source_enim_2015_ch__AN4</td>
+</tr>
+<tr>
+<td><code>AN4A</code></td>
+<td>El niño se midió acostado o de pie</td>
+<td></td>
+<td>source_enim_2015_ch__AN4A</td>
+</tr>
+<tr>
+<td><code>AN4AA</code></td>
+<td>Longitud o talla del niño/a (Primera medicion)</td>
+<td></td>
+<td>source_enim_2015_ch__AN4AA</td>
+</tr>
+<tr>
+<td><code>AN4AB</code></td>
+<td>Longitud o talla del niño/a (Segunda medicion)</td>
+<td></td>
+<td>source_enim_2015_ch__AN4AB</td>
+</tr>
+<tr>
+<td><code>AN4AC</code></td>
+<td>Longitud o talla del niño/a (Tercera medicion)</td>
+<td></td>
+<td>source_enim_2015_ch__AN4AC</td>
+</tr>
+<tr>
+<td><code>BD11</code></td>
+<td>Numero de veces que comio alimentos solidos</td>
+<td></td>
+<td>source_enim_2015_ch__BD11</td>
+</tr>
+<tr>
+<td><code>BD11A</code></td>
+<td>Durante el embarazo escucho o vio anuncios sobre leche de formula</td>
+<td></td>
+<td>source_enim_2015_ch__BD11A</td>
+</tr>
+<tr>
+<td><code>BD11B</code></td>
+<td>A oido hablar de los Beneficios de la leche materna</td>
+<td></td>
+<td>source_enim_2015_ch__BD11B</td>
+</tr>
+<tr>
+<td><code>BD11CA</code></td>
+<td>Previene alguna enfermedad crónica</td>
+<td></td>
+<td>source_enim_2015_ch__BD11CA</td>
+</tr>
+<tr>
+<td><code>BD11CB</code></td>
+<td>Mejora la salud</td>
+<td></td>
+<td>source_enim_2015_ch__BD11CB</td>
+</tr>
+<tr>
+<td><code>BD11CC</code></td>
+<td>Previene el embarazo</td>
+<td></td>
+<td>source_enim_2015_ch__BD11CC</td>
+</tr>
+<tr>
+<td><code>BD11CD</code></td>
+<td>Previene algún tipo de cáncer</td>
+<td></td>
+<td>source_enim_2015_ch__BD11CD</td>
+</tr>
+<tr>
+<td><code>BD11CE</code></td>
+<td>Para bajar de peso</td>
+<td></td>
+<td>source_enim_2015_ch__BD11CE</td>
+</tr>
+<tr>
+<td><code>BD11CF</code></td>
+<td>Reduce la depresión postparto</td>
+<td></td>
+<td>source_enim_2015_ch__BD11CF</td>
+</tr>
+<tr>
+<td><code>BD11CG</code></td>
+<td>Missing</td>
+<td></td>
+<td>source_enim_2015_ch__BD11CG</td>
+</tr>
+<tr>
+<td><code>BD11CX</code></td>
+<td>Otro</td>
+<td></td>
+<td>source_enim_2015_ch__BD11CX</td>
+</tr>
+<tr>
+<td><code>BD11CZ</code></td>
+<td>No sabe/No responde</td>
+<td></td>
+<td>source_enim_2015_ch__BD11CZ</td>
+</tr>
+<tr>
+<td><code>BD11DA</code></td>
+<td>Previene infecciones</td>
+<td></td>
+<td>source_enim_2015_ch__BD11DA</td>
+</tr>
+<tr>
+<td><code>BD11DB</code></td>
+<td>Mejora su salud para que no se enferme</td>
+<td></td>
+<td>source_enim_2015_ch__BD11DB</td>
+</tr>
+<tr>
+<td><code>BD11DC</code></td>
+<td>Previene alergias</td>
+<td></td>
+<td>source_enim_2015_ch__BD11DC</td>
+</tr>
+<tr>
+<td><code>BD11DD</code></td>
+<td>Para que crezca fuerte</td>
+<td></td>
+<td>source_enim_2015_ch__BD11DD</td>
+</tr>
+<tr>
+<td><code>BD11DE</code></td>
+<td>Fortalece los vínculos entre la madre y el niño</td>
+<td></td>
+<td>source_enim_2015_ch__BD11DE</td>
+</tr>
+<tr>
+<td><code>BD11DG</code></td>
+<td>Missing</td>
+<td></td>
+<td>source_enim_2015_ch__BD11DG</td>
+</tr>
+<tr>
+<td><code>BD11DX</code></td>
+<td>Otro</td>
+<td></td>
+<td>source_enim_2015_ch__BD11DX</td>
+</tr>
+<tr>
+<td><code>BD11DZ</code></td>
+<td>No sabe/ No responde</td>
+<td></td>
+<td>source_enim_2015_ch__BD11DZ</td>
+</tr>
+<tr>
+<td><code>BD2</code></td>
+<td>Alguna vez le dio pecho</td>
+<td></td>
+<td>source_enim_2015_ch__BD2</td>
+</tr>
+<tr>
+<td><code>BD3</code></td>
+<td>Todavia le está dando pecho</td>
+<td></td>
+<td>source_enim_2015_ch__BD3</td>
+</tr>
+<tr>
+<td><code>BD4</code></td>
+<td>Ayer durante el dia o noche bebio liquido de un biberon</td>
+<td></td>
+<td>source_enim_2015_ch__BD4</td>
+</tr>
+<tr>
+<td><code>BD5</code></td>
+<td>Tomo algun suero de rehidratacion oral</td>
+<td></td>
+<td>source_enim_2015_ch__BD5</td>
+</tr>
+<tr>
+<td><code>BD6</code></td>
+<td>Tomo o comio suplementos vitaminicos o minerales</td>
+<td></td>
+<td>source_enim_2015_ch__BD6</td>
+</tr>
+<tr>
+<td><code>BD7A</code></td>
+<td>Bebio agua simple</td>
+<td></td>
+<td>source_enim_2015_ch__BD7A</td>
+</tr>
+<tr>
+<td><code>BD7B1</code></td>
+<td>Bebio jugo color naranja</td>
+<td></td>
+<td>source_enim_2015_ch__BD7B1</td>
+</tr>
+<tr>
+<td><code>BD7B2</code></td>
+<td>Bebio jugo naturales naranja etc</td>
+<td></td>
+<td>source_enim_2015_ch__BD7B2</td>
+</tr>
+<tr>
+<td><code>BD7B3</code></td>
+<td>Bebio bebidas dulces envasados</td>
+<td></td>
+<td>source_enim_2015_ch__BD7B3</td>
+</tr>
+<tr>
+<td><code>BD7B4</code></td>
+<td>Bebio Aguas frescas con azucar</td>
+<td></td>
+<td>source_enim_2015_ch__BD7B4</td>
+</tr>
+<tr>
+<td><code>BD7B5</code></td>
+<td>Bebio Refresco o bebida con gas que tenga azucar</td>
+<td></td>
+<td>source_enim_2015_ch__BD7B5</td>
+</tr>
+<tr>
+<td><code>BD7C</code></td>
+<td>Bebio caldo</td>
+<td></td>
+<td>source_enim_2015_ch__BD7C</td>
+</tr>
+<tr>
+<td><code>BD7D</code></td>
+<td>Bebio leche envasada</td>
+<td></td>
+<td>source_enim_2015_ch__BD7D</td>
+</tr>
+<tr>
+<td><code>BD7DN</code></td>
+<td>Numero de veces que bebio leche</td>
+<td></td>
+<td>source_enim_2015_ch__BD7DN</td>
+</tr>
+<tr>
+<td><code>BD7E</code></td>
+<td>Leche de formula para bebes</td>
+<td></td>
+<td>source_enim_2015_ch__BD7E</td>
+</tr>
+<tr>
+<td><code>BD7EN</code></td>
+<td>Numero de veces que bebio formula</td>
+<td></td>
+<td>source_enim_2015_ch__BD7EN</td>
+</tr>
+<tr>
+<td><code>BD7F</code></td>
+<td>Te o infusiones</td>
+<td></td>
+<td>source_enim_2015_ch__BD7F</td>
+</tr>
+<tr>
+<td><code>BD7G</code></td>
+<td>Algun otro liquido</td>
+<td></td>
+<td>source_enim_2015_ch__BD7G</td>
+</tr>
+<tr>
+<td><code>BD8A</code></td>
+<td>Yogurt</td>
+<td></td>
+<td>source_enim_2015_ch__BD8A</td>
+</tr>
+<tr>
+<td><code>BD8AN</code></td>
+<td>Numero de veces que comio/bebio yogurt</td>
+<td></td>
+<td>source_enim_2015_ch__BD8AN</td>
+</tr>
+<tr>
+<td><code>BD8B</code></td>
+<td>Alimento fortificado para bebe</td>
+<td></td>
+<td>source_enim_2015_ch__BD8B</td>
+</tr>
+<tr>
+<td><code>BD8C</code></td>
+<td>Alimentos elaborados con granos/pan/arroz</td>
+<td></td>
+<td>source_enim_2015_ch__BD8C</td>
+</tr>
+<tr>
+<td><code>BD8D</code></td>
+<td>Calabaza, zanahoria, camote, etc</td>
+<td></td>
+<td>source_enim_2015_ch__BD8D</td>
+</tr>
+<tr>
+<td><code>BD8E</code></td>
+<td>Papas blancas, camote blanco, tuberculos</td>
+<td></td>
+<td>source_enim_2015_ch__BD8E</td>
+</tr>
+<tr>
+<td><code>BD8F</code></td>
+<td>Verduras de hojas verde obscuro</td>
+<td></td>
+<td>source_enim_2015_ch__BD8F</td>
+</tr>
+<tr>
+<td><code>BD8G</code></td>
+<td>Mangos maduros, papaya, melon</td>
+<td></td>
+<td>source_enim_2015_ch__BD8G</td>
+</tr>
+<tr>
+<td><code>BD8H</code></td>
+<td>Otra fruta o verdura</td>
+<td></td>
+<td>source_enim_2015_ch__BD8H</td>
+</tr>
+<tr>
+<td><code>BD8I</code></td>
+<td>Higado, riñon, corazón, etc</td>
+<td></td>
+<td>source_enim_2015_ch__BD8I</td>
+</tr>
+<tr>
+<td><code>BD8J</code></td>
+<td>carne de res, cerdo, borrego, etc.</td>
+<td></td>
+<td>source_enim_2015_ch__BD8J</td>
+</tr>
+<tr>
+<td><code>BD8K</code></td>
+<td>Huevos</td>
+<td></td>
+<td>source_enim_2015_ch__BD8K</td>
+</tr>
+<tr>
+<td><code>BD8L</code></td>
+<td>Pescado o mariscos frescos o secos</td>
+<td></td>
+<td>source_enim_2015_ch__BD8L</td>
+</tr>
+<tr>
+<td><code>BD8M</code></td>
+<td>Frijoles,chicharos, lentejas o nueces</td>
+<td></td>
+<td>source_enim_2015_ch__BD8M</td>
+</tr>
+<tr>
+<td><code>BD8N</code></td>
+<td>Otros alimentos hechos con leche, excepto yogurt</td>
+<td></td>
+<td>source_enim_2015_ch__BD8N</td>
+</tr>
+<tr>
+<td><code>BD8O</code></td>
+<td>Otro alimento sólido, semi-solido o blando</td>
+<td></td>
+<td>source_enim_2015_ch__BD8O</td>
+</tr>
+<tr>
+<td><code>BD8P</code></td>
+<td>El niño comio azucar chocolates, pan dulce</td>
+<td></td>
+<td>source_enim_2015_ch__BD8P</td>
+</tr>
+<tr>
+<td><code>BD8Q</code></td>
+<td>El niño comio comida salada o botanas como papitas</td>
+<td></td>
+<td>source_enim_2015_ch__BD8Q</td>
+</tr>
+<tr>
+<td><code>BMI</code></td>
+<td>Body Mass Index WHO</td>
+<td></td>
+<td>source_enim_2015_ch__BMI</td>
+</tr>
+<tr>
+<td><code>BMIFLAG</code></td>
+<td>BMI flag WHO</td>
+<td></td>
+<td>source_enim_2015_ch__BMIFLAG</td>
+</tr>
+<tr>
+<td><code>BR1</code></td>
+<td>Acta de nacimiento</td>
+<td></td>
+<td>source_enim_2015_ch__BR1</td>
+</tr>
+<tr>
+<td><code>BR2</code></td>
+<td>Registro de nacimiento</td>
+<td></td>
+<td>source_enim_2015_ch__BR2</td>
+</tr>
+<tr>
+<td><code>BR2AA</code></td>
+<td>Motivo Registro: Costo</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AA</td>
+</tr>
+<tr>
+<td><code>BR2AB</code></td>
+<td>Motivo Registro: Lejos</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AB</td>
+</tr>
+<tr>
+<td><code>BR2AC</code></td>
+<td>Motivo Registro: Toma demaciado Tiempo realizar el tramite</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AC</td>
+</tr>
+<tr>
+<td><code>BR2AD</code></td>
+<td>Motivo Registro: Dificultad para contar con los documentos</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AD</td>
+</tr>
+<tr>
+<td><code>BR2AE</code></td>
+<td>Motivo Registro: no se cuenta con certificado</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AE</td>
+</tr>
+<tr>
+<td><code>BR2AF</code></td>
+<td>Motivo Registro: Beneficio</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AF</td>
+</tr>
+<tr>
+<td><code>BR2AG</code></td>
+<td>Motivo Registro: lengua diferente</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AG</td>
+</tr>
+<tr>
+<td><code>BR2AH</code></td>
+<td>Motivo Registro: No entiendo como realizar el tramite</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AH</td>
+</tr>
+<tr>
+<td><code>BR2AI</code></td>
+<td>Motivo Registro: Nacionalidad Diferente</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AI</td>
+</tr>
+<tr>
+<td><code>BR2AL</code></td>
+<td>Motivo Registro: No Responde</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AL</td>
+</tr>
+<tr>
+<td><code>BR2AX</code></td>
+<td>Motivo Registro: Otro</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AX</td>
+</tr>
+<tr>
+<td><code>BR2AZ</code></td>
+<td>Motivo Registro: No sabe</td>
+<td></td>
+<td>source_enim_2015_ch__BR2AZ</td>
+</tr>
+<tr>
+<td><code>BR3</code></td>
+<td>Conoce como tramitar el acta de nacimiento</td>
+<td></td>
+<td>source_enim_2015_ch__BR3</td>
+</tr>
+<tr>
+<td><code>CA1</code></td>
+<td>El niño tuvo diarrea en las ultimas 2 semanas</td>
+<td></td>
+<td>source_enim_2015_ch__CA1</td>
+</tr>
+<tr>
+<td><code>CA10</code></td>
+<td>Buscó consejo o tratamiento para la enfermedad de su hijo/a</td>
+<td></td>
+<td>source_enim_2015_ch__CA10</td>
+</tr>
+<tr>
+<td><code>CA11A</code></td>
+<td>Lugar donde buscó tratamiento: (sector publico) Hospital de govierno</td>
+<td></td>
+<td>source_enim_2015_ch__CA11A</td>
+</tr>
+<tr>
+<td><code>CA11AA</code></td>
+<td>En qué institución buscó consejo o tratamiento para la fiebre o tos</td>
+<td></td>
+<td>source_enim_2015_ch__CA11AA</td>
+</tr>
+<tr>
+<td><code>CA11B</code></td>
+<td>Lugar donde buscó tratamiento: (Sector publico) Clinica de gobierno/centro de s</td>
+<td></td>
+<td>source_enim_2015_ch__CA11B</td>
+</tr>
+<tr>
+<td><code>CA11C</code></td>
+<td>Lugar donde buscó tratamiento: (Sector publico) Caravana o puesto movil de salu</td>
+<td></td>
+<td>source_enim_2015_ch__CA11C</td>
+</tr>
+<tr>
+<td><code>CA11D</code></td>
+<td>Lugar donde buscó tratamiento: (Sector publico) Promotor o auxiliar de salud</td>
+<td></td>
+<td>source_enim_2015_ch__CA11D</td>
+</tr>
+<tr>
+<td><code>CA11H</code></td>
+<td>Lugar donde buscó tratamiento: Otro público</td>
+<td></td>
+<td>source_enim_2015_ch__CA11H</td>
+</tr>
+<tr>
+<td><code>CA11I</code></td>
+<td>Lugar donde buscó tratamiento: Hospital privado/clinica</td>
+<td></td>
+<td>source_enim_2015_ch__CA11I</td>
+</tr>
+<tr>
+<td><code>CA11J</code></td>
+<td>Lugar donde buscó tratamiento: Médico privado</td>
+<td></td>
+<td>source_enim_2015_ch__CA11J</td>
+</tr>
+<tr>
+<td><code>CA11K</code></td>
+<td>Lugar donde buscó tratamiento: Farmacia privada</td>
+<td></td>
+<td>source_enim_2015_ch__CA11K</td>
+</tr>
+<tr>
+<td><code>CA11O</code></td>
+<td>Lugar donde buscó tratamiento: Otro médico privado</td>
+<td></td>
+<td>source_enim_2015_ch__CA11O</td>
+</tr>
+<tr>
+<td><code>CA11P</code></td>
+<td>Lugar donde buscó tratamiento: Pariente/amigo</td>
+<td></td>
+<td>source_enim_2015_ch__CA11P</td>
+</tr>
+<tr>
+<td><code>CA11Q</code></td>
+<td>Lugar donde buscó tratamiento: Tienda</td>
+<td></td>
+<td>source_enim_2015_ch__CA11Q</td>
+</tr>
+<tr>
+<td><code>CA11R</code></td>
+<td>Lugar donde buscó tratamiento: Profesional tradicional</td>
+<td></td>
+<td>source_enim_2015_ch__CA11R</td>
+</tr>
+<tr>
+<td><code>CA11X</code></td>
+<td>Lugar donde buscó tratamiento: Otro</td>
+<td></td>
+<td>source_enim_2015_ch__CA11X</td>
+</tr>
+<tr>
+<td><code>CA11Z</code></td>
+<td>Lugar donde buscó tratamiento: Missing</td>
+<td></td>
+<td>source_enim_2015_ch__CA11Z</td>
+</tr>
+<tr>
+<td><code>CA12</code></td>
+<td>Medicamento para tratar la enfermedad</td>
+<td></td>
+<td>source_enim_2015_ch__CA12</td>
+</tr>
+<tr>
+<td><code>CA13B</code></td>
+<td>Lugar donde se obtuvieron los medicamentos</td>
+<td></td>
+<td>source_enim_2015_ch__CA13B</td>
+</tr>
+<tr>
+<td><code>CA13C</code></td>
+<td>En qué institución obtuvo el medicamento</td>
+<td></td>
+<td>source_enim_2015_ch__CA13C</td>
+</tr>
+<tr>
+<td><code>CA13I</code></td>
+<td>Medicamento: Antibioticos Pastilla/Jarabe (suspensión)</td>
+<td></td>
+<td>source_enim_2015_ch__CA13I</td>
+</tr>
+<tr>
+<td><code>CA13J</code></td>
+<td>Medicamento: Antibioticos Inyección</td>
+<td></td>
+<td>source_enim_2015_ch__CA13J</td>
+</tr>
+<tr>
+<td><code>CA13P</code></td>
+<td>Otros medicamentos: Paracetamol / Acetaminofen (Tempra)</td>
+<td></td>
+<td>source_enim_2015_ch__CA13P</td>
+</tr>
+<tr>
+<td><code>CA13Q</code></td>
+<td>Medicina: Aspirina</td>
+<td></td>
+<td>source_enim_2015_ch__CA13Q</td>
+</tr>
+<tr>
+<td><code>CA13QQ</code></td>
+<td>Medicina: Missing</td>
+<td></td>
+<td>source_enim_2015_ch__CA13QQ</td>
+</tr>
+<tr>
+<td><code>CA13R</code></td>
+<td>Medicina: Ibupropfeno</td>
+<td></td>
+<td>source_enim_2015_ch__CA13R</td>
+</tr>
+<tr>
+<td><code>CA13S</code></td>
+<td>Medicina: Desenfriolito</td>
+<td></td>
+<td>source_enim_2015_ch__CA13S</td>
+</tr>
+<tr>
+<td><code>CA13T</code></td>
+<td>Medicina: Neomelubrina</td>
+<td></td>
+<td>source_enim_2015_ch__CA13T</td>
+</tr>
+<tr>
+<td><code>CA13U</code></td>
+<td>Medicina: Febrax</td>
+<td></td>
+<td>source_enim_2015_ch__CA13U</td>
+</tr>
+<tr>
+<td><code>CA13X</code></td>
+<td>Medicina: Otra</td>
+<td></td>
+<td>source_enim_2015_ch__CA13X</td>
+</tr>
+<tr>
+<td><code>CA13Z</code></td>
+<td>Medicina: No sabe</td>
+<td></td>
+<td>source_enim_2015_ch__CA13Z</td>
+</tr>
+<tr>
+<td><code>CA15</code></td>
+<td>Donde se eliminó la evacuación</td>
+<td></td>
+<td>source_enim_2015_ch__CA15</td>
+</tr>
+<tr>
+<td><code>CA2</code></td>
+<td>Durante el tiempo de diarrea, le dio menos de lo habiltual</td>
+<td></td>
+<td>source_enim_2015_ch__CA2</td>
+</tr>
+<tr>
+<td><code>CA3</code></td>
+<td>Durante el tiempo de diarrea, cantidad que se le dio de comer</td>
+<td></td>
+<td>source_enim_2015_ch__CA3</td>
+</tr>
+<tr>
+<td><code>CA3A</code></td>
+<td>Buscó consejo o tratamiento</td>
+<td></td>
+<td>source_enim_2015_ch__CA3A</td>
+</tr>
+<tr>
+<td><code>CA3BA</code></td>
+<td>Lugar donde buscó tratamiento: (sector publico) Hospital de Gobierno</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BA</td>
+</tr>
+<tr>
+<td><code>CA3BB</code></td>
+<td>Lugar donde buscó tratamiento: (sector publico) Centro de salud gubernamental</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BB</td>
+</tr>
+<tr>
+<td><code>CA3BC</code></td>
+<td>Lugar donde buscó tratamiento: (sector publico) Caravana o puesto movil de salu</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BC</td>
+</tr>
+<tr>
+<td><code>CA3BD</code></td>
+<td>Lugar donde buscó tratamiento: (sector publico) Promotor o auxiliar de salud</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BD</td>
+</tr>
+<tr>
+<td><code>CA3BH</code></td>
+<td>Lugar donde buscó tratamiento: Otro publico</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BH</td>
+</tr>
+<tr>
+<td><code>CA3BI</code></td>
+<td>Lugar donde buscó tratamiento: Hospital/clinica privada</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BI</td>
+</tr>
+<tr>
+<td><code>CA3BJ</code></td>
+<td>Lugar donde buscó tratamiento: Médico privado</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BJ</td>
+</tr>
+<tr>
+<td><code>CA3BK</code></td>
+<td>Lugar donde buscó tratamiento: Farmacia privada</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BK</td>
+</tr>
+<tr>
+<td><code>CA3BO</code></td>
+<td>Lugar donde buscó tratamiento: Otro medico privado</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BO</td>
+</tr>
+<tr>
+<td><code>CA3BP</code></td>
+<td>Lugar donde buscó tratamiento: Pariente/amigo</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BP</td>
+</tr>
+<tr>
+<td><code>CA3BQ</code></td>
+<td>Lugar donde buscó tratamiento: Tienda</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BQ</td>
+</tr>
+<tr>
+<td><code>CA3BR</code></td>
+<td>Lugar donde buscó tratamiento: Profesional tradicional</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BR</td>
+</tr>
+<tr>
+<td><code>CA3BX</code></td>
+<td>Lugar donde buscó tratamiento: Otro</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BX</td>
+</tr>
+<tr>
+<td><code>CA3BZ</code></td>
+<td>Lugar donde buscó tratamiento: Missing</td>
+<td></td>
+<td>source_enim_2015_ch__CA3BZ</td>
+</tr>
+<tr>
+<td><code>CA3C</code></td>
+<td>En qué institución buscó consejo o tratamiento para la diarrea</td>
+<td></td>
+<td>source_enim_2015_ch__CA3C</td>
+</tr>
+<tr>
+<td><code>CA4A</code></td>
+<td>Bebio un Vida Suero Oral (VSO)</td>
+<td></td>
+<td>source_enim_2015_ch__CA4A</td>
+</tr>
+<tr>
+<td><code>CA4B</code></td>
+<td>Bebió solucion hidratante para diarrea</td>
+<td></td>
+<td>source_enim_2015_ch__CA4B</td>
+</tr>
+<tr>
+<td><code>CA4BB</code></td>
+<td>Lugar donde obtuvo el VSO o solucion hidratante</td>
+<td></td>
+<td>source_enim_2015_ch__CA4BB</td>
+</tr>
+<tr>
+<td><code>CA4CA</code></td>
+<td>Se le dio tabletas de Zinc</td>
+<td></td>
+<td>source_enim_2015_ch__CA4CA</td>
+</tr>
+<tr>
+<td><code>CA4CB</code></td>
+<td>Se le dio Jarabe de Zinc</td>
+<td></td>
+<td>source_enim_2015_ch__CA4CB</td>
+</tr>
+<tr>
+<td><code>CA4E</code></td>
+<td>Lugar donde se obtuvo el Zinc</td>
+<td></td>
+<td>source_enim_2015_ch__CA4E</td>
+</tr>
+<tr>
+<td><code>CA4FA</code></td>
+<td>Durante la diarrea se le dio Suero casero</td>
+<td></td>
+<td>source_enim_2015_ch__CA4FA</td>
+</tr>
+<tr>
+<td><code>CA4FB</code></td>
+<td>Durante la diarrea se le dio Atole o agua de arroz</td>
+<td></td>
+<td>source_enim_2015_ch__CA4FB</td>
+</tr>
+<tr>
+<td><code>CA4FC</code></td>
+<td>Durante la diarrea se le dio atole de maiz</td>
+<td></td>
+<td>source_enim_2015_ch__CA4FC</td>
+</tr>
+<tr>
+<td><code>CA4FD</code></td>
+<td>Durante la diarrea se le dio Té de hierbas</td>
+<td></td>
+<td>source_enim_2015_ch__CA4FD</td>
+</tr>
+<tr>
+<td><code>CA4FE</code></td>
+<td>Durante la diarrea se le dio otro liquido excepto refresco o cafe</td>
+<td></td>
+<td>source_enim_2015_ch__CA4FE</td>
+</tr>
+<tr>
+<td><code>CA5</code></td>
+<td>Se le dio alguna otra cosa para tratar diarrea</td>
+<td></td>
+<td>source_enim_2015_ch__CA5</td>
+</tr>
+<tr>
+<td><code>CA6A</code></td>
+<td>Otro tratamiento (Pastilla o jarabe): Antibiotico</td>
+<td></td>
+<td>source_enim_2015_ch__CA6A</td>
+</tr>
+<tr>
+<td><code>CA6AA</code></td>
+<td>Ha tenido fiebre en las ultimas 2 semanas</td>
+<td></td>
+<td>source_enim_2015_ch__CA6AA</td>
+</tr>
+<tr>
+<td><code>CA6B</code></td>
+<td>Otro tratamiento (Pastilla o jarable): Antiespasmódico</td>
+<td></td>
+<td>source_enim_2015_ch__CA6B</td>
+</tr>
+<tr>
+<td><code>CA6G</code></td>
+<td>Otro tratamiento (Pastilla o jarabe): Otros (no antibioticos, antiespasmodicos o</td>
+<td></td>
+<td>source_enim_2015_ch__CA6G</td>
+</tr>
+<tr>
+<td><code>CA6H</code></td>
+<td>Otro tratamiento (pastilla o jarable): Desconocido</td>
+<td></td>
+<td>source_enim_2015_ch__CA6H</td>
+</tr>
+<tr>
+<td><code>CA6L</code></td>
+<td>Otro tratamiento (Inyeccion): Antibiotica</td>
+<td></td>
+<td>source_enim_2015_ch__CA6L</td>
+</tr>
+<tr>
+<td><code>CA6M</code></td>
+<td>Otro tratamiento (inyeccion): No antibiotica</td>
+<td></td>
+<td>source_enim_2015_ch__CA6M</td>
+</tr>
+<tr>
+<td><code>CA6N</code></td>
+<td>Otro tratamiento (inyeccion): Desconocido</td>
+<td></td>
+<td>source_enim_2015_ch__CA6N</td>
+</tr>
+<tr>
+<td><code>CA6O</code></td>
+<td>Otgro tratamiento intravenosa</td>
+<td></td>
+<td>source_enim_2015_ch__CA6O</td>
+</tr>
+<tr>
+<td><code>CA6Q</code></td>
+<td>Otro tratamiento : Remedio casero/medicina a base de hierbas</td>
+<td></td>
+<td>source_enim_2015_ch__CA6Q</td>
+</tr>
+<tr>
+<td><code>CA6X</code></td>
+<td>Otro tratamiento : Otro</td>
+<td></td>
+<td>source_enim_2015_ch__CA6X</td>
+</tr>
+<tr>
+<td><code>CA6Z</code></td>
+<td>Otro tratamiento : Missing</td>
+<td></td>
+<td>source_enim_2015_ch__CA6Z</td>
+</tr>
+<tr>
+<td><code>CA7</code></td>
+<td>Ha tenido tos en las ultimas 2 semanas</td>
+<td></td>
+<td>source_enim_2015_ch__CA7</td>
+</tr>
+<tr>
+<td><code>CA8</code></td>
+<td>Estuvo enfermo con tos</td>
+<td></td>
+<td>source_enim_2015_ch__CA8</td>
+</tr>
+<tr>
+<td><code>CA9</code></td>
+<td>Problema en el pecho o nariz tapada o moqueaba</td>
+<td></td>
+<td>source_enim_2015_ch__CA9</td>
+</tr>
+<tr>
+<td><code>CAGE</code></td>
+<td>Edad (meses)</td>
+<td></td>
+<td>source_enim_2015_ch__CAGE</td>
+</tr>
+<tr>
+<td><code>CAGE_11</code></td>
+<td>Edad</td>
+<td></td>
+<td>source_enim_2015_ch__CAGE_11</td>
+</tr>
+<tr>
+<td><code>CAGE_6</code></td>
+<td>Edad</td>
+<td></td>
+<td>source_enim_2015_ch__CAGE_6</td>
+</tr>
+<tr>
+<td><code>CAGED</code></td>
+<td>Edad en días</td>
+<td></td>
+<td>source_enim_2015_ch__CAGED</td>
+</tr>
+<tr>
+<td><code>CDOB</code></td>
+<td>Fecha de nacimiento del niño (CMC)</td>
+<td></td>
+<td>source_enim_2015_ch__CDOB</td>
+</tr>
+<tr>
+<td><code>CDOI</code></td>
+<td>Fecha de la entrevista niño (CMC)</td>
+<td></td>
+<td>source_enim_2015_ch__CDOI</td>
+</tr>
+<tr>
+<td><code>CFD1</code></td>
+<td>Difidulatdes que su hijo puede tener</td>
+<td></td>
+<td>source_enim_2015_ch__CFD1</td>
+</tr>
+<tr>
+<td><code>CFD10</code></td>
+<td>En comparación con niños de misma edad tiene dificultad para caminar</td>
+<td></td>
+<td>source_enim_2015_ch__CFD10</td>
+</tr>
+<tr>
+<td><code>CFD10A</code></td>
+<td>Que tipo de dificultad tiene para caminar</td>
+<td></td>
+<td>source_enim_2015_ch__CFD10A</td>
+</tr>
+<tr>
+<td><code>CFD10B</code></td>
+<td>Que tanta preocupacion tiene sobre esa dificultad</td>
+<td></td>
+<td>source_enim_2015_ch__CFD10B</td>
+</tr>
+<tr>
+<td><code>CFD11</code></td>
+<td>En comparacion con niños de misma edad, dificultad para recoger objetos</td>
+<td></td>
+<td>source_enim_2015_ch__CFD11</td>
+</tr>
+<tr>
+<td><code>CFD12</code></td>
+<td>Tiene dificultad para entenderle</td>
+<td></td>
+<td>source_enim_2015_ch__CFD12</td>
+</tr>
+<tr>
+<td><code>CFD13</code></td>
+<td>Cuando habla tiene usted dificultad para entenderle</td>
+<td></td>
+<td>source_enim_2015_ch__CFD13</td>
+</tr>
+<tr>
+<td><code>CFD14</code></td>
+<td>En comparacion con niños misma edad,dificultad para aprender cosas</td>
+<td></td>
+<td>source_enim_2015_ch__CFD14</td>
+</tr>
+<tr>
+<td><code>CFD15</code></td>
+<td>En comparacion con niños misma edad,dificultad para jugar</td>
+<td></td>
+<td>source_enim_2015_ch__CFD15</td>
+</tr>
+<tr>
+<td><code>CFD16</code></td>
+<td>En comparacion con niños misma edad, patea,muerde, a otros niños</td>
+<td></td>
+<td>source_enim_2015_ch__CFD16</td>
+</tr>
+<tr>
+<td><code>CFD17</code></td>
+<td>Asistio a una escuela especial niño</td>
+<td></td>
+<td>source_enim_2015_ch__CFD17</td>
+</tr>
+<tr>
+<td><code>CFD2</code></td>
+<td>Tiene dificultades para ver con lentes</td>
+<td></td>
+<td>source_enim_2015_ch__CFD2</td>
+</tr>
+<tr>
+<td><code>CFD3</code></td>
+<td>Tiene dificultades para ver</td>
+<td></td>
+<td>source_enim_2015_ch__CFD3</td>
+</tr>
+<tr>
+<td><code>CFD4</code></td>
+<td>Usa aparato auditivo</td>
+<td></td>
+<td>source_enim_2015_ch__CFD4</td>
+</tr>
+<tr>
+<td><code>CFD5</code></td>
+<td>Dificultad para oir sonidos con aparato auditivo</td>
+<td></td>
+<td>source_enim_2015_ch__CFD5</td>
+</tr>
+<tr>
+<td><code>CFD6</code></td>
+<td>Dificultad para oir sonidos como voces o musica</td>
+<td></td>
+<td>source_enim_2015_ch__CFD6</td>
+</tr>
+<tr>
+<td><code>CFD7</code></td>
+<td>Utiliza algun aparato o requiere ayuda para caminar</td>
+<td></td>
+<td>source_enim_2015_ch__CFD7</td>
+</tr>
+<tr>
+<td><code>CFD8</code></td>
+<td>Sin utilizar su aprato o ayuda tiene dificultad para camindar</td>
+<td></td>
+<td>source_enim_2015_ch__CFD8</td>
+</tr>
+<tr>
+<td><code>CFD9</code></td>
+<td>Cuando utilizar su aprato o ayuda tiene dificultad para camindar</td>
+<td></td>
+<td>source_enim_2015_ch__CFD9</td>
+</tr>
+<tr>
+<td><code>chweight</code></td>
+<td>Children's sample weight</td>
+<td></td>
+<td>module_weight</td>
+</tr>
+<tr>
+<td><code>EC1</code></td>
+<td>Numero de libros con dibujos</td>
+<td></td>
+<td>source_enim_2015_ch__EC1</td>
+</tr>
+<tr>
+<td><code>EC10</code></td>
+<td>Sabe nombre y reconoce el simbolo del 1-10</td>
+<td></td>
+<td>source_enim_2015_ch__EC10</td>
+</tr>
+<tr>
+<td><code>EC11</code></td>
+<td>Puede levantar un objeto pequeño</td>
+<td></td>
+<td>source_enim_2015_ch__EC11</td>
+</tr>
+<tr>
+<td><code>EC12</code></td>
+<td>Se siente demasiado enfermo/a como para jugar</td>
+<td></td>
+<td>source_enim_2015_ch__EC12</td>
+</tr>
+<tr>
+<td><code>EC13</code></td>
+<td>Sigue instrucciones sencillas sobre como hacer algo correctamente</td>
+<td></td>
+<td>source_enim_2015_ch__EC13</td>
+</tr>
+<tr>
+<td><code>EC14</code></td>
+<td>Puede hacer algo por si solo/a</td>
+<td></td>
+<td>source_enim_2015_ch__EC14</td>
+</tr>
+<tr>
+<td><code>EC15</code></td>
+<td>Se lleva bien con los otros niños/as</td>
+<td></td>
+<td>source_enim_2015_ch__EC15</td>
+</tr>
+<tr>
+<td><code>EC16</code></td>
+<td>Patea, muerde o golpea a otros niños/as o adultos</td>
+<td></td>
+<td>source_enim_2015_ch__EC16</td>
+</tr>
+<tr>
+<td><code>EC17</code></td>
+<td>Se distrae facilmente</td>
+<td></td>
+<td>source_enim_2015_ch__EC17</td>
+</tr>
+<tr>
+<td><code>EC19</code></td>
+<td>Le sonrie</td>
+<td></td>
+<td>source_enim_2015_ch__EC19</td>
+</tr>
+<tr>
+<td><code>EC20</code></td>
+<td>Puede levantar la cabeza</td>
+<td></td>
+<td>source_enim_2015_ch__EC20</td>
+</tr>
+<tr>
+<td><code>EC21</code></td>
+<td>Voltea cuando le hablan</td>
+<td></td>
+<td>source_enim_2015_ch__EC21</td>
+</tr>
+<tr>
+<td><code>EC22</code></td>
+<td>Rie cuando usted juega a taparse la cara</td>
+<td></td>
+<td>source_enim_2015_ch__EC22</td>
+</tr>
+<tr>
+<td><code>EC23</code></td>
+<td>Hace cosas al proposito para molestarle</td>
+<td></td>
+<td>source_enim_2015_ch__EC23</td>
+</tr>
+<tr>
+<td><code>EC24</code></td>
+<td>Se mantiene sentado/a solo/a</td>
+<td></td>
+<td>source_enim_2015_ch__EC24</td>
+</tr>
+<tr>
+<td><code>EC25</code></td>
+<td>Repite sonidos como baba, lala</td>
+<td></td>
+<td>source_enim_2015_ch__EC25</td>
+</tr>
+<tr>
+<td><code>EC26</code></td>
+<td>Cuando esta entretenido y usted le dice que NO, el o ella reacciona?</td>
+<td></td>
+<td>source_enim_2015_ch__EC26</td>
+</tr>
+<tr>
+<td><code>EC27</code></td>
+<td>Camina solo/a</td>
+<td></td>
+<td>source_enim_2015_ch__EC27</td>
+</tr>
+<tr>
+<td><code>EC28</code></td>
+<td>Sabe decir al menos cuatro palabras además de mamá y papa</td>
+<td></td>
+<td>source_enim_2015_ch__EC28</td>
+</tr>
+<tr>
+<td><code>EC29</code></td>
+<td>Cuando usted le da de comer, detiene su propio plato o taza</td>
+<td></td>
+<td>source_enim_2015_ch__EC29</td>
+</tr>
+<tr>
+<td><code>EC2A</code></td>
+<td>Juguetes caseros</td>
+<td></td>
+<td>source_enim_2015_ch__EC2A</td>
+</tr>
+<tr>
+<td><code>EC2B</code></td>
+<td>Juguetes de una tienda o fabricados</td>
+<td></td>
+<td>source_enim_2015_ch__EC2B</td>
+</tr>
+<tr>
+<td><code>EC2C</code></td>
+<td>Objetos del hogar</td>
+<td></td>
+<td>source_enim_2015_ch__EC2C</td>
+</tr>
+<tr>
+<td><code>EC30</code></td>
+<td>Le besa y abraza</td>
+<td></td>
+<td>source_enim_2015_ch__EC30</td>
+</tr>
+<tr>
+<td><code>EC31</code></td>
+<td>Patea una pelota sin caerse</td>
+<td></td>
+<td>source_enim_2015_ch__EC31</td>
+</tr>
+<tr>
+<td><code>EC32</code></td>
+<td>Viste si puede el/ella meter el brazo por la manga</td>
+<td></td>
+<td>source_enim_2015_ch__EC32</td>
+</tr>
+<tr>
+<td><code>EC33</code></td>
+<td>Sabe decir al menos ocho palabras además de mama y papa</td>
+<td></td>
+<td>source_enim_2015_ch__EC33</td>
+</tr>
+<tr>
+<td><code>EC34</code></td>
+<td>Pide más cuando algo le gusta mucho</td>
+<td></td>
+<td>source_enim_2015_ch__EC34</td>
+</tr>
+<tr>
+<td><code>EC35</code></td>
+<td>Pregunta frecuentemente por que</td>
+<td></td>
+<td>source_enim_2015_ch__EC35</td>
+</tr>
+<tr>
+<td><code>EC36</code></td>
+<td>Juega con otros niños</td>
+<td></td>
+<td>source_enim_2015_ch__EC36</td>
+</tr>
+<tr>
+<td><code>EC37</code></td>
+<td>Sabe decir su nombre</td>
+<td></td>
+<td>source_enim_2015_ch__EC37</td>
+</tr>
+<tr>
+<td><code>EC38</code></td>
+<td>Puede ir sólo al baño</td>
+<td></td>
+<td>source_enim_2015_ch__EC38</td>
+</tr>
+<tr>
+<td><code>EC3A</code></td>
+<td>Numero de dias que lo dejo solo/a durante mas de una hora</td>
+<td></td>
+<td>source_enim_2015_ch__EC3A</td>
+</tr>
+<tr>
+<td><code>EC3B</code></td>
+<td>Numero de dias que lo dejo a cargo de otro niño/a</td>
+<td></td>
+<td>source_enim_2015_ch__EC3B</td>
+</tr>
+<tr>
+<td><code>EC5</code></td>
+<td>Asiste a algun programa de educacion</td>
+<td></td>
+<td>source_enim_2015_ch__EC5</td>
+</tr>
+<tr>
+<td><code>EC7AA</code></td>
+<td>Leyo libros - Madre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7AA</td>
+</tr>
+<tr>
+<td><code>EC7AB</code></td>
+<td>Leyo libros - Padre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7AB</td>
+</tr>
+<tr>
+<td><code>EC7AQ</code></td>
+<td>Leyo libros - Missing</td>
+<td></td>
+<td>source_enim_2015_ch__EC7AQ</td>
+</tr>
+<tr>
+<td><code>EC7AX</code></td>
+<td>Leyo libros - Otro</td>
+<td></td>
+<td>source_enim_2015_ch__EC7AX</td>
+</tr>
+<tr>
+<td><code>EC7AY</code></td>
+<td>Leyo libros - Nadie</td>
+<td></td>
+<td>source_enim_2015_ch__EC7AY</td>
+</tr>
+<tr>
+<td><code>EC7BA</code></td>
+<td>Contó cuentos - Madre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7BA</td>
+</tr>
+<tr>
+<td><code>EC7BB</code></td>
+<td>Contó cuentos - Padre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7BB</td>
+</tr>
+<tr>
+<td><code>EC7BQ</code></td>
+<td>Contó cuentos - Missing</td>
+<td></td>
+<td>source_enim_2015_ch__EC7BQ</td>
+</tr>
+<tr>
+<td><code>EC7BX</code></td>
+<td>Contó cuentos - Otro</td>
+<td></td>
+<td>source_enim_2015_ch__EC7BX</td>
+</tr>
+<tr>
+<td><code>EC7BY</code></td>
+<td>Contó cuentos - Nadie</td>
+<td></td>
+<td>source_enim_2015_ch__EC7BY</td>
+</tr>
+<tr>
+<td><code>EC7CA</code></td>
+<td>Cantó canciones - Madre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7CA</td>
+</tr>
+<tr>
+<td><code>EC7CB</code></td>
+<td>Cantó canciones - Padre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7CB</td>
+</tr>
+<tr>
+<td><code>EC7CQ</code></td>
+<td>Cantó canciones - Missing</td>
+<td></td>
+<td>source_enim_2015_ch__EC7CQ</td>
+</tr>
+<tr>
+<td><code>EC7CX</code></td>
+<td>Cantó canciones - Otro</td>
+<td></td>
+<td>source_enim_2015_ch__EC7CX</td>
+</tr>
+<tr>
+<td><code>EC7CY</code></td>
+<td>cantó canciones- Nadie</td>
+<td></td>
+<td>source_enim_2015_ch__EC7CY</td>
+</tr>
+<tr>
+<td><code>EC7DA</code></td>
+<td>Lo llevó a pasear fuera - Madre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7DA</td>
+</tr>
+<tr>
+<td><code>EC7DB</code></td>
+<td>Lo llevó a pasear fuera - Padre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7DB</td>
+</tr>
+<tr>
+<td><code>EC7DQ</code></td>
+<td>Lo llevó a pasear fuera - Missing</td>
+<td></td>
+<td>source_enim_2015_ch__EC7DQ</td>
+</tr>
+<tr>
+<td><code>EC7DX</code></td>
+<td>Lo llevó a pasear fuera - Otro</td>
+<td></td>
+<td>source_enim_2015_ch__EC7DX</td>
+</tr>
+<tr>
+<td><code>EC7DY</code></td>
+<td>Lo llevó a pasear fuera - Nadie</td>
+<td></td>
+<td>source_enim_2015_ch__EC7DY</td>
+</tr>
+<tr>
+<td><code>EC7EA</code></td>
+<td>Jugó con el/ella - Madre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7EA</td>
+</tr>
+<tr>
+<td><code>EC7EB</code></td>
+<td>Jugó con el/ella - Padre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7EB</td>
+</tr>
+<tr>
+<td><code>EC7EQ</code></td>
+<td>Jugó con el/ella - Missing</td>
+<td></td>
+<td>source_enim_2015_ch__EC7EQ</td>
+</tr>
+<tr>
+<td><code>EC7EX</code></td>
+<td>Jugó con el/ella- Otro</td>
+<td></td>
+<td>source_enim_2015_ch__EC7EX</td>
+</tr>
+<tr>
+<td><code>EC7EY</code></td>
+<td>Jugó con el/ella - Nadie</td>
+<td></td>
+<td>source_enim_2015_ch__EC7EY</td>
+</tr>
+<tr>
+<td><code>EC7FA</code></td>
+<td>Nombro/conto - Madre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7FA</td>
+</tr>
+<tr>
+<td><code>EC7FB</code></td>
+<td>Nombro/conto - Padre</td>
+<td></td>
+<td>source_enim_2015_ch__EC7FB</td>
+</tr>
+<tr>
+<td><code>EC7FQ</code></td>
+<td>Nombro/conto - Missing</td>
+<td></td>
+<td>source_enim_2015_ch__EC7FQ</td>
+</tr>
+<tr>
+<td><code>EC7FX</code></td>
+<td>Nombro/conto - Otro</td>
+<td></td>
+<td>source_enim_2015_ch__EC7FX</td>
+</tr>
+<tr>
+<td><code>EC7FY</code></td>
+<td>Nombro/conto- Nadie</td>
+<td></td>
+<td>source_enim_2015_ch__EC7FY</td>
+</tr>
+<tr>
+<td><code>EC8</code></td>
+<td>Identifica por lo menos diez letras</td>
+<td></td>
+<td>source_enim_2015_ch__EC8</td>
+</tr>
+<tr>
+<td><code>EC9</code></td>
+<td>Lee al menos cuatro palabras sencillas</td>
+<td></td>
+<td>source_enim_2015_ch__EC9</td>
+</tr>
+<tr>
+<td><code>ED4A</code></td>
+<td>Mayor nivel de educación que asistió</td>
+<td></td>
+<td>source_enim_2015_ch__ED4A</td>
+</tr>
+<tr>
+<td><code>ED4B</code></td>
+<td>Cual es el grado más alto que aprobo</td>
+<td></td>
+<td>source_enim_2015_ch__ED4B</td>
+</tr>
+<tr>
+<td><code>est_var</code></td>
+<td>&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
+<td></td>
+<td>design_stratum_code</td>
+</tr>
+<tr>
+<td><code>ethnicity</code></td>
+<td>Etnia del jefe del hogar</td>
+<td></td>
+<td>source_enim_2015_ch__ethnicity</td>
+</tr>
+<tr>
+<td><code>FLAG</code></td>
+<td>Flag for anthropometric indicators</td>
+<td></td>
+<td>source_enim_2015_ch__FLAG</td>
+</tr>
+<tr>
+<td><code>HAM</code></td>
+<td>Height for age percent of reference median NCHS</td>
+<td></td>
+<td>source_enim_2015_ch__HAM</td>
+</tr>
+<tr>
+<td><code>HAP</code></td>
+<td>Height for age percentile NCHS</td>
+<td></td>
+<td>source_enim_2015_ch__HAP</td>
+</tr>
+<tr>
+<td><code>HAZ</code></td>
+<td>Height for age z-score NCHS</td>
+<td></td>
+<td>source_enim_2015_ch__HAZ</td>
+</tr>
+<tr>
+<td><code>HAZ2</code></td>
+<td>Height for age z-score WHO</td>
+<td></td>
+<td>source_enim_2015_ch__HAZ2</td>
+</tr>
+<tr>
+<td><code>HAZFLAG</code></td>
+<td>Height for age flag WHO</td>
+<td></td>
+<td>source_enim_2015_ch__HAZFLAG</td>
+</tr>
+<tr>
+<td><code>HH1</code></td>
+<td>Número de conglomerado</td>
+<td></td>
+<td>cluster_code</td>
+</tr>
+<tr>
+<td><code>HH2</code></td>
+<td>Número de hogar</td>
+<td></td>
+<td>household_number</td>
+</tr>
+<tr>
+<td><code>HH6</code></td>
+<td>Área</td>
+<td></td>
+<td>source_enim_2015_ch__HH6</td>
+</tr>
+<tr>
+<td><code>HH7</code></td>
+<td>Región</td>
+<td></td>
+<td>source_enim_2015_ch__HH7</td>
+</tr>
+<tr>
+<td><code>HL4</code></td>
+<td>Sexo</td>
+<td></td>
+<td>source_enim_2015_ch__HL4</td>
+</tr>
+<tr>
+<td><code>IM1</code></td>
+<td>Carilla de vacunación</td>
+<td></td>
+<td>source_enim_2015_ch__IM1</td>
+</tr>
+<tr>
+<td><code>IM13</code></td>
+<td>Alguna vez recibio la vacunaHepatitis B vaccination</td>
+<td></td>
+<td>source_enim_2015_ch__IM13</td>
+</tr>
+<tr>
+<td><code>IM14</code></td>
+<td>La primera vacuna de HepB fue dentro de las 24 h despues del nacimiento</td>
+<td></td>
+<td>source_enim_2015_ch__IM14</td>
+</tr>
+<tr>
+<td><code>IM15</code></td>
+<td>Numero de veces que recibio la vacuna contra la HepB</td>
+<td></td>
+<td>source_enim_2015_ch__IM15</td>
+</tr>
+<tr>
+<td><code>IM15C</code></td>
+<td>Alguna vez recibió la vacuna Pentavalente.</td>
+<td></td>
+<td>source_enim_2015_ch__IM15C</td>
+</tr>
+<tr>
+<td><code>IM15D</code></td>
+<td>Veces recibió la vacuna Pentavalente.</td>
+<td></td>
+<td>source_enim_2015_ch__IM15D</td>
+</tr>
+<tr>
+<td><code>IM15E</code></td>
+<td>Alguna vez recibió la varuna contra el Rotavirus</td>
+<td></td>
+<td>source_enim_2015_ch__IM15E</td>
+</tr>
+<tr>
+<td><code>IM15F</code></td>
+<td>Veces recibió la varuna contra el Rotavirus</td>
+<td></td>
+<td>source_enim_2015_ch__IM15F</td>
+</tr>
+<tr>
+<td><code>IM15G</code></td>
+<td>Alguna vez recibió la vacuna contra el Neumococo</td>
+<td></td>
+<td>source_enim_2015_ch__IM15G</td>
+</tr>
+<tr>
+<td><code>IM15H</code></td>
+<td>Veces recibió vacuna Neumococo</td>
+<td></td>
+<td>source_enim_2015_ch__IM15H</td>
+</tr>
+<tr>
+<td><code>IM15I</code></td>
+<td>Alguna vez recibió la vacuna contra la influenza</td>
+<td></td>
+<td>source_enim_2015_ch__IM15I</td>
+</tr>
+<tr>
+<td><code>IM15J</code></td>
+<td>Veces recibió vacuna Influenza</td>
+<td></td>
+<td>source_enim_2015_ch__IM15J</td>
+</tr>
+<tr>
+<td><code>IM16</code></td>
+<td>Recibió alguna vez vacunas contra el Sarampion o MMR</td>
+<td></td>
+<td>source_enim_2015_ch__IM16</td>
+</tr>
+<tr>
+<td><code>IM16A</code></td>
+<td>Veces recibió vitamina A</td>
+<td></td>
+<td>source_enim_2015_ch__IM16A</td>
+</tr>
+<tr>
+<td><code>IM16B</code></td>
+<td>Recibió vacunas adicionales de polio (Sabin)</td>
+<td></td>
+<td>source_enim_2015_ch__IM16B</td>
+</tr>
+<tr>
+<td><code>IM19A</code></td>
+<td>El niño fue vacunado en la semana de vacunacion A</td>
+<td></td>
+<td>source_enim_2015_ch__IM19A</td>
+</tr>
+<tr>
+<td><code>IM19B</code></td>
+<td>El niño fue vacunado en la semana de vacunacion B</td>
+<td></td>
+<td>source_enim_2015_ch__IM19B</td>
+</tr>
+<tr>
+<td><code>IM19C</code></td>
+<td>El niño fue vacunado en la semana de vacunacion C</td>
+<td></td>
+<td>source_enim_2015_ch__IM19C</td>
+</tr>
+<tr>
+<td><code>IM2</code></td>
+<td>Alguna vez tuvo alguna cartilla de vacunación</td>
+<td></td>
+<td>source_enim_2015_ch__IM2</td>
+</tr>
+<tr>
+<td><code>IM2A</code></td>
+<td>Le dierón tarjeta mejorando el desarrollo</td>
+<td></td>
+<td>source_enim_2015_ch__IM2A</td>
+</tr>
+<tr>
+<td><code>IM3BD</code></td>
+<td>Dia vacunacion BCG</td>
+<td></td>
+<td>source_enim_2015_ch__IM3BD</td>
+</tr>
+<tr>
+<td><code>IM3BM</code></td>
+<td>Mes vacunacion BCG</td>
+<td></td>
+<td>source_enim_2015_ch__IM3BM</td>
+</tr>
+<tr>
+<td><code>IM3BY</code></td>
+<td>Año de vacunacion BCG</td>
+<td></td>
+<td>source_enim_2015_ch__IM3BY</td>
+</tr>
+<tr>
+<td><code>IM3FL1D</code></td>
+<td>Día Fecha Influenza 1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL1D</td>
+</tr>
+<tr>
+<td><code>IM3FL1M</code></td>
+<td>Mes Influenza 1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL1M</td>
+</tr>
+<tr>
+<td><code>IM3FL1Y</code></td>
+<td>Año Influenza 1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL1Y</td>
+</tr>
+<tr>
+<td><code>IM3FL2D</code></td>
+<td>Día Fecha Influenza 2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL2D</td>
+</tr>
+<tr>
+<td><code>IM3FL2M</code></td>
+<td>Mes Influenza 2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL2M</td>
+</tr>
+<tr>
+<td><code>IM3FL2Y</code></td>
+<td>Año Influenza 2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL2Y</td>
+</tr>
+<tr>
+<td><code>IM3FL3D</code></td>
+<td>Día Fecha Influenza 3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL3D</td>
+</tr>
+<tr>
+<td><code>IM3FL3M</code></td>
+<td>Mes Influenza 3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL3M</td>
+</tr>
+<tr>
+<td><code>IM3FL3Y</code></td>
+<td>Año Influenza 3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL3Y</td>
+</tr>
+<tr>
+<td><code>IM3FL4D</code></td>
+<td>Día Fecha Influenza 4</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL4D</td>
+</tr>
+<tr>
+<td><code>IM3FL4M</code></td>
+<td>Mes Influenza 4</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL4M</td>
+</tr>
+<tr>
+<td><code>IM3FL4Y</code></td>
+<td>Año Influenza 4</td>
+<td></td>
+<td>source_enim_2015_ch__IM3FL4Y</td>
+</tr>
+<tr>
+<td><code>IM3H0D</code></td>
+<td>Dia de vacunacion HepB0 al nacimiento</td>
+<td></td>
+<td>source_enim_2015_ch__IM3H0D</td>
+</tr>
+<tr>
+<td><code>IM3H0M</code></td>
+<td>Mes de vacunacion HepB0 al nacimiento</td>
+<td></td>
+<td>source_enim_2015_ch__IM3H0M</td>
+</tr>
+<tr>
+<td><code>IM3H0Y</code></td>
+<td>Año de vacunacion HepB0 al nacimiento</td>
+<td></td>
+<td>source_enim_2015_ch__IM3H0Y</td>
+</tr>
+<tr>
+<td><code>IM3H1D</code></td>
+<td>Dia de vacunacion HepB1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3H1D</td>
+</tr>
+<tr>
+<td><code>IM3H1M</code></td>
+<td>Mes de vacunacion HepB1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3H1M</td>
+</tr>
+<tr>
+<td><code>IM3H1Y</code></td>
+<td>Año de vacunacion HepB1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3H1Y</td>
+</tr>
+<tr>
+<td><code>IM3H2D</code></td>
+<td>Dia de vacunacion HepB2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3H2D</td>
+</tr>
+<tr>
+<td><code>IM3H2M</code></td>
+<td>Mes de vacunacion HepB2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3H2M</td>
+</tr>
+<tr>
+<td><code>IM3H2Y</code></td>
+<td>Año de vacunacion HepB2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3H2Y</td>
+</tr>
+<tr>
+<td><code>IM3MD</code></td>
+<td>Dia vacunacion Sarampion o MMR</td>
+<td></td>
+<td>source_enim_2015_ch__IM3MD</td>
+</tr>
+<tr>
+<td><code>IM3MM</code></td>
+<td>Mes vacunacion Sarampion o MMR</td>
+<td></td>
+<td>source_enim_2015_ch__IM3MM</td>
+</tr>
+<tr>
+<td><code>IM3MY</code></td>
+<td>Año vacunacion Sarampion o MMR</td>
+<td></td>
+<td>source_enim_2015_ch__IM3MY</td>
+</tr>
+<tr>
+<td><code>IM3N1D</code></td>
+<td>Dia vacunacion- Neumococo1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3N1D</td>
+</tr>
+<tr>
+<td><code>IM3N1M</code></td>
+<td>Mes vacunacion-Neumococo1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3N1M</td>
+</tr>
+<tr>
+<td><code>IM3N1Y</code></td>
+<td>Año vacunacion- Neumococo1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3N1Y</td>
+</tr>
+<tr>
+<td><code>IM3N2D</code></td>
+<td>dia vacunacion-Nuemococo2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3N2D</td>
+</tr>
+<tr>
+<td><code>IM3N2M</code></td>
+<td>Mes vacunacion-Neumococo2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3N2M</td>
+</tr>
+<tr>
+<td><code>IM3N2Y</code></td>
+<td>Año vacunacion-Neumococo2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3N2Y</td>
+</tr>
+<tr>
+<td><code>IM3N3D</code></td>
+<td>Dia vacunacion- Neumococo3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3N3D</td>
+</tr>
+<tr>
+<td><code>IM3N3M</code></td>
+<td>Mes vacunacion-Neumococo3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3N3M</td>
+</tr>
+<tr>
+<td><code>IM3N3Y</code></td>
+<td>Año vacunacion-Neumococo3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3N3Y</td>
+</tr>
+<tr>
+<td><code>IM3PV1D</code></td>
+<td>Día Fecha Pentavalente Acelular 1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV1D</td>
+</tr>
+<tr>
+<td><code>IM3PV1M</code></td>
+<td>Mes Pentavalente Acelular 1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV1M</td>
+</tr>
+<tr>
+<td><code>IM3PV1Y</code></td>
+<td>Año Pentavalente Acelular 1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV1Y</td>
+</tr>
+<tr>
+<td><code>IM3PV2D</code></td>
+<td>Día Fecha Pentavalente Acelular 2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV2D</td>
+</tr>
+<tr>
+<td><code>IM3PV2M</code></td>
+<td>Mes Pentavalente Acelular 2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV2M</td>
+</tr>
+<tr>
+<td><code>IM3PV2Y</code></td>
+<td>Año Pentavalente Acelular 2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV2Y</td>
+</tr>
+<tr>
+<td><code>IM3PV3D</code></td>
+<td>Día Fecha Pentavalente Acelular 3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV3D</td>
+</tr>
+<tr>
+<td><code>IM3PV3M</code></td>
+<td>Mes Pentavalente Acelular 3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV3M</td>
+</tr>
+<tr>
+<td><code>IM3PV3Y</code></td>
+<td>Año Pentavalente Acelular 3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV3Y</td>
+</tr>
+<tr>
+<td><code>IM3PV4D</code></td>
+<td>Día Fecha Pentavalente Acelular 4</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV4D</td>
+</tr>
+<tr>
+<td><code>IM3PV4M</code></td>
+<td>Mes Pentavalente Acelular 4</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV4M</td>
+</tr>
+<tr>
+<td><code>IM3PV4Y</code></td>
+<td>Año Pentavalente Acelular 4</td>
+<td></td>
+<td>source_enim_2015_ch__IM3PV4Y</td>
+</tr>
+<tr>
+<td><code>IM3ROTA1D</code></td>
+<td>Día Fecha Rotavirus 1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3ROTA1D</td>
+</tr>
+<tr>
+<td><code>IM3ROTA1M</code></td>
+<td>Mes Fecha Rotavirus 1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3ROTA1M</td>
+</tr>
+<tr>
+<td><code>IM3ROTA1Y</code></td>
+<td>Año Fecha Rotavirus 1</td>
+<td></td>
+<td>source_enim_2015_ch__IM3ROTA1Y</td>
+</tr>
+<tr>
+<td><code>IM3ROTA2D</code></td>
+<td>Día Fecha Rotavirus 2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3ROTA2D</td>
+</tr>
+<tr>
+<td><code>IM3ROTA2M</code></td>
+<td>Mes Fecha Rotavirus 2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3ROTA2M</td>
+</tr>
+<tr>
+<td><code>IM3ROTA2Y</code></td>
+<td>Año Fecha Rotavirus 2</td>
+<td></td>
+<td>source_enim_2015_ch__IM3ROTA2Y</td>
+</tr>
+<tr>
+<td><code>IM3ROTA3D</code></td>
+<td>Día Fecha Rotavirus 3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3ROTA3D</td>
+</tr>
+<tr>
+<td><code>IM3ROTA3M</code></td>
+<td>Mes Fecha Rotavirus 3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3ROTA3M</td>
+</tr>
+<tr>
+<td><code>IM3ROTA3Y</code></td>
+<td>Año Fecha Rotavirus 3</td>
+<td></td>
+<td>source_enim_2015_ch__IM3ROTA3Y</td>
+</tr>
+<tr>
+<td><code>IM3SB1D</code></td>
+<td>Dia Sabín (Poliomielitis) Primer Dósis</td>
+<td></td>
+<td>source_enim_2015_ch__IM3SB1D</td>
+</tr>
+<tr>
+<td><code>IM3SB1M</code></td>
+<td>Mes Sabín (Poliomielitis) Primer Dósis</td>
+<td></td>
+<td>source_enim_2015_ch__IM3SB1M</td>
+</tr>
+<tr>
+<td><code>IM3SB1Y</code></td>
+<td>Año (Poliomielitis) Primer Dósis</td>
+<td></td>
+<td>source_enim_2015_ch__IM3SB1Y</td>
+</tr>
+<tr>
+<td><code>IM3SB2D</code></td>
+<td>Dia Sabín (Poliomielitis) Segunda Dósis</td>
+<td></td>
+<td>source_enim_2015_ch__IM3SB2D</td>
+</tr>
+<tr>
+<td><code>IM3SB2M</code></td>
+<td>Mes Sabín (Poliomielitis) Segunda Dósis</td>
+<td></td>
+<td>source_enim_2015_ch__IM3SB2M</td>
+</tr>
+<tr>
+<td><code>IM3SB2Y</code></td>
+<td>Año (Poliomielitis) Segunda Dósis</td>
+<td></td>
+<td>source_enim_2015_ch__IM3SB2Y</td>
+</tr>
+<tr>
+<td><code>IM3SB3D</code></td>
+<td>Dia Sabín (Poliomielitis) Tercer Dósis</td>
+<td></td>
+<td>source_enim_2015_ch__IM3SB3D</td>
+</tr>
+<tr>
+<td><code>IM3SB3M</code></td>
+<td>Mes Sabín (Poliomielitis) Tercer Dósis</td>
+<td></td>
+<td>source_enim_2015_ch__IM3SB3M</td>
+</tr>
+<tr>
+<td><code>IM3SB3Y</code></td>
+<td>Año Sabín (Poliomielitis) Tercer Dósis</td>
+<td></td>
+<td>source_enim_2015_ch__IM3SB3Y</td>
+</tr>
+<tr>
+<td><code>IM3V1D</code></td>
+<td>Dia vitamina A (primera dosis)</td>
+<td></td>
+<td>source_enim_2015_ch__IM3V1D</td>
+</tr>
+<tr>
+<td><code>IM3V1M</code></td>
+<td>Mes vitamina A (primera dosis)</td>
+<td></td>
+<td>source_enim_2015_ch__IM3V1M</td>
+</tr>
+<tr>
+<td><code>IM3V1Y</code></td>
+<td>Año vitamina A (primera dosis)</td>
+<td></td>
+<td>source_enim_2015_ch__IM3V1Y</td>
+</tr>
+<tr>
+<td><code>IM3V2D</code></td>
+<td>Dia vitamina A (segunda dosis)</td>
+<td></td>
+<td>source_enim_2015_ch__IM3V2D</td>
+</tr>
+<tr>
+<td><code>IM3V2M</code></td>
+<td>Mes vitamina A (segunda dosis)</td>
+<td></td>
+<td>source_enim_2015_ch__IM3V2M</td>
+</tr>
+<tr>
+<td><code>IM3V2Y</code></td>
+<td>Año vitamina A (segunda dosis)</td>
+<td></td>
+<td>source_enim_2015_ch__IM3V2Y</td>
+</tr>
+<tr>
+<td><code>IM5</code></td>
+<td>El niño recibio otras vacunas</td>
+<td></td>
+<td>source_enim_2015_ch__IM5</td>
+</tr>
+<tr>
+<td><code>IM6</code></td>
+<td>Alguna vez recibio alguna vacuna en semanas nacionales</td>
+<td></td>
+<td>source_enim_2015_ch__IM6</td>
+</tr>
+<tr>
+<td><code>IM7</code></td>
+<td>Alguna vez recibió la vacuna BCG</td>
+<td></td>
+<td>source_enim_2015_ch__IM7</td>
+</tr>
+<tr>
+<td><code>mage</code></td>
+<td>Edad de la madre</td>
+<td></td>
+<td>source_enim_2015_ch__mage</td>
+</tr>
+<tr>
+<td><code>melevel</code></td>
+<td>Educación de la madre</td>
+<td></td>
+<td>source_enim_2015_ch__melevel</td>
+</tr>
+<tr>
+<td><code>ninos</code></td>
+<td>Tenencia de niños según la muestra</td>
+<td></td>
+<td>source_enim_2015_ch__ninos</td>
+</tr>
+<tr>
+<td><code>tipo_x</code></td>
+<td>&lt;C&gt; Tipo de hogar considerando hogar_h HOUSEHOLD TYPE</td>
+<td></td>
+<td>source_enim_2015_ch__tipo_x</td>
+</tr>
+<tr>
+<td><code>UF1</code></td>
+<td>Número de conglomerado</td>
+<td></td>
+<td>source_enim_2015_ch__UF1</td>
+</tr>
+<tr>
+<td><code>UF10A</code></td>
+<td>Código del supervisor</td>
+<td></td>
+<td>source_enim_2015_ch__UF10A</td>
+</tr>
+<tr>
+<td><code>UF12H</code></td>
+<td>Inicio de la entrevista-Hora</td>
+<td></td>
+<td>source_enim_2015_ch__UF12H</td>
+</tr>
+<tr>
+<td><code>UF12M</code></td>
+<td>Inicio de la entrevista-Minutos</td>
+<td></td>
+<td>source_enim_2015_ch__UF12M</td>
+</tr>
+<tr>
+<td><code>UF13H</code></td>
+<td>Final de la entrevista-hora</td>
+<td></td>
+<td>source_enim_2015_ch__UF13H</td>
+</tr>
+<tr>
+<td><code>UF13M</code></td>
+<td>Final de la entrevista-Minutos</td>
+<td></td>
+<td>source_enim_2015_ch__UF13M</td>
+</tr>
+<tr>
+<td><code>UF2</code></td>
+<td>Número de hogar</td>
+<td></td>
+<td>source_enim_2015_ch__UF2</td>
+</tr>
+<tr>
+<td><code>UF4</code></td>
+<td>Número de línea del niño</td>
+<td></td>
+<td>person_line</td>
+</tr>
+<tr>
+<td><code>UF6</code></td>
+<td>Numero de residente de la madre/cuidadora</td>
+<td></td>
+<td>source_enim_2015_ch__UF6</td>
+</tr>
+<tr>
+<td><code>UF8D</code></td>
+<td>Dia de la entrevista</td>
+<td></td>
+<td>source_enim_2015_ch__UF8D</td>
+</tr>
+<tr>
+<td><code>UF8M</code></td>
+<td>Mes de la entrevista</td>
+<td></td>
+<td>source_enim_2015_ch__UF8M</td>
+</tr>
+<tr>
+<td><code>UF8Y</code></td>
+<td>Año de la entrevista</td>
+<td></td>
+<td>source_enim_2015_ch__UF8Y</td>
+</tr>
+<tr>
+<td><code>UF9</code></td>
+<td>Resultado de la entrevisa-cuestionario niño/a</td>
+<td></td>
+<td>source_enim_2015_ch__UF9</td>
+</tr>
+<tr>
+<td><code>upm</code></td>
+<td>&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
+<td></td>
+<td>psu_code</td>
+</tr>
+<tr>
+<td><code>WAM</code></td>
+<td>Weight for age percent of reference median NCHS</td>
+<td></td>
+<td>source_enim_2015_ch__WAM</td>
+</tr>
+<tr>
+<td><code>WAP</code></td>
+<td>Weight for age percentile NCHS</td>
+<td></td>
+<td>source_enim_2015_ch__WAP</td>
+</tr>
+<tr>
+<td><code>WAZ</code></td>
+<td>Weight for age z-score NCHS</td>
+<td></td>
+<td>source_enim_2015_ch__WAZ</td>
+</tr>
+<tr>
+<td><code>WAZ2</code></td>
+<td>Weight for age z-score WHO</td>
+<td></td>
+<td>source_enim_2015_ch__WAZ2</td>
+</tr>
+<tr>
+<td><code>WAZFLAG</code></td>
+<td>Weight for age flag WHO</td>
+<td></td>
+<td>source_enim_2015_ch__WAZFLAG</td>
+</tr>
+<tr>
+<td><code>WHM</code></td>
+<td>Weight for height percent of reference median NCHS</td>
+<td></td>
+<td>source_enim_2015_ch__WHM</td>
+</tr>
+<tr>
+<td><code>WHP</code></td>
+<td>Weight for height percentile NCHS</td>
+<td></td>
+<td>source_enim_2015_ch__WHP</td>
+</tr>
+<tr>
+<td><code>WHZ</code></td>
+<td>Weight for height z-score NCHS</td>
+<td></td>
+<td>source_enim_2015_ch__WHZ</td>
+</tr>
+<tr>
+<td><code>WHZ2</code></td>
+<td>Weight for height z-score WHO</td>
+<td></td>
+<td>source_enim_2015_ch__WHZ2</td>
+</tr>
+<tr>
+<td><code>WHZFLAG</code></td>
+<td>Weight for height flag WHO</td>
+<td></td>
+<td>source_enim_2015_ch__WHZFLAG</td>
+</tr>
+<tr>
+<td><code>WHZNOAGE</code></td>
+<td>Weight for height - Age flag WHO</td>
+<td></td>
+<td>source_enim_2015_ch__WHZNOAGE</td>
+</tr>
+<tr>
+<td><code>windex5</code></td>
+<td>Quintiles índice de riqueza</td>
+<td></td>
+<td>source_enim_2015_ch__windex5</td>
+</tr>
+<tr>
+<td><code>windex5r</code></td>
+<td>Quintiles índice de riqueza-rural</td>
+<td></td>
+<td>source_enim_2015_ch__windex5r</td>
+</tr>
+<tr>
+<td><code>windex5u</code></td>
+<td>Quintiles índice de riqueza-urbano</td>
+<td></td>
+<td>source_enim_2015_ch__windex5u</td>
+</tr>
+<tr>
+<td><code>wscore</code></td>
+<td>Combined wealth score</td>
+<td></td>
+<td>source_enim_2015_ch__wscore</td>
+</tr>
+<tr>
+<td><code>wscorer</code></td>
+<td>Rural wealth score</td>
+<td></td>
+<td>source_enim_2015_ch__wscorer</td>
+</tr>
+<tr>
+<td><code>wscoreu</code></td>
+<td>Urban wealth score</td>
+<td></td>
+<td>source_enim_2015_ch__wscoreu</td>
+</tr>
+<tr>
+<td><code>ZBMI</code></td>
+<td>Body Mass Index z-score WHO</td>
+<td></td>
+<td>source_enim_2015_ch__ZBMI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hh-2015"><code>hh</code> · 2015<a class="headerlink" href="#hh-2015" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Original code</th>
+<th>Official label</th>
+<th>Definition</th>
+<th>Harmonized output or use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CD2</code></td>
+<td>Número de residente</td>
+<td></td>
+<td>source_enim_2015_hh__CD2</td>
+</tr>
+<tr>
+<td><code>CD3A</code></td>
+<td>Metodo usado: quitar privilegios</td>
+<td></td>
+<td>source_enim_2015_hh__CD3A</td>
+</tr>
+<tr>
+<td><code>CD3B</code></td>
+<td>Metodo usado: explicar el comportamiento erróneo</td>
+<td></td>
+<td>source_enim_2015_hh__CD3B</td>
+</tr>
+<tr>
+<td><code>CD3C</code></td>
+<td>Metodo usado: sacudir</td>
+<td></td>
+<td>source_enim_2015_hh__CD3C</td>
+</tr>
+<tr>
+<td><code>CD3D</code></td>
+<td>Metodo usado: gritar</td>
+<td></td>
+<td>source_enim_2015_hh__CD3D</td>
+</tr>
+<tr>
+<td><code>CD3E</code></td>
+<td>Metodo usado: asignar otras actividades</td>
+<td></td>
+<td>source_enim_2015_hh__CD3E</td>
+</tr>
+<tr>
+<td><code>CD3F</code></td>
+<td>Metodo usado: pegar, golpear o dar nalgadas en el trasero sólo con la mano</td>
+<td></td>
+<td>source_enim_2015_hh__CD3F</td>
+</tr>
+<tr>
+<td><code>CD3G</code></td>
+<td>Metodo usado: golpear con cinturón o un cepillo de pelo, una chancla, un palo</td>
+<td></td>
+<td>source_enim_2015_hh__CD3G</td>
+</tr>
+<tr>
+<td><code>CD3H</code></td>
+<td>Metodo usado: usar las palabras tonto(a), flojo(a) o alguna otra cosa parecida</td>
+<td></td>
+<td>source_enim_2015_hh__CD3H</td>
+</tr>
+<tr>
+<td><code>CD3I</code></td>
+<td>Metodo usado: golpear o pegar en la cara, en la cabeza o en las orejas</td>
+<td></td>
+<td>source_enim_2015_hh__CD3I</td>
+</tr>
+<tr>
+<td><code>CD3J</code></td>
+<td>Metodo usado: golpear o pegar con la mano, en la mano, en el brazo o en la piern</td>
+<td></td>
+<td>source_enim_2015_hh__CD3J</td>
+</tr>
+<tr>
+<td><code>CD3K</code></td>
+<td>Metodo usado: dar una paliza, pegarle una y otra vez lo más fuerte que se puede</td>
+<td></td>
+<td>source_enim_2015_hh__CD3K</td>
+</tr>
+<tr>
+<td><code>CD4</code></td>
+<td>Prevalencia de la creencia relacionada con la necesidad de usar castigos físico</td>
+<td></td>
+<td>source_enim_2015_hh__CD4</td>
+</tr>
+<tr>
+<td><code>CL10A</code></td>
+<td>Participación en tareas domésticas: compras</td>
+<td></td>
+<td>source_enim_2015_hh__CL10A</td>
+</tr>
+<tr>
+<td><code>CL10B</code></td>
+<td>Participación en tareas domésticas: equipo de reparación</td>
+<td></td>
+<td>source_enim_2015_hh__CL10B</td>
+</tr>
+<tr>
+<td><code>CL10C</code></td>
+<td>Participación en tareas domésticas: cocinar o limpieza</td>
+<td></td>
+<td>source_enim_2015_hh__CL10C</td>
+</tr>
+<tr>
+<td><code>CL10D</code></td>
+<td>Participación en tareas domésticas: lavar la ropa</td>
+<td></td>
+<td>source_enim_2015_hh__CL10D</td>
+</tr>
+<tr>
+<td><code>CL10E</code></td>
+<td>Participación en tareas domésticas: el cuidado de los niños</td>
+<td></td>
+<td>source_enim_2015_hh__CL10E</td>
+</tr>
+<tr>
+<td><code>CL10F</code></td>
+<td>Participación en tareas domésticas: el cuidado de los mayores o enfermas</td>
+<td></td>
+<td>source_enim_2015_hh__CL10F</td>
+</tr>
+<tr>
+<td><code>CL10G</code></td>
+<td>Participación en tareas domésticas: otros</td>
+<td></td>
+<td>source_enim_2015_hh__CL10G</td>
+</tr>
+<tr>
+<td><code>CL12</code></td>
+<td>Número de horas</td>
+<td></td>
+<td>source_enim_2015_hh__CL12</td>
+</tr>
+<tr>
+<td><code>CL2A</code></td>
+<td>Trabajó en parcela/finca/granja/cuidó de los animales</td>
+<td></td>
+<td>source_enim_2015_hh__CL2A</td>
+</tr>
+<tr>
+<td><code>CL2B</code></td>
+<td>Ayudó a la familia/negocios de familiares/negocio propio</td>
+<td></td>
+<td>source_enim_2015_hh__CL2B</td>
+</tr>
+<tr>
+<td><code>CL2C</code></td>
+<td>Participación en la producción o venta de artículos</td>
+<td></td>
+<td>source_enim_2015_hh__CL2C</td>
+</tr>
+<tr>
+<td><code>CL2CA</code></td>
+<td>Prestó servicios o trabajó por propina</td>
+<td></td>
+<td>source_enim_2015_hh__CL2CA</td>
+</tr>
+<tr>
+<td><code>CL2D</code></td>
+<td>Participación en otra actividad para obtener ingresos</td>
+<td></td>
+<td>source_enim_2015_hh__CL2D</td>
+</tr>
+<tr>
+<td><code>CL4</code></td>
+<td>Horas trabajadas en la semana pasada</td>
+<td></td>
+<td>source_enim_2015_hh__CL4</td>
+</tr>
+<tr>
+<td><code>CL5</code></td>
+<td>Participación en actividades que requieren llevar cargas pesadas</td>
+<td></td>
+<td>source_enim_2015_hh__CL5</td>
+</tr>
+<tr>
+<td><code>CL6</code></td>
+<td>Participación en actividades que requieren el uso de herramientas peligrosas o</td>
+<td></td>
+<td>source_enim_2015_hh__CL6</td>
+</tr>
+<tr>
+<td><code>CL7A</code></td>
+<td>Descripción de la obra: expuestos al polvo, humos o gases</td>
+<td></td>
+<td>source_enim_2015_hh__CL7A</td>
+</tr>
+<tr>
+<td><code>CL7B</code></td>
+<td>Descripción de la obra: expuesto a frio, calor o humedad extremas</td>
+<td></td>
+<td>source_enim_2015_hh__CL7B</td>
+</tr>
+<tr>
+<td><code>CL7C</code></td>
+<td>Descripción de la obra: expuesto a ruido o vibración fuerte</td>
+<td></td>
+<td>source_enim_2015_hh__CL7C</td>
+</tr>
+<tr>
+<td><code>CL7D</code></td>
+<td>Descripción de la obra: obligación de trabajar en alturas</td>
+<td></td>
+<td>source_enim_2015_hh__CL7D</td>
+</tr>
+<tr>
+<td><code>CL7E</code></td>
+<td>Descripción de la obra: obligación de trabajar con sustancias químicas</td>
+<td></td>
+<td>source_enim_2015_hh__CL7E</td>
+</tr>
+<tr>
+<td><code>CL7F</code></td>
+<td>Descripción de la obra: trabajo en horario nocturo</td>
+<td></td>
+<td>source_enim_2015_hh__CL7F</td>
+</tr>
+<tr>
+<td><code>CL7G</code></td>
+<td>Descripción del trabajo: requiere caminar entre coches o semáforos</td>
+<td></td>
+<td>source_enim_2015_hh__CL7G</td>
+</tr>
+<tr>
+<td><code>CL7H</code></td>
+<td>Descripción del trabajo: expuesto a otras cosas, procesos o condiciones malas p</td>
+<td></td>
+<td>source_enim_2015_hh__CL7H</td>
+</tr>
+<tr>
+<td><code>CL8</code></td>
+<td>Participación en la recolección de agua o leña</td>
+<td></td>
+<td>source_enim_2015_hh__CL8</td>
+</tr>
+<tr>
+<td><code>CL9</code></td>
+<td>Horas dedicadas en recolectar agua o leña</td>
+<td></td>
+<td>source_enim_2015_hh__CL9</td>
+</tr>
+<tr>
+<td><code>educj</code></td>
+<td></td>
+<td></td>
+<td>source_enim_2015_hh__educj</td>
+</tr>
+<tr>
+<td><code>est_var</code></td>
+<td>&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
+<td></td>
+<td>design_stratum_code</td>
+</tr>
+<tr>
+<td><code>ethnicity</code></td>
+<td>Etnia del jefe del hogar</td>
+<td></td>
+<td>source_enim_2015_hh__ethnicity</td>
+</tr>
+<tr>
+<td><code>HC10</code></td>
+<td>Tenencia de la vivienda</td>
+<td></td>
+<td>source_enim_2015_hh__HC10</td>
+</tr>
+<tr>
+<td><code>HC10A</code></td>
+<td>Escrituras de la vivienda</td>
+<td></td>
+<td>source_enim_2015_hh__HC10A</td>
+</tr>
+<tr>
+<td><code>HC11</code></td>
+<td>Integrantes del hogar dedicados a actividades agrícolas</td>
+<td></td>
+<td>source_enim_2015_hh__HC11</td>
+</tr>
+<tr>
+<td><code>HC12</code></td>
+<td>Cuantas hectáreas de tierras agrícolas poseen los miembros del hogar</td>
+<td></td>
+<td>source_enim_2015_hh__HC12</td>
+</tr>
+<tr>
+<td><code>HC13</code></td>
+<td>Tenencia de animales de granja o aves de corral</td>
+<td></td>
+<td>source_enim_2015_hh__HC13</td>
+</tr>
+<tr>
+<td><code>HC14A</code></td>
+<td>Ganado, vacas lecheras o toros</td>
+<td></td>
+<td>source_enim_2015_hh__HC14A</td>
+</tr>
+<tr>
+<td><code>HC14B</code></td>
+<td>Caballos, burros o mulas</td>
+<td></td>
+<td>source_enim_2015_hh__HC14B</td>
+</tr>
+<tr>
+<td><code>HC14C</code></td>
+<td>Cabras</td>
+<td></td>
+<td>source_enim_2015_hh__HC14C</td>
+</tr>
+<tr>
+<td><code>HC14D</code></td>
+<td>Oveja</td>
+<td></td>
+<td>source_enim_2015_hh__HC14D</td>
+</tr>
+<tr>
+<td><code>HC14E</code></td>
+<td>Pollos, guajolotes, gallinas, patos</td>
+<td></td>
+<td>source_enim_2015_hh__HC14E</td>
+</tr>
+<tr>
+<td><code>HC14F</code></td>
+<td>Cerdos</td>
+<td></td>
+<td>source_enim_2015_hh__HC14F</td>
+</tr>
+<tr>
+<td><code>HC14G</code></td>
+<td>Conejos</td>
+<td></td>
+<td>source_enim_2015_hh__HC14G</td>
+</tr>
+<tr>
+<td><code>HC14H</code></td>
+<td>Otro tipo de animales</td>
+<td></td>
+<td>source_enim_2015_hh__HC14H</td>
+</tr>
+<tr>
+<td><code>HC15</code></td>
+<td>Tenencia de cuenta bancaria en el hogar</td>
+<td></td>
+<td>source_enim_2015_hh__HC15</td>
+</tr>
+<tr>
+<td><code>HC16A</code></td>
+<td>Apoyo de programas: Programa Prospera/Oportunidades</td>
+<td></td>
+<td>source_enim_2015_hh__HC16A</td>
+</tr>
+<tr>
+<td><code>HC16B</code></td>
+<td>Apoyo de programas: Apoyo Alimentario (PAL)</td>
+<td></td>
+<td>source_enim_2015_hh__HC16B</td>
+</tr>
+<tr>
+<td><code>HC16C</code></td>
+<td>Apoyo de programas: Proagro productivo/Procampo</td>
+<td></td>
+<td>source_enim_2015_hh__HC16C</td>
+</tr>
+<tr>
+<td><code>HC16D</code></td>
+<td>Apoyo de programas: Programa de Abasto Social de Leche (LICONSA)</td>
+<td></td>
+<td>source_enim_2015_hh__HC16D</td>
+</tr>
+<tr>
+<td><code>HC16E</code></td>
+<td>Apoyo de programas: Diconsa/Programa de Abasto Rural</td>
+<td></td>
+<td>source_enim_2015_hh__HC16E</td>
+</tr>
+<tr>
+<td><code>HC16F</code></td>
+<td>Apoyo de programas: Cruzada Nacional contra el Hambre</td>
+<td></td>
+<td>source_enim_2015_hh__HC16F</td>
+</tr>
+<tr>
+<td><code>HC16G</code></td>
+<td>Apoyo de programas: Seguro Popular/Seguro Médico Siglo XXI</td>
+<td></td>
+<td>source_enim_2015_hh__HC16G</td>
+</tr>
+<tr>
+<td><code>HC16H</code></td>
+<td>Apoyo de programas: Guarderías y/o estancias infantiles</td>
+<td></td>
+<td>source_enim_2015_hh__HC16H</td>
+</tr>
+<tr>
+<td><code>HC16I</code></td>
+<td>Apoyo de programas: Desayunos escolares</td>
+<td></td>
+<td>source_enim_2015_hh__HC16I</td>
+</tr>
+<tr>
+<td><code>HC16J</code></td>
+<td>Apoyo de programas: Despensas de DIF o cocinas o comedores comunitarios</td>
+<td></td>
+<td>source_enim_2015_hh__HC16J</td>
+</tr>
+<tr>
+<td><code>HC16K</code></td>
+<td>Apoyo de programas: Becas escolares diferentes a las de Prospera</td>
+<td></td>
+<td>source_enim_2015_hh__HC16K</td>
+</tr>
+<tr>
+<td><code>HC16L</code></td>
+<td>Apoyo de programas: Algún apoyo para adultos mayores</td>
+<td></td>
+<td>source_enim_2015_hh__HC16L</td>
+</tr>
+<tr>
+<td><code>HC16X</code></td>
+<td>Apoyo de programas: Otro</td>
+<td></td>
+<td>source_enim_2015_hh__HC16X</td>
+</tr>
+<tr>
+<td><code>HC16Y</code></td>
+<td>Apoyo de programas: Ninguno</td>
+<td></td>
+<td>source_enim_2015_hh__HC16Y</td>
+</tr>
+<tr>
+<td><code>HC16Z</code></td>
+<td>Apoyo de programas: No sabe</td>
+<td></td>
+<td>source_enim_2015_hh__HC16Z</td>
+</tr>
+<tr>
+<td><code>HC16ZZ</code></td>
+<td>Apoyo de programas: No responde</td>
+<td></td>
+<td>source_enim_2015_hh__HC16ZZ</td>
+</tr>
+<tr>
+<td><code>HC1BA</code></td>
+<td>De acuerdo con la cultura se considera indigena</td>
+<td></td>
+<td>source_enim_2015_hh__HC1BA</td>
+</tr>
+<tr>
+<td><code>HC1BB</code></td>
+<td>El jefe de familia habla lengua indigena</td>
+<td></td>
+<td>source_enim_2015_hh__HC1BB</td>
+</tr>
+<tr>
+<td><code>HC2</code></td>
+<td>Número de cuartos usados para dormir</td>
+<td></td>
+<td>source_enim_2015_hh__HC2</td>
+</tr>
+<tr>
+<td><code>HC3</code></td>
+<td>Material principal del piso de la vivienda</td>
+<td></td>
+<td>source_enim_2015_hh__HC3</td>
+</tr>
+<tr>
+<td><code>HC4</code></td>
+<td>Material principal del techo de la vivienda</td>
+<td></td>
+<td>source_enim_2015_hh__HC4</td>
+</tr>
+<tr>
+<td><code>HC5</code></td>
+<td>Material principal de los muros de la vivienda</td>
+<td></td>
+<td>source_enim_2015_hh__HC5</td>
+</tr>
+<tr>
+<td><code>HC6</code></td>
+<td>Tipo de combustible utilizado para cocinar</td>
+<td></td>
+<td>source_enim_2015_hh__HC6</td>
+</tr>
+<tr>
+<td><code>HC7</code></td>
+<td>Ubicación de la cocina</td>
+<td></td>
+<td>source_enim_2015_hh__HC7</td>
+</tr>
+<tr>
+<td><code>HC8A</code></td>
+<td>Electricidad</td>
+<td></td>
+<td>source_enim_2015_hh__HC8A</td>
+</tr>
+<tr>
+<td><code>HC8B</code></td>
+<td>Radio</td>
+<td></td>
+<td>source_enim_2015_hh__HC8B</td>
+</tr>
+<tr>
+<td><code>HC8C</code></td>
+<td>Televisión</td>
+<td></td>
+<td>source_enim_2015_hh__HC8C</td>
+</tr>
+<tr>
+<td><code>HC8D</code></td>
+<td>Teléfono fijo</td>
+<td></td>
+<td>source_enim_2015_hh__HC8D</td>
+</tr>
+<tr>
+<td><code>HC8E</code></td>
+<td>Refrigerador</td>
+<td></td>
+<td>source_enim_2015_hh__HC8E</td>
+</tr>
+<tr>
+<td><code>HC8F</code></td>
+<td>DVD</td>
+<td></td>
+<td>source_enim_2015_hh__HC8F</td>
+</tr>
+<tr>
+<td><code>HC8G</code></td>
+<td>Horno de microondas</td>
+<td></td>
+<td>source_enim_2015_hh__HC8G</td>
+</tr>
+<tr>
+<td><code>HC8H</code></td>
+<td>Computadora</td>
+<td></td>
+<td>source_enim_2015_hh__HC8H</td>
+</tr>
+<tr>
+<td><code>HC8I</code></td>
+<td>Servicio de TV de Paga</td>
+<td></td>
+<td>source_enim_2015_hh__HC8I</td>
+</tr>
+<tr>
+<td><code>HC8J</code></td>
+<td>Servicio de Internet</td>
+<td></td>
+<td>source_enim_2015_hh__HC8J</td>
+</tr>
+<tr>
+<td><code>HC8K</code></td>
+<td>Lavadora de ropa</td>
+<td></td>
+<td>source_enim_2015_hh__HC8K</td>
+</tr>
+<tr>
+<td><code>HC8L</code></td>
+<td>Estufa de gas</td>
+<td></td>
+<td>source_enim_2015_hh__HC8L</td>
+</tr>
+<tr>
+<td><code>HC8M</code></td>
+<td>Calentador de agua (boiler)</td>
+<td></td>
+<td>source_enim_2015_hh__HC8M</td>
+</tr>
+<tr>
+<td><code>HC8N</code></td>
+<td>Tinaco, cisterna o fosa septica</td>
+<td></td>
+<td>source_enim_2015_hh__HC8N</td>
+</tr>
+<tr>
+<td><code>HC9A</code></td>
+<td>Reloj</td>
+<td></td>
+<td>source_enim_2015_hh__HC9A</td>
+</tr>
+<tr>
+<td><code>HC9B</code></td>
+<td>Teléfono móvil</td>
+<td></td>
+<td>source_enim_2015_hh__HC9B</td>
+</tr>
+<tr>
+<td><code>HC9C</code></td>
+<td>Bicicleta</td>
+<td></td>
+<td>source_enim_2015_hh__HC9C</td>
+</tr>
+<tr>
+<td><code>HC9D</code></td>
+<td>Motocicleta</td>
+<td></td>
+<td>source_enim_2015_hh__HC9D</td>
+</tr>
+<tr>
+<td><code>HC9E</code></td>
+<td>Carreta halada por animales</td>
+<td></td>
+<td>source_enim_2015_hh__HC9E</td>
+</tr>
+<tr>
+<td><code>HC9F</code></td>
+<td>Coche o camión</td>
+<td></td>
+<td>source_enim_2015_hh__HC9F</td>
+</tr>
+<tr>
+<td><code>HC9G</code></td>
+<td>Lancha con motor</td>
+<td></td>
+<td>source_enim_2015_hh__HC9G</td>
+</tr>
+<tr>
+<td><code>HC9H</code></td>
+<td>Computadora portatil</td>
+<td></td>
+<td>source_enim_2015_hh__HC9H</td>
+</tr>
+<tr>
+<td><code>helevel</code></td>
+<td>Nivel educativo del jefe del hogar</td>
+<td></td>
+<td>source_enim_2015_hh__helevel</td>
+</tr>
+<tr>
+<td><code>HH1</code></td>
+<td>Número de conglomerado</td>
+<td></td>
+<td>cluster_code</td>
+</tr>
+<tr>
+<td><code>HH10</code></td>
+<td>Entrevistado/a del cuestionario de hogar</td>
+<td></td>
+<td>source_enim_2015_hh__HH10</td>
+</tr>
+<tr>
+<td><code>HH11</code></td>
+<td>Número total de miembros del hogar</td>
+<td></td>
+<td>source_enim_2015_hh__HH11</td>
+</tr>
+<tr>
+<td><code>HH12</code></td>
+<td>Número de mujeres de 15 - 49 años</td>
+<td></td>
+<td>source_enim_2015_hh__HH12</td>
+</tr>
+<tr>
+<td><code>HH13</code></td>
+<td>Número de cuestionarios de mujer completados</td>
+<td></td>
+<td>source_enim_2015_hh__HH13</td>
+</tr>
+<tr>
+<td><code>HH13C</code></td>
+<td>Numero de niños de 5 a 17 años</td>
+<td></td>
+<td>source_enim_2015_hh__HH13C</td>
+</tr>
+<tr>
+<td><code>HH13DA</code></td>
+<td>Numero de cuestionarios de niños 5-17 completados</td>
+<td></td>
+<td>source_enim_2015_hh__HH13DA</td>
+</tr>
+<tr>
+<td><code>HH14</code></td>
+<td>Número de niños menores de 5 años</td>
+<td></td>
+<td>source_enim_2015_hh__HH14</td>
+</tr>
+<tr>
+<td><code>HH15</code></td>
+<td>Número de cuestionarios de niños completados</td>
+<td></td>
+<td>source_enim_2015_hh__HH15</td>
+</tr>
+<tr>
+<td><code>HH18H</code></td>
+<td>Inicio de la entrevista - hora</td>
+<td></td>
+<td>source_enim_2015_hh__HH18H</td>
+</tr>
+<tr>
+<td><code>HH18M</code></td>
+<td>Inicio de la entrevista - minutos</td>
+<td></td>
+<td>source_enim_2015_hh__HH18M</td>
+</tr>
+<tr>
+<td><code>HH19H</code></td>
+<td>Fin de la entrevista - hora</td>
+<td></td>
+<td>source_enim_2015_hh__HH19H</td>
+</tr>
+<tr>
+<td><code>HH19M</code></td>
+<td>Fin de la entrevista - minutos</td>
+<td></td>
+<td>source_enim_2015_hh__HH19M</td>
+</tr>
+<tr>
+<td><code>HH2</code></td>
+<td>Número de hogar</td>
+<td></td>
+<td>household_number</td>
+</tr>
+<tr>
+<td><code>HH3</code></td>
+<td>Número de entrevistador</td>
+<td></td>
+<td>source_enim_2015_hh__HH3</td>
+</tr>
+<tr>
+<td><code>HH4</code></td>
+<td>Número de supervisor</td>
+<td></td>
+<td>source_enim_2015_hh__HH4</td>
+</tr>
+<tr>
+<td><code>HH5D</code></td>
+<td>Día de la entrevista</td>
+<td></td>
+<td>source_enim_2015_hh__HH5D</td>
+</tr>
+<tr>
+<td><code>HH5M</code></td>
+<td>Mes de la entrevista</td>
+<td></td>
+<td>source_enim_2015_hh__HH5M</td>
+</tr>
+<tr>
+<td><code>HH5Y</code></td>
+<td>Año de la entrevista</td>
+<td></td>
+<td>source_enim_2015_hh__HH5Y</td>
+</tr>
+<tr>
+<td><code>HH6</code></td>
+<td>Área</td>
+<td></td>
+<td>source_enim_2015_hh__HH6</td>
+</tr>
+<tr>
+<td><code>HH7</code></td>
+<td>Región</td>
+<td></td>
+<td>source_enim_2015_hh__HH7</td>
+</tr>
+<tr>
+<td><code>HH7A</code></td>
+<td>Gasto compartido</td>
+<td></td>
+<td>source_enim_2015_hh__HH7A</td>
+</tr>
+<tr>
+<td><code>HH7B</code></td>
+<td>Hogares en vivienda</td>
+<td></td>
+<td>source_enim_2015_hh__HH7B</td>
+</tr>
+<tr>
+<td><code>HH7C</code></td>
+<td>Numero de vivienda</td>
+<td></td>
+<td>source_enim_2015_hh__HH7C</td>
+</tr>
+<tr>
+<td><code>HH9</code></td>
+<td>Resultado de la entrevista del hogar</td>
+<td></td>
+<td>source_enim_2015_hh__HH9</td>
+</tr>
+<tr>
+<td><code>HHSEX</code></td>
+<td>Sexo del jefe del hogar</td>
+<td></td>
+<td>source_enim_2015_hh__HHSEX</td>
+</tr>
+<tr>
+<td><code>hhweight</code></td>
+<td>Household sample weight</td>
+<td></td>
+<td>module_weight</td>
+</tr>
+<tr>
+<td><code>HW1</code></td>
+<td>Lugar usado con mayor frecuencia para el lavado de las manos</td>
+<td></td>
+<td>source_enim_2015_hh__HW1</td>
+</tr>
+<tr>
+<td><code>HW2</code></td>
+<td>Disponibilidad de agua para el lavado de manos</td>
+<td></td>
+<td>source_enim_2015_hh__HW2</td>
+</tr>
+<tr>
+<td><code>HW3A</code></td>
+<td>Jabón o detergente presentes en el lugar de lavado de manos</td>
+<td></td>
+<td>source_enim_2015_hh__HW3A</td>
+</tr>
+<tr>
+<td><code>HW3BA</code></td>
+<td>Jabón u otro material presente en el lugar para el lavado de manos: jabón en P</td>
+<td></td>
+<td>source_enim_2015_hh__HW3BA</td>
+</tr>
+<tr>
+<td><code>HW3BB</code></td>
+<td>Jabón u otro material presente en el lugar para el lavado de manos: detergente</td>
+<td></td>
+<td>source_enim_2015_hh__HW3BB</td>
+</tr>
+<tr>
+<td><code>HW3BC</code></td>
+<td>Jabón u otro material presente en el lugar para el lavado de manos: jabón líq</td>
+<td></td>
+<td>source_enim_2015_hh__HW3BC</td>
+</tr>
+<tr>
+<td><code>HW3BD</code></td>
+<td>Jabón u otro material presente en el lugar para el lavado de manos: cenizas, ba</td>
+<td></td>
+<td>source_enim_2015_hh__HW3BD</td>
+</tr>
+<tr>
+<td><code>HW3BQ</code></td>
+<td>No responde</td>
+<td></td>
+<td>source_enim_2015_hh__HW3BQ</td>
+</tr>
+<tr>
+<td><code>HW4</code></td>
+<td>Declaración de disponibilidad de jabón u otro material disponible en el hogar</td>
+<td></td>
+<td>source_enim_2015_hh__HW4</td>
+</tr>
+<tr>
+<td><code>HW5A</code></td>
+<td>Disponibilidad de jabón u otro material disponible en el hogar para lavarse las</td>
+<td></td>
+<td>source_enim_2015_hh__HW5A</td>
+</tr>
+<tr>
+<td><code>HW5BA</code></td>
+<td>Disponibilidad de jabón u otro material disponible en el hogar para lavarse las</td>
+<td></td>
+<td>source_enim_2015_hh__HW5BA</td>
+</tr>
+<tr>
+<td><code>HW5BB</code></td>
+<td>Disponibilidad de jabón u otro material disponible en el hogar para lavarse las</td>
+<td></td>
+<td>source_enim_2015_hh__HW5BB</td>
+</tr>
+<tr>
+<td><code>HW5BC</code></td>
+<td>Disponibilidad de jabón u otro material disponible en el hogar para lavarse las</td>
+<td></td>
+<td>source_enim_2015_hh__HW5BC</td>
+</tr>
+<tr>
+<td><code>HW5BD</code></td>
+<td>Disponibilidad de jabón u otro material disponible en el hogar para lavarse las</td>
+<td></td>
+<td>source_enim_2015_hh__HW5BD</td>
+</tr>
+<tr>
+<td><code>HW5BQ</code></td>
+<td>No responde</td>
+<td></td>
+<td>source_enim_2015_hh__HW5BQ</td>
+</tr>
+<tr>
+<td><code>ninos</code></td>
+<td>Tenencia de niños según la muestra</td>
+<td></td>
+<td>source_enim_2015_hh__ninos</td>
+</tr>
+<tr>
+<td><code>SL1</code></td>
+<td>Total de niños de 1 a 17 años que viven en el hogar</td>
+<td></td>
+<td>source_enim_2015_hh__SL1</td>
+</tr>
+<tr>
+<td><code>SL9A</code></td>
+<td>Rango número del niño seleccionado</td>
+<td></td>
+<td>source_enim_2015_hh__SL9A</td>
+</tr>
+<tr>
+<td><code>SL9B</code></td>
+<td>Número de línea del niño</td>
+<td></td>
+<td>source_enim_2015_hh__SL9B</td>
+</tr>
+<tr>
+<td><code>SL9C</code></td>
+<td>Edad del niño</td>
+<td></td>
+<td>source_enim_2015_hh__SL9C</td>
+</tr>
+<tr>
+<td><code>tipo_x</code></td>
+<td>&lt;C&gt; Tipo de hogar considerando hogar_h HOUSEHOLD TYPE</td>
+<td></td>
+<td>source_enim_2015_hh__tipo_x</td>
+</tr>
+<tr>
+<td><code>upm</code></td>
+<td>&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
+<td></td>
+<td>psu_code</td>
+</tr>
+<tr>
+<td><code>windex5</code></td>
+<td>Quintiles índice de riqueza</td>
+<td></td>
+<td>source_enim_2015_hh__windex5</td>
+</tr>
+<tr>
+<td><code>windex5r</code></td>
+<td>Quintiles índice de riqueza-rural</td>
+<td></td>
+<td>source_enim_2015_hh__windex5r</td>
+</tr>
+<tr>
+<td><code>windex5u</code></td>
+<td>Quintiles índice de riqueza-urbano</td>
+<td></td>
+<td>source_enim_2015_hh__windex5u</td>
+</tr>
+<tr>
+<td><code>WS1</code></td>
+<td>Principal fuente de agua potable</td>
+<td></td>
+<td>source_enim_2015_hh__WS1</td>
+</tr>
+<tr>
+<td><code>WS10</code></td>
+<td>Instalación sanitaria de uso exclusivo por el hogar</td>
+<td></td>
+<td>source_enim_2015_hh__WS10</td>
+</tr>
+<tr>
+<td><code>WS11</code></td>
+<td>Número de hogares que comparten la instalación sanitaria</td>
+<td></td>
+<td>source_enim_2015_hh__WS11</td>
+</tr>
+<tr>
+<td><code>WS2</code></td>
+<td>Principal fuente de agua que se utiliza en el hogar para fines distintos al cons</td>
+<td></td>
+<td>source_enim_2015_hh__WS2</td>
+</tr>
+<tr>
+<td><code>WS3</code></td>
+<td>Localización de la fuente de agua</td>
+<td></td>
+<td>source_enim_2015_hh__WS3</td>
+</tr>
+<tr>
+<td><code>WS4</code></td>
+<td>Tiempo (en minutos) empleado en la recolección de agua (ida y vuelta)</td>
+<td></td>
+<td>source_enim_2015_hh__WS4</td>
+</tr>
+<tr>
+<td><code>WS5</code></td>
+<td>Perfil del responsable de la recolección de agua</td>
+<td></td>
+<td>source_enim_2015_hh__WS5</td>
+</tr>
+<tr>
+<td><code>WS5B</code></td>
+<td>Alguna vez falto el agua todo el dia</td>
+<td></td>
+<td>source_enim_2015_hh__WS5B</td>
+</tr>
+<tr>
+<td><code>WS6</code></td>
+<td>Realización de tratamientos de potabilización de agua en el hogar</td>
+<td></td>
+<td>source_enim_2015_hh__WS6</td>
+</tr>
+<tr>
+<td><code>WS7A</code></td>
+<td>Tratamiento de potabilización de agua: hervir</td>
+<td></td>
+<td>source_enim_2015_hh__WS7A</td>
+</tr>
+<tr>
+<td><code>WS7B</code></td>
+<td>Tratamiento de potabilización de agua: añadir blanqueador o cloro</td>
+<td></td>
+<td>source_enim_2015_hh__WS7B</td>
+</tr>
+<tr>
+<td><code>WS7C</code></td>
+<td>Tratamiento de potabilización de agua: filtrar con tela</td>
+<td></td>
+<td>source_enim_2015_hh__WS7C</td>
+</tr>
+<tr>
+<td><code>WS7D</code></td>
+<td>Tratamiento de potabilización de agua: usar del filtro de agua (cerámica, aren</td>
+<td></td>
+<td>source_enim_2015_hh__WS7D</td>
+</tr>
+<tr>
+<td><code>WS7E</code></td>
+<td>Tratamiento de potabilización de agua: desinfección solar</td>
+<td></td>
+<td>source_enim_2015_hh__WS7E</td>
+</tr>
+<tr>
+<td><code>WS7F</code></td>
+<td>Tratamiento de potabilización de agua: dejar reposar y asentar</td>
+<td></td>
+<td>source_enim_2015_hh__WS7F</td>
+</tr>
+<tr>
+<td><code>WS7G</code></td>
+<td>Tratamiento de potabilización de agua: Le pone gotas de Microdyn</td>
+<td></td>
+<td>source_enim_2015_hh__WS7G</td>
+</tr>
+<tr>
+<td><code>WS7H</code></td>
+<td>Tratamiento de potabilización de agua: Le pone hipoclorito de sodio</td>
+<td></td>
+<td>source_enim_2015_hh__WS7H</td>
+</tr>
+<tr>
+<td><code>WS7Q</code></td>
+<td>Tratamiento de potabilización de agua: no responde</td>
+<td></td>
+<td>source_enim_2015_hh__WS7Q</td>
+</tr>
+<tr>
+<td><code>WS7X</code></td>
+<td>Tratamiento de potabilización de agua: otros</td>
+<td></td>
+<td>source_enim_2015_hh__WS7X</td>
+</tr>
+<tr>
+<td><code>WS7Z</code></td>
+<td>Tratamiento de potabilización de agua: no sabe</td>
+<td></td>
+<td>source_enim_2015_hh__WS7Z</td>
+</tr>
+<tr>
+<td><code>WS8</code></td>
+<td>Tipo de instalación sanitaria</td>
+<td></td>
+<td>source_enim_2015_hh__WS8</td>
+</tr>
+<tr>
+<td><code>WS9</code></td>
+<td>Instalación sanitaria compartida</td>
+<td></td>
+<td>source_enim_2015_hh__WS9</td>
+</tr>
+<tr>
+<td><code>wscore</code></td>
+<td>Combined wealth score</td>
+<td></td>
+<td>source_enim_2015_hh__wscore</td>
+</tr>
+<tr>
+<td><code>wscorer</code></td>
+<td>Rural wealth score</td>
+<td></td>
+<td>source_enim_2015_hh__wscorer</td>
+</tr>
+<tr>
+<td><code>wscoreu</code></td>
+<td>Urban wealth score</td>
+<td></td>
+<td>source_enim_2015_hh__wscoreu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hl-2015"><code>hl</code> · 2015<a class="headerlink" href="#hl-2015" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Original code</th>
+<th>Official label</th>
+<th>Definition</th>
+<th>Harmonized output or use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ED3</code></td>
+<td>Asistencia a nivel primaria o superior</td>
+<td></td>
+<td>source_enim_2015_hl__ED3</td>
+</tr>
+<tr>
+<td><code>ED4A</code></td>
+<td>Mayor nivel de educación que asistió</td>
+<td></td>
+<td>source_enim_2015_hl__ED4A</td>
+</tr>
+<tr>
+<td><code>ED4B</code></td>
+<td>Cual es el grado más alto que aprobo</td>
+<td></td>
+<td>source_enim_2015_hl__ED4B</td>
+</tr>
+<tr>
+<td><code>ED5</code></td>
+<td>Asistencia durante el año lectivo en curso (2015-2016)</td>
+<td></td>
+<td>source_enim_2015_hl__ED5</td>
+</tr>
+<tr>
+<td><code>ED6A</code></td>
+<td>Durante este año escolar a que grado asistido</td>
+<td></td>
+<td>source_enim_2015_hl__ED6A</td>
+</tr>
+<tr>
+<td><code>ED6B</code></td>
+<td>Durante este año escolar a que año asistido</td>
+<td></td>
+<td>source_enim_2015_hl__ED6B</td>
+</tr>
+<tr>
+<td><code>ED7</code></td>
+<td>Asistencia en el año escolar anterior (2014 -2015)</td>
+<td></td>
+<td>source_enim_2015_hl__ED7</td>
+</tr>
+<tr>
+<td><code>ED8A</code></td>
+<td>Durante el año escolar anterior a que grado asistió</td>
+<td></td>
+<td>source_enim_2015_hl__ED8A</td>
+</tr>
+<tr>
+<td><code>ED8B</code></td>
+<td>Durante el año escolar anterior a que año asistió</td>
+<td></td>
+<td>source_enim_2015_hl__ED8B</td>
+</tr>
+<tr>
+<td><code>educ</code></td>
+<td></td>
+<td></td>
+<td>source_enim_2015_hl__educ</td>
+</tr>
+<tr>
+<td><code>est_var</code></td>
+<td>&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
+<td></td>
+<td>design_stratum_code</td>
+</tr>
+<tr>
+<td><code>ethnicity</code></td>
+<td>Etnia del jefe del hogar</td>
+<td></td>
+<td>source_enim_2015_hl__ethnicity</td>
+</tr>
+<tr>
+<td><code>felevel</code></td>
+<td>Educación del padre</td>
+<td></td>
+<td>source_enim_2015_hl__felevel</td>
+</tr>
+<tr>
+<td><code>FLINE</code></td>
+<td>Número de línea del padre</td>
+<td></td>
+<td>source_enim_2015_hl__FLINE</td>
+</tr>
+<tr>
+<td><code>helevel</code></td>
+<td>Nivel educativo del jefe del hogar</td>
+<td></td>
+<td>source_enim_2015_hl__helevel</td>
+</tr>
+<tr>
+<td><code>HH1</code></td>
+<td>Número de conglomerado</td>
+<td></td>
+<td>cluster_code</td>
+</tr>
+<tr>
+<td><code>HH2</code></td>
+<td>Número de hogar</td>
+<td></td>
+<td>household_number</td>
+</tr>
+<tr>
+<td><code>HH4</code></td>
+<td>Número de supervisor</td>
+<td></td>
+<td>source_enim_2015_hl__HH4</td>
+</tr>
+<tr>
+<td><code>HH5D</code></td>
+<td>Día de la entrevista</td>
+<td></td>
+<td>source_enim_2015_hl__HH5D</td>
+</tr>
+<tr>
+<td><code>HH5M</code></td>
+<td>Mes de la entrevista</td>
+<td></td>
+<td>source_enim_2015_hl__HH5M</td>
+</tr>
+<tr>
+<td><code>HH5Y</code></td>
+<td>Año de la entrevista</td>
+<td></td>
+<td>source_enim_2015_hl__HH5Y</td>
+</tr>
+<tr>
+<td><code>HH6</code></td>
+<td>Área</td>
+<td></td>
+<td>source_enim_2015_hl__HH6</td>
+</tr>
+<tr>
+<td><code>HH7</code></td>
+<td>Región</td>
+<td></td>
+<td>source_enim_2015_hl__HH7</td>
+</tr>
+<tr>
+<td><code>hhweight</code></td>
+<td>Household sample weight</td>
+<td></td>
+<td>module_weight</td>
+</tr>
+<tr>
+<td><code>HL1</code></td>
+<td>Número de residente</td>
+<td></td>
+<td>person_line</td>
+</tr>
+<tr>
+<td><code>HL11</code></td>
+<td>Sobrevivencia de madre natural</td>
+<td></td>
+<td>source_enim_2015_hl__HL11</td>
+</tr>
+<tr>
+<td><code>HL12</code></td>
+<td>Número de residente de la madre natural que habita en el hogar</td>
+<td></td>
+<td>source_enim_2015_hl__HL12</td>
+</tr>
+<tr>
+<td><code>HL12A</code></td>
+<td>Residencia de madre biológica</td>
+<td></td>
+<td>source_enim_2015_hl__HL12A</td>
+</tr>
+<tr>
+<td><code>HL13</code></td>
+<td>Sobrevivencia de padre natural</td>
+<td></td>
+<td>source_enim_2015_hl__HL13</td>
+</tr>
+<tr>
+<td><code>HL14</code></td>
+<td>Número de residente del padre natural que habita en el hogar</td>
+<td></td>
+<td>source_enim_2015_hl__HL14</td>
+</tr>
+<tr>
+<td><code>HL14A</code></td>
+<td>Residencia del padre biológico</td>
+<td></td>
+<td>source_enim_2015_hl__HL14A</td>
+</tr>
+<tr>
+<td><code>HL15</code></td>
+<td>Número de residente del cuidador principal</td>
+<td></td>
+<td>source_enim_2015_hl__HL15</td>
+</tr>
+<tr>
+<td><code>HL3</code></td>
+<td>Relación con el jefe</td>
+<td></td>
+<td>source_enim_2015_hl__HL3</td>
+</tr>
+<tr>
+<td><code>HL4</code></td>
+<td>Sexo</td>
+<td></td>
+<td>source_enim_2015_hl__HL4</td>
+</tr>
+<tr>
+<td><code>HL5M</code></td>
+<td>Mes de nacimiento</td>
+<td></td>
+<td>source_enim_2015_hl__HL5M</td>
+</tr>
+<tr>
+<td><code>HL5Y</code></td>
+<td>Año de nacimiento</td>
+<td></td>
+<td>source_enim_2015_hl__HL5Y</td>
+</tr>
+<tr>
+<td><code>HL6</code></td>
+<td>Edad</td>
+<td></td>
+<td>age_years</td>
+</tr>
+<tr>
+<td><code>HL7</code></td>
+<td>Número de residente de mujer elegible (15-49 años)</td>
+<td></td>
+<td>source_enim_2015_hl__HL7</td>
+</tr>
+<tr>
+<td><code>HL7A</code></td>
+<td>Número de residente niño/adolescente de 5 a 17 años</td>
+<td></td>
+<td>source_enim_2015_hl__HL7A</td>
+</tr>
+<tr>
+<td><code>HL7B</code></td>
+<td>Número de residente de niño elegible (0 - 4 años)</td>
+<td></td>
+<td>source_enim_2015_hl__HL7B</td>
+</tr>
+<tr>
+<td><code>melevel</code></td>
+<td>Educación de la madre</td>
+<td></td>
+<td>source_enim_2015_hl__melevel</td>
+</tr>
+<tr>
+<td><code>MLINE</code></td>
+<td>Número de línea de la madre</td>
+<td></td>
+<td>source_enim_2015_hl__MLINE</td>
+</tr>
+<tr>
+<td><code>ninos</code></td>
+<td>Tenencia de niños según la muestra</td>
+<td></td>
+<td>source_enim_2015_hl__ninos</td>
+</tr>
+<tr>
+<td><code>schage</code></td>
+<td>Edad al inicio del ciclo escolar</td>
+<td></td>
+<td>source_enim_2015_hl__schage</td>
+</tr>
+<tr>
+<td><code>tipo_x</code></td>
+<td>&lt;C&gt; Tipo de hogar considerando hogar_h HOUSEHOLD TYPE</td>
+<td></td>
+<td>source_enim_2015_hl__tipo_x</td>
+</tr>
+<tr>
+<td><code>upm</code></td>
+<td>&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
+<td></td>
+<td>psu_code</td>
+</tr>
+<tr>
+<td><code>windex5</code></td>
+<td>Quintiles índice de riqueza</td>
+<td></td>
+<td>source_enim_2015_hl__windex5</td>
+</tr>
+<tr>
+<td><code>windex5r</code></td>
+<td>Quintiles índice de riqueza-rural</td>
+<td></td>
+<td>source_enim_2015_hl__windex5r</td>
+</tr>
+<tr>
+<td><code>windex5u</code></td>
+<td>Quintiles índice de riqueza-urbano</td>
+<td></td>
+<td>source_enim_2015_hl__windex5u</td>
+</tr>
+<tr>
+<td><code>wscore</code></td>
+<td>Combined wealth score</td>
+<td></td>
+<td>source_enim_2015_hl__wscore</td>
+</tr>
+<tr>
+<td><code>wscorer</code></td>
+<td>Rural wealth score</td>
+<td></td>
+<td>source_enim_2015_hl__wscorer</td>
+</tr>
+<tr>
+<td><code>wscoreu</code></td>
+<td>Urban wealth score</td>
+<td></td>
+<td>source_enim_2015_hl__wscoreu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="wm-2015"><code>wm</code> · 2015<a class="headerlink" href="#wm-2015" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Original code</th>
+<th>Official label</th>
+<th>Definition</th>
+<th>Harmonized output or use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CDEAD</code></td>
+<td>Niños muertos</td>
+<td></td>
+<td>source_enim_2015_wm__CDEAD</td>
+</tr>
+<tr>
+<td><code>CEB</code></td>
+<td>Niños nacidos vivos</td>
+<td></td>
+<td>source_enim_2015_wm__CEB</td>
+</tr>
+<tr>
+<td><code>CM1</code></td>
+<td>Ha tenido algun parto</td>
+<td></td>
+<td>source_enim_2015_wm__CM1</td>
+</tr>
+<tr>
+<td><code>CM10</code></td>
+<td>Total de hijos</td>
+<td></td>
+<td>source_enim_2015_wm__CM10</td>
+</tr>
+<tr>
+<td><code>CM11</code></td>
+<td>Verificacion de total de hijos</td>
+<td></td>
+<td>source_enim_2015_wm__CM11</td>
+</tr>
+<tr>
+<td><code>CM12A</code></td>
+<td>Ha estado embarazada</td>
+<td></td>
+<td>source_enim_2015_wm__CM12A</td>
+</tr>
+<tr>
+<td><code>CM12B</code></td>
+<td>Cuando se embarazo fue su primer embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__CM12B</td>
+</tr>
+<tr>
+<td><code>CM12C</code></td>
+<td>Que edad tenia cuando se embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__CM12C</td>
+</tr>
+<tr>
+<td><code>CM12M</code></td>
+<td>Ultimo nacimiento: Mes</td>
+<td></td>
+<td>source_enim_2015_wm__CM12M</td>
+</tr>
+<tr>
+<td><code>CM12Y</code></td>
+<td>Ultimo nacimiento: Año</td>
+<td></td>
+<td>source_enim_2015_wm__CM12Y</td>
+</tr>
+<tr>
+<td><code>CM13</code></td>
+<td>Último nacimiento en los últimos 2 años</td>
+<td></td>
+<td>source_enim_2015_wm__CM13</td>
+</tr>
+<tr>
+<td><code>CM2M</code></td>
+<td>Mes del primer nacimiento</td>
+<td></td>
+<td>source_enim_2015_wm__CM2M</td>
+</tr>
+<tr>
+<td><code>CM2Y</code></td>
+<td>Año del primer nacimiento</td>
+<td></td>
+<td>source_enim_2015_wm__CM2Y</td>
+</tr>
+<tr>
+<td><code>CM3</code></td>
+<td>Años desde el primer parto</td>
+<td></td>
+<td>source_enim_2015_wm__CM3</td>
+</tr>
+<tr>
+<td><code>CM4</code></td>
+<td>Hijos que vivan con usted</td>
+<td></td>
+<td>source_enim_2015_wm__CM4</td>
+</tr>
+<tr>
+<td><code>CM5A</code></td>
+<td>Cuantos hijos varones viven con usted</td>
+<td></td>
+<td>source_enim_2015_wm__CM5A</td>
+</tr>
+<tr>
+<td><code>CM5B</code></td>
+<td>Cuantas hijas mujeres viven con usted</td>
+<td></td>
+<td>source_enim_2015_wm__CM5B</td>
+</tr>
+<tr>
+<td><code>CM6</code></td>
+<td>Hijos que no vivan con usted</td>
+<td></td>
+<td>source_enim_2015_wm__CM6</td>
+</tr>
+<tr>
+<td><code>CM7A</code></td>
+<td>Hijos varones que no vivan con usted</td>
+<td></td>
+<td>source_enim_2015_wm__CM7A</td>
+</tr>
+<tr>
+<td><code>CM7B</code></td>
+<td>Hijas mujeres que no vivan con usted</td>
+<td></td>
+<td>source_enim_2015_wm__CM7B</td>
+</tr>
+<tr>
+<td><code>CM8</code></td>
+<td>Hijo que haya fallecido despues de nacer</td>
+<td></td>
+<td>source_enim_2015_wm__CM8</td>
+</tr>
+<tr>
+<td><code>CM9A</code></td>
+<td>Hijos varones fallecidos</td>
+<td></td>
+<td>source_enim_2015_wm__CM9A</td>
+</tr>
+<tr>
+<td><code>CM9B</code></td>
+<td>Hijas mujeres fallecidas</td>
+<td></td>
+<td>source_enim_2015_wm__CM9B</td>
+</tr>
+<tr>
+<td><code>CP1</code></td>
+<td>Esta embarazada actualmente</td>
+<td></td>
+<td>source_enim_2015_wm__CP1</td>
+</tr>
+<tr>
+<td><code>CP2</code></td>
+<td>Actualmente usa metodos anticonceptivos</td>
+<td></td>
+<td>source_enim_2015_wm__CP2</td>
+</tr>
+<tr>
+<td><code>CP2A</code></td>
+<td>Alguna vez ha usado metodos anticonceptivos</td>
+<td></td>
+<td>source_enim_2015_wm__CP2A</td>
+</tr>
+<tr>
+<td><code>CP3A</code></td>
+<td>Método anticonceptivo: Esterilización femenina</td>
+<td></td>
+<td>source_enim_2015_wm__CP3A</td>
+</tr>
+<tr>
+<td><code>CP3B</code></td>
+<td>Método anticonceptivo: Esterilización masculina</td>
+<td></td>
+<td>source_enim_2015_wm__CP3B</td>
+</tr>
+<tr>
+<td><code>CP3C</code></td>
+<td>Método anticonceptivo: DIU</td>
+<td></td>
+<td>source_enim_2015_wm__CP3C</td>
+</tr>
+<tr>
+<td><code>CP3D</code></td>
+<td>Método anticonceptivo: Inyecciones</td>
+<td></td>
+<td>source_enim_2015_wm__CP3D</td>
+</tr>
+<tr>
+<td><code>CP3E</code></td>
+<td>Método anticonceptivo: Implantes</td>
+<td></td>
+<td>source_enim_2015_wm__CP3E</td>
+</tr>
+<tr>
+<td><code>CP3F</code></td>
+<td>Método anticonceptivo: Píldoras</td>
+<td></td>
+<td>source_enim_2015_wm__CP3F</td>
+</tr>
+<tr>
+<td><code>CP3G</code></td>
+<td>Método anticonceptivo: Condón masculino</td>
+<td></td>
+<td>source_enim_2015_wm__CP3G</td>
+</tr>
+<tr>
+<td><code>CP3H</code></td>
+<td>Método anticonceptivo: Condón femenino</td>
+<td></td>
+<td>source_enim_2015_wm__CP3H</td>
+</tr>
+<tr>
+<td><code>CP3I</code></td>
+<td>Método anticonceptivo: Diafragma</td>
+<td></td>
+<td>source_enim_2015_wm__CP3I</td>
+</tr>
+<tr>
+<td><code>CP3J</code></td>
+<td>Método anticonceptivo: Jalea/Espuma/Óvulos</td>
+<td></td>
+<td>source_enim_2015_wm__CP3J</td>
+</tr>
+<tr>
+<td><code>CP3L</code></td>
+<td>Método anticonceptivo: Abstinencia periódica / Ritmo</td>
+<td></td>
+<td>source_enim_2015_wm__CP3L</td>
+</tr>
+<tr>
+<td><code>CP3M</code></td>
+<td>Método anticonceptivo: Retiro (coito interrumpido)</td>
+<td></td>
+<td>source_enim_2015_wm__CP3M</td>
+</tr>
+<tr>
+<td><code>CP3N</code></td>
+<td>Método anticonceptivo: Parche</td>
+<td></td>
+<td>source_enim_2015_wm__CP3N</td>
+</tr>
+<tr>
+<td><code>CP3O</code></td>
+<td>Método anticonceptivo: Pastilla de emergencia</td>
+<td></td>
+<td>source_enim_2015_wm__CP3O</td>
+</tr>
+<tr>
+<td><code>CP3Q</code></td>
+<td>Método anticonceptivo: No responde</td>
+<td></td>
+<td>source_enim_2015_wm__CP3Q</td>
+</tr>
+<tr>
+<td><code>CP3X</code></td>
+<td>Método anticonceptivo: Otro</td>
+<td></td>
+<td>source_enim_2015_wm__CP3X</td>
+</tr>
+<tr>
+<td><code>CSURV</code></td>
+<td>Niños que sobreviven</td>
+<td></td>
+<td>source_enim_2015_wm__CSURV</td>
+</tr>
+<tr>
+<td><code>DB1</code></td>
+<td>Queria quedar embarazada</td>
+<td></td>
+<td>source_enim_2015_wm__DB1</td>
+</tr>
+<tr>
+<td><code>DB1A</code></td>
+<td>Planeaba quedar embarazada</td>
+<td></td>
+<td>source_enim_2015_wm__DB1A</td>
+</tr>
+<tr>
+<td><code>DB2</code></td>
+<td>Quería o no tener más hijos más adelante</td>
+<td></td>
+<td>source_enim_2015_wm__DB2</td>
+</tr>
+<tr>
+<td><code>DB3N</code></td>
+<td>Tiempo de espera (número)</td>
+<td></td>
+<td>source_enim_2015_wm__DB3N</td>
+</tr>
+<tr>
+<td><code>DB3U</code></td>
+<td>Tiempo de espera (unidades)</td>
+<td></td>
+<td>source_enim_2015_wm__DB3U</td>
+</tr>
+<tr>
+<td><code>DV1A</code></td>
+<td>Actitud frente a la violencia: Si sale sin avisar</td>
+<td></td>
+<td>source_enim_2015_wm__DV1A</td>
+</tr>
+<tr>
+<td><code>DV1B</code></td>
+<td>Actitud frente a la violencia: Si descuida a los niños</td>
+<td></td>
+<td>source_enim_2015_wm__DV1B</td>
+</tr>
+<tr>
+<td><code>DV1C</code></td>
+<td>Actitud frente a la violencia: Si ella discute con él</td>
+<td></td>
+<td>source_enim_2015_wm__DV1C</td>
+</tr>
+<tr>
+<td><code>DV1D</code></td>
+<td>Actitud frente a la violencia: Si ella se niega a tener relaciones sexuales</td>
+<td></td>
+<td>source_enim_2015_wm__DV1D</td>
+</tr>
+<tr>
+<td><code>DV1E</code></td>
+<td>Actitud frente a la violencia: Si ella quema la comida</td>
+<td></td>
+<td>source_enim_2015_wm__DV1E</td>
+</tr>
+<tr>
+<td><code>DV1F</code></td>
+<td>Actitud frente a la violencia Si ella no tiene la comida lista</td>
+<td></td>
+<td>source_enim_2015_wm__DV1F</td>
+</tr>
+<tr>
+<td><code>DV1G</code></td>
+<td>Actitud frente a la violencia Si ella no tiene la casa limpia</td>
+<td></td>
+<td>source_enim_2015_wm__DV1G</td>
+</tr>
+<tr>
+<td><code>est_var</code></td>
+<td>&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
+<td></td>
+<td>design_stratum_code</td>
+</tr>
+<tr>
+<td><code>ethnicity</code></td>
+<td>Etnia del jefe del hogar</td>
+<td></td>
+<td>source_enim_2015_wm__ethnicity</td>
+</tr>
+<tr>
+<td><code>HA1</code></td>
+<td>Ha oído hablar del SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA1</td>
+</tr>
+<tr>
+<td><code>HA10</code></td>
+<td>Compriaría verduras con persona con SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA10</td>
+</tr>
+<tr>
+<td><code>HA11</code></td>
+<td>Ocultaría sobre familiar con SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA11</td>
+</tr>
+<tr>
+<td><code>HA12</code></td>
+<td>Si un miembro de la familia tiene SIDA cuidaria de el</td>
+<td></td>
+<td>source_enim_2015_wm__HA12</td>
+</tr>
+<tr>
+<td><code>HA12A</code></td>
+<td>Niños con sida deben acudir a la escuela</td>
+<td></td>
+<td>source_enim_2015_wm__HA12A</td>
+</tr>
+<tr>
+<td><code>HA15A</code></td>
+<td>Información sobre: Bebés que se infectan de SIDA de la madre</td>
+<td></td>
+<td>source_enim_2015_wm__HA15A</td>
+</tr>
+<tr>
+<td><code>HA15B</code></td>
+<td>Información sobre: Acciones para evitar contagio de SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA15B</td>
+</tr>
+<tr>
+<td><code>HA15C</code></td>
+<td>Información sobre: Hacerse prueba de SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA15C</td>
+</tr>
+<tr>
+<td><code>HA15D</code></td>
+<td>Información sobre: Se le ofreció una prueba del SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA15D</td>
+</tr>
+<tr>
+<td><code>HA16</code></td>
+<td>Se hizo prueba de SIDA como parte de cuidades prenatales</td>
+<td></td>
+<td>source_enim_2015_wm__HA16</td>
+</tr>
+<tr>
+<td><code>HA17</code></td>
+<td>Recibió los resultados de la prueba de SIDA (prenatales)</td>
+<td></td>
+<td>source_enim_2015_wm__HA17</td>
+</tr>
+<tr>
+<td><code>HA18</code></td>
+<td>Recibió orientación después de la prueba</td>
+<td></td>
+<td>source_enim_2015_wm__HA18</td>
+</tr>
+<tr>
+<td><code>HA2</code></td>
+<td>Puede evitar el SIDA si solo tiene relaciones con una pareja</td>
+<td></td>
+<td>source_enim_2015_wm__HA2</td>
+</tr>
+<tr>
+<td><code>HA20</code></td>
+<td>Se hizo prueba de SIDA durante el parto</td>
+<td></td>
+<td>source_enim_2015_wm__HA20</td>
+</tr>
+<tr>
+<td><code>HA21</code></td>
+<td>Recibió los resultados de la prueba de SIDA (durante el parto)</td>
+<td></td>
+<td>source_enim_2015_wm__HA21</td>
+</tr>
+<tr>
+<td><code>HA22</code></td>
+<td>Se ha realizado prueba de SIDA después de la úlltima vez en el parto</td>
+<td></td>
+<td>source_enim_2015_wm__HA22</td>
+</tr>
+<tr>
+<td><code>HA23</code></td>
+<td>Cuando fue la última vez que se realizó prueba de SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA23</td>
+</tr>
+<tr>
+<td><code>HA24</code></td>
+<td>Se ha realizado prueba de SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA24</td>
+</tr>
+<tr>
+<td><code>HA25</code></td>
+<td>Cuando fue la última vez que realizó esta prueba</td>
+<td></td>
+<td>source_enim_2015_wm__HA25</td>
+</tr>
+<tr>
+<td><code>HA26</code></td>
+<td>Recibió los resultados de la última prueba de SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA26</td>
+</tr>
+<tr>
+<td><code>HA27</code></td>
+<td>Lugar donde realizar la prueba del SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA27</td>
+</tr>
+<tr>
+<td><code>HA3</code></td>
+<td>Se puede infectar de SIDA por brujería</td>
+<td></td>
+<td>source_enim_2015_wm__HA3</td>
+</tr>
+<tr>
+<td><code>HA4</code></td>
+<td>Se puede reducir el riesgo al usar condon</td>
+<td></td>
+<td>source_enim_2015_wm__HA4</td>
+</tr>
+<tr>
+<td><code>HA5</code></td>
+<td>Se puede contagiar de SIDA por picadura de mosquito</td>
+<td></td>
+<td>source_enim_2015_wm__HA5</td>
+</tr>
+<tr>
+<td><code>HA6</code></td>
+<td>Se puede contagiar de SIDA al compartir comida</td>
+<td></td>
+<td>source_enim_2015_wm__HA6</td>
+</tr>
+<tr>
+<td><code>HA7</code></td>
+<td>Una persona saludable puede tener SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA7</td>
+</tr>
+<tr>
+<td><code>HA8A</code></td>
+<td>Transmisión del SIDA madre hijo: Durante embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__HA8A</td>
+</tr>
+<tr>
+<td><code>HA8B</code></td>
+<td>Transmisión del SIDA madre hijo: Durante el parto</td>
+<td></td>
+<td>source_enim_2015_wm__HA8B</td>
+</tr>
+<tr>
+<td><code>HA8C</code></td>
+<td>Transmisión del SIDA madre hijo: Mientras amamanta</td>
+<td></td>
+<td>source_enim_2015_wm__HA8C</td>
+</tr>
+<tr>
+<td><code>HA9</code></td>
+<td>Debe dar clase maestra con SIDA</td>
+<td></td>
+<td>source_enim_2015_wm__HA9</td>
+</tr>
+<tr>
+<td><code>HH1</code></td>
+<td>Número de conglomerado</td>
+<td></td>
+<td>cluster_code</td>
+</tr>
+<tr>
+<td><code>HH2</code></td>
+<td>Número de hogar</td>
+<td></td>
+<td>household_number</td>
+</tr>
+<tr>
+<td><code>HH4</code></td>
+<td>Número de supervisor</td>
+<td></td>
+<td>source_enim_2015_wm__HH4</td>
+</tr>
+<tr>
+<td><code>HH6</code></td>
+<td>Área</td>
+<td></td>
+<td>source_enim_2015_wm__HH6</td>
+</tr>
+<tr>
+<td><code>HH7</code></td>
+<td>Región</td>
+<td></td>
+<td>source_enim_2015_wm__HH7</td>
+</tr>
+<tr>
+<td><code>IS2A</code></td>
+<td>Síntomas: El niño/a no puede ingerir líquido o ser amamantado</td>
+<td></td>
+<td>source_enim_2015_wm__IS2A</td>
+</tr>
+<tr>
+<td><code>IS2B</code></td>
+<td>Síntomas: El niño/a empeora</td>
+<td></td>
+<td>source_enim_2015_wm__IS2B</td>
+</tr>
+<tr>
+<td><code>IS2C</code></td>
+<td>Síntomas: El niño/a tiene fiebre o calentura</td>
+<td></td>
+<td>source_enim_2015_wm__IS2C</td>
+</tr>
+<tr>
+<td><code>IS2D</code></td>
+<td>Síntomas: El niño/a tiene respiración rápida</td>
+<td></td>
+<td>source_enim_2015_wm__IS2D</td>
+</tr>
+<tr>
+<td><code>IS2E</code></td>
+<td>Síntomas: El niño/a tiene dificultades para respirar</td>
+<td></td>
+<td>source_enim_2015_wm__IS2E</td>
+</tr>
+<tr>
+<td><code>IS2F</code></td>
+<td>Síntomas: El niño/a tiene sangre en las heces</td>
+<td></td>
+<td>source_enim_2015_wm__IS2F</td>
+</tr>
+<tr>
+<td><code>IS2G</code></td>
+<td>Síntomas: El niño/a ingiere poco líquido</td>
+<td></td>
+<td>source_enim_2015_wm__IS2G</td>
+</tr>
+<tr>
+<td><code>IS2H</code></td>
+<td>Síntomas: El niño/a tiene diarrea o vómito</td>
+<td></td>
+<td>source_enim_2015_wm__IS2H</td>
+</tr>
+<tr>
+<td><code>IS2I</code></td>
+<td>Síntomas: El niño/a tiene dolor</td>
+<td></td>
+<td>source_enim_2015_wm__IS2I</td>
+</tr>
+<tr>
+<td><code>IS2J</code></td>
+<td>Síntomas: El niño/a está intoxicado o reacción alérgica severa</td>
+<td></td>
+<td>source_enim_2015_wm__IS2J</td>
+</tr>
+<tr>
+<td><code>IS2K</code></td>
+<td>Sintomas: El niño/a tiene convulsiones</td>
+<td></td>
+<td>source_enim_2015_wm__IS2K</td>
+</tr>
+<tr>
+<td><code>IS2Q</code></td>
+<td>Síntomas: No responde</td>
+<td></td>
+<td>source_enim_2015_wm__IS2Q</td>
+</tr>
+<tr>
+<td><code>IS2X</code></td>
+<td>Síntomas: Otro</td>
+<td></td>
+<td>source_enim_2015_wm__IS2X</td>
+</tr>
+<tr>
+<td><code>LS10</code></td>
+<td>La satisfacción con el tratamiento de otras personas</td>
+<td></td>
+<td>source_enim_2015_wm__LS10</td>
+</tr>
+<tr>
+<td><code>LS11</code></td>
+<td>La satisfacción con la apariencia</td>
+<td></td>
+<td>source_enim_2015_wm__LS11</td>
+</tr>
+<tr>
+<td><code>LS12</code></td>
+<td>La satisfacción con la vida en general</td>
+<td></td>
+<td>source_enim_2015_wm__LS12</td>
+</tr>
+<tr>
+<td><code>LS13</code></td>
+<td>Satisfacción con los ingresos actuales</td>
+<td></td>
+<td>source_enim_2015_wm__LS13</td>
+</tr>
+<tr>
+<td><code>LS14</code></td>
+<td>Satisfacción con la vida en comparación con el año pasado</td>
+<td></td>
+<td>source_enim_2015_wm__LS14</td>
+</tr>
+<tr>
+<td><code>LS15</code></td>
+<td>Expectativas de vida dentro de un año</td>
+<td></td>
+<td>source_enim_2015_wm__LS15</td>
+</tr>
+<tr>
+<td><code>LS2</code></td>
+<td>Estimación de la felicidad general</td>
+<td></td>
+<td>source_enim_2015_wm__LS2</td>
+</tr>
+<tr>
+<td><code>LS3</code></td>
+<td>La satisfacción con la vida familiar</td>
+<td></td>
+<td>source_enim_2015_wm__LS3</td>
+</tr>
+<tr>
+<td><code>LS4</code></td>
+<td>Satisfacción con las amistades</td>
+<td></td>
+<td>source_enim_2015_wm__LS4</td>
+</tr>
+<tr>
+<td><code>LS5</code></td>
+<td>Asistió a la escuela durante el presente año escolar</td>
+<td></td>
+<td>source_enim_2015_wm__LS5</td>
+</tr>
+<tr>
+<td><code>LS6</code></td>
+<td>Satisfacción con la escuela</td>
+<td></td>
+<td>source_enim_2015_wm__LS6</td>
+</tr>
+<tr>
+<td><code>LS7</code></td>
+<td>Satisfacción con el trabajo actual</td>
+<td></td>
+<td>source_enim_2015_wm__LS7</td>
+</tr>
+<tr>
+<td><code>LS8</code></td>
+<td>Satisfacción con la salud</td>
+<td></td>
+<td>source_enim_2015_wm__LS8</td>
+</tr>
+<tr>
+<td><code>LS9</code></td>
+<td>Satisfacción con el lugar donde vive</td>
+<td></td>
+<td>source_enim_2015_wm__LS9</td>
+</tr>
+<tr>
+<td><code>MA1</code></td>
+<td>Esta casada o vive en pareja</td>
+<td></td>
+<td>source_enim_2015_wm__MA1</td>
+</tr>
+<tr>
+<td><code>MA2</code></td>
+<td>Edad de la pareja</td>
+<td></td>
+<td>source_enim_2015_wm__MA2</td>
+</tr>
+<tr>
+<td><code>MA5</code></td>
+<td>Ha estado casada o vivido en pareja</td>
+<td></td>
+<td>source_enim_2015_wm__MA5</td>
+</tr>
+<tr>
+<td><code>MA6</code></td>
+<td>Situación conyugal actual</td>
+<td></td>
+<td>source_enim_2015_wm__MA6</td>
+</tr>
+<tr>
+<td><code>MA7</code></td>
+<td>Ha estado casada o vivido en pareja una o más veces</td>
+<td></td>
+<td>source_enim_2015_wm__MA7</td>
+</tr>
+<tr>
+<td><code>MA8M</code></td>
+<td>Fecha de matrimonio - Mes</td>
+<td></td>
+<td>source_enim_2015_wm__MA8M</td>
+</tr>
+<tr>
+<td><code>MA8Y</code></td>
+<td>Fecha de matrimonio - Año</td>
+<td></td>
+<td>source_enim_2015_wm__MA8Y</td>
+</tr>
+<tr>
+<td><code>MA9</code></td>
+<td>Edad al primer matrimonio</td>
+<td></td>
+<td>source_enim_2015_wm__MA9</td>
+</tr>
+<tr>
+<td><code>MN1</code></td>
+<td>Atención prenatal recibida</td>
+<td></td>
+<td>source_enim_2015_wm__MN1</td>
+</tr>
+<tr>
+<td><code>MN10</code></td>
+<td>Dosis recibidas vacuna tetanos antes de embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__MN10</td>
+</tr>
+<tr>
+<td><code>MN11</code></td>
+<td>Años de haber recibido la vacuna del tetanos antes de embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__MN11</td>
+</tr>
+<tr>
+<td><code>MN17A</code></td>
+<td>Asistencia en el parto: Médico</td>
+<td></td>
+<td>source_enim_2015_wm__MN17A</td>
+</tr>
+<tr>
+<td><code>MN17B</code></td>
+<td>Asistencia en el parto: Enfermera</td>
+<td></td>
+<td>source_enim_2015_wm__MN17B</td>
+</tr>
+<tr>
+<td><code>MN17C</code></td>
+<td>Asistencia en el parto: Partera profesional técnica</td>
+<td></td>
+<td>source_enim_2015_wm__MN17C</td>
+</tr>
+<tr>
+<td><code>MN17F</code></td>
+<td>Asistencia en el parto: Partera tradicional</td>
+<td></td>
+<td>source_enim_2015_wm__MN17F</td>
+</tr>
+<tr>
+<td><code>MN17G</code></td>
+<td>Asistencia en el parto: Promotor (a) auxiliar o asistente de salud</td>
+<td></td>
+<td>source_enim_2015_wm__MN17G</td>
+</tr>
+<tr>
+<td><code>MN17H</code></td>
+<td>Asistencia en el parto: Pareja/Pariente/amiga(o)</td>
+<td></td>
+<td>source_enim_2015_wm__MN17H</td>
+</tr>
+<tr>
+<td><code>MN17Q</code></td>
+<td>Asistencia en el parto: No responde</td>
+<td></td>
+<td>source_enim_2015_wm__MN17Q</td>
+</tr>
+<tr>
+<td><code>MN17X</code></td>
+<td>Asistencia en el parto: Otro</td>
+<td></td>
+<td>source_enim_2015_wm__MN17X</td>
+</tr>
+<tr>
+<td><code>MN17Y</code></td>
+<td>Asistencia en el parto: Nadie</td>
+<td></td>
+<td>source_enim_2015_wm__MN17Y</td>
+</tr>
+<tr>
+<td><code>MN18</code></td>
+<td>Lugar de nacimiento</td>
+<td></td>
+<td>source_enim_2015_wm__MN18</td>
+</tr>
+<tr>
+<td><code>MN18A</code></td>
+<td>Institucion del parto</td>
+<td></td>
+<td>source_enim_2015_wm__MN18A</td>
+</tr>
+<tr>
+<td><code>MN19</code></td>
+<td>Nacimiento por cesarea</td>
+<td></td>
+<td>source_enim_2015_wm__MN19</td>
+</tr>
+<tr>
+<td><code>MN19A</code></td>
+<td>Decision de parto por cesarea</td>
+<td></td>
+<td>source_enim_2015_wm__MN19A</td>
+</tr>
+<tr>
+<td><code>MN19B</code></td>
+<td>Despues de nacer lo pusieron en contacto con su piel</td>
+<td></td>
+<td>source_enim_2015_wm__MN19B</td>
+</tr>
+<tr>
+<td><code>MN20</code></td>
+<td>Tamaño promedio del niño al nacer</td>
+<td></td>
+<td>source_enim_2015_wm__MN20</td>
+</tr>
+<tr>
+<td><code>MN21</code></td>
+<td>Pesaron el niño al nacer</td>
+<td></td>
+<td>source_enim_2015_wm__MN21</td>
+</tr>
+<tr>
+<td><code>MN22</code></td>
+<td>Peso al nacer (Kilogramos)</td>
+<td></td>
+<td>source_enim_2015_wm__MN22</td>
+</tr>
+<tr>
+<td><code>MN22A</code></td>
+<td>Peso de la tarjeta o memoria</td>
+<td></td>
+<td>source_enim_2015_wm__MN22A</td>
+</tr>
+<tr>
+<td><code>MN23</code></td>
+<td>Periodo menstrual volvió desde el nacimiento del niño</td>
+<td></td>
+<td>source_enim_2015_wm__MN23</td>
+</tr>
+<tr>
+<td><code>MN24</code></td>
+<td>Alguna vez lo amamantó</td>
+<td></td>
+<td>source_enim_2015_wm__MN24</td>
+</tr>
+<tr>
+<td><code>MN25N</code></td>
+<td>Tiempo despues del nacimiento le dio pecho (numero)</td>
+<td></td>
+<td>source_enim_2015_wm__MN25N</td>
+</tr>
+<tr>
+<td><code>MN25U</code></td>
+<td>Tiempo despues del nacimiento le dio pecho (unidad)</td>
+<td></td>
+<td>source_enim_2015_wm__MN25U</td>
+</tr>
+<tr>
+<td><code>MN26</code></td>
+<td>Se le dió algo diferente a leche materna en los primeros 3 días</td>
+<td></td>
+<td>source_enim_2015_wm__MN26</td>
+</tr>
+<tr>
+<td><code>MN27A</code></td>
+<td>Algo diferente de beber: Leche (que no sea leche materna)</td>
+<td></td>
+<td>source_enim_2015_wm__MN27A</td>
+</tr>
+<tr>
+<td><code>MN27B</code></td>
+<td>Algo diferente de beber: Agua sola</td>
+<td></td>
+<td>source_enim_2015_wm__MN27B</td>
+</tr>
+<tr>
+<td><code>MN27C</code></td>
+<td>Algo diferente de beber: Agua con azúcar o con glucosa</td>
+<td></td>
+<td>source_enim_2015_wm__MN27C</td>
+</tr>
+<tr>
+<td><code>MN27D</code></td>
+<td>Algo diferente de beber: Solución medicinal para aliviar cólicos en bebés</td>
+<td></td>
+<td>source_enim_2015_wm__MN27D</td>
+</tr>
+<tr>
+<td><code>MN27E</code></td>
+<td>Algo diferente de beber: Solución de agua con azúcar y sal</td>
+<td></td>
+<td>source_enim_2015_wm__MN27E</td>
+</tr>
+<tr>
+<td><code>MN27F</code></td>
+<td>Algo diferente de beber: Jugo de frutas</td>
+<td></td>
+<td>source_enim_2015_wm__MN27F</td>
+</tr>
+<tr>
+<td><code>MN27G</code></td>
+<td>Algo diferente de beber: Fórmula para bebés</td>
+<td></td>
+<td>source_enim_2015_wm__MN27G</td>
+</tr>
+<tr>
+<td><code>MN27H</code></td>
+<td>Algo diferente de beber: Té/infusiones</td>
+<td></td>
+<td>source_enim_2015_wm__MN27H</td>
+</tr>
+<tr>
+<td><code>MN27I</code></td>
+<td>Algo diferente de beber: Miel</td>
+<td></td>
+<td>source_enim_2015_wm__MN27I</td>
+</tr>
+<tr>
+<td><code>MN27Q</code></td>
+<td>Algo diferente de beber: No responde</td>
+<td></td>
+<td>source_enim_2015_wm__MN27Q</td>
+</tr>
+<tr>
+<td><code>MN27X</code></td>
+<td>Algo diferente de beber: Otro</td>
+<td></td>
+<td>source_enim_2015_wm__MN27X</td>
+</tr>
+<tr>
+<td><code>MN2A</code></td>
+<td>Atención prenatal: Médico</td>
+<td></td>
+<td>source_enim_2015_wm__MN2A</td>
+</tr>
+<tr>
+<td><code>MN2AN</code></td>
+<td>Semanas o meses de embarazo en la primera revisión ANC (número)</td>
+<td></td>
+<td>source_enim_2015_wm__MN2AN</td>
+</tr>
+<tr>
+<td><code>MN2AU</code></td>
+<td>Semanas o meses de embarazo en la primera revisión ANC (unidad)</td>
+<td></td>
+<td>source_enim_2015_wm__MN2AU</td>
+</tr>
+<tr>
+<td><code>MN2B</code></td>
+<td>Atención prenatal: Enfermera</td>
+<td></td>
+<td>source_enim_2015_wm__MN2B</td>
+</tr>
+<tr>
+<td><code>MN2BB</code></td>
+<td>Lugar de revision durante embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__MN2BB</td>
+</tr>
+<tr>
+<td><code>MN2C</code></td>
+<td>Atención prenatal: Partera profesional técnica</td>
+<td></td>
+<td>source_enim_2015_wm__MN2C</td>
+</tr>
+<tr>
+<td><code>MN2CC</code></td>
+<td>Institucion de revision durante embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__MN2CC</td>
+</tr>
+<tr>
+<td><code>MN2F</code></td>
+<td>Atención prenatal: Partera tradicional</td>
+<td></td>
+<td>source_enim_2015_wm__MN2F</td>
+</tr>
+<tr>
+<td><code>MN2G</code></td>
+<td>Atención prenatal: Promotor(a) auxiliar o asistente de salud</td>
+<td></td>
+<td>source_enim_2015_wm__MN2G</td>
+</tr>
+<tr>
+<td><code>MN2Q</code></td>
+<td>Atención prenatal: No responde</td>
+<td></td>
+<td>source_enim_2015_wm__MN2Q</td>
+</tr>
+<tr>
+<td><code>MN2X</code></td>
+<td>Atención prenatal: Otro</td>
+<td></td>
+<td>source_enim_2015_wm__MN2X</td>
+</tr>
+<tr>
+<td><code>MN3</code></td>
+<td>Revisiones prenatales durante embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__MN3</td>
+</tr>
+<tr>
+<td><code>MN4A</code></td>
+<td>Pruebas en revisión prenatal: Presion arterial</td>
+<td></td>
+<td>source_enim_2015_wm__MN4A</td>
+</tr>
+<tr>
+<td><code>MN4B</code></td>
+<td>Pruebas en revisión prenatal: Muestra de orina</td>
+<td></td>
+<td>source_enim_2015_wm__MN4B</td>
+</tr>
+<tr>
+<td><code>MN4C</code></td>
+<td>Pruebas en revisión prenatal: Muestra de sangre</td>
+<td></td>
+<td>source_enim_2015_wm__MN4C</td>
+</tr>
+<tr>
+<td><code>MN4D</code></td>
+<td>Pruebas en revisión prenatal: Midieron</td>
+<td></td>
+<td>source_enim_2015_wm__MN4D</td>
+</tr>
+<tr>
+<td><code>MN4E</code></td>
+<td>Pruebas en revisión prenatal: Pesaron</td>
+<td></td>
+<td>source_enim_2015_wm__MN4E</td>
+</tr>
+<tr>
+<td><code>MN4F</code></td>
+<td>Pruebas en revisión prenatal: Nivel de azucar</td>
+<td></td>
+<td>source_enim_2015_wm__MN4F</td>
+</tr>
+<tr>
+<td><code>MN4G</code></td>
+<td>Pruebas en revisión prenatal: Prueba de sifilis</td>
+<td></td>
+<td>source_enim_2015_wm__MN4G</td>
+</tr>
+<tr>
+<td><code>MN4H</code></td>
+<td>Pruebas en revisión prenatal: Ultrasonido</td>
+<td></td>
+<td>source_enim_2015_wm__MN4H</td>
+</tr>
+<tr>
+<td><code>MN4I</code></td>
+<td>Pruebas en revisión prenatal: Acido folico</td>
+<td></td>
+<td>source_enim_2015_wm__MN4I</td>
+</tr>
+<tr>
+<td><code>MN4J</code></td>
+<td>Pruebas en revisión prenatal: Suplemento alimenticio</td>
+<td></td>
+<td>source_enim_2015_wm__MN4J</td>
+</tr>
+<tr>
+<td><code>MN4K</code></td>
+<td>Pruebas en revisión prenatal: Servicio de atencion salud mental</td>
+<td></td>
+<td>source_enim_2015_wm__MN4K</td>
+</tr>
+<tr>
+<td><code>MN4L</code></td>
+<td>Pruebas en revisión prenatal: Metodo anticonceptivo</td>
+<td></td>
+<td>source_enim_2015_wm__MN4L</td>
+</tr>
+<tr>
+<td><code>MN4M</code></td>
+<td>Pruebas en revisión prenatal: Dar leche materna</td>
+<td></td>
+<td>source_enim_2015_wm__MN4M</td>
+</tr>
+<tr>
+<td><code>MN5</code></td>
+<td>Cartilla de vacunación</td>
+<td></td>
+<td>source_enim_2015_wm__MN5</td>
+</tr>
+<tr>
+<td><code>MN6</code></td>
+<td>Recibió inyección para prevenir el tetanos</td>
+<td></td>
+<td>source_enim_2015_wm__MN6</td>
+</tr>
+<tr>
+<td><code>MN7</code></td>
+<td>Dosis recibidas vacuna tetanos durante embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__MN7</td>
+</tr>
+<tr>
+<td><code>MN9</code></td>
+<td>Recibio vacuna tetanos antes de embarazo</td>
+<td></td>
+<td>source_enim_2015_wm__MN9</td>
+</tr>
+<tr>
+<td><code>MSTATUS</code></td>
+<td>Estado civil / Unión</td>
+<td></td>
+<td>source_enim_2015_wm__MSTATUS</td>
+</tr>
+<tr>
+<td><code>MT10</code></td>
+<td>Uso de internet en los últimos 12 meses</td>
+<td></td>
+<td>source_enim_2015_wm__MT10</td>
+</tr>
+<tr>
+<td><code>MT11</code></td>
+<td>Frecuencia de uso de internet en el último mes</td>
+<td></td>
+<td>source_enim_2015_wm__MT11</td>
+</tr>
+<tr>
+<td><code>MT2</code></td>
+<td>Frecuencia de lectura de periódicos o revistas</td>
+<td></td>
+<td>source_enim_2015_wm__MT2</td>
+</tr>
+<tr>
+<td><code>MT3</code></td>
+<td>Frecuencia de escuchar la radio</td>
+<td></td>
+<td>source_enim_2015_wm__MT3</td>
+</tr>
+<tr>
+<td><code>MT4</code></td>
+<td>Frecuencia de ver televisión</td>
+<td></td>
+<td>source_enim_2015_wm__MT4</td>
+</tr>
+<tr>
+<td><code>MT6</code></td>
+<td>Alguna vez usó computadora</td>
+<td></td>
+<td>source_enim_2015_wm__MT6</td>
+</tr>
+<tr>
+<td><code>MT7</code></td>
+<td>Uso de computadora en los últimos 12 meses</td>
+<td></td>
+<td>source_enim_2015_wm__MT7</td>
+</tr>
+<tr>
+<td><code>MT8</code></td>
+<td>Frecuencia de uso de computadora en el último mes</td>
+<td></td>
+<td>source_enim_2015_wm__MT8</td>
+</tr>
+<tr>
+<td><code>MT9</code></td>
+<td>Alguna vez usó internet</td>
+<td></td>
+<td>source_enim_2015_wm__MT9</td>
+</tr>
+<tr>
+<td><code>ninos</code></td>
+<td>Tenencia de niños según la muestra</td>
+<td></td>
+<td>source_enim_2015_wm__ninos</td>
+</tr>
+<tr>
+<td><code>PN10</code></td>
+<td>Despues del nacimiento revisarón su salud</td>
+<td></td>
+<td>source_enim_2015_wm__PN10</td>
+</tr>
+<tr>
+<td><code>PN11</code></td>
+<td>Número de veces de la revisión</td>
+<td></td>
+<td>source_enim_2015_wm__PN11</td>
+</tr>
+<tr>
+<td><code>PN12N</code></td>
+<td>Tiempo despues del parto sucedió la revisión (número)</td>
+<td></td>
+<td>source_enim_2015_wm__PN12N</td>
+</tr>
+<tr>
+<td><code>PN12U</code></td>
+<td>Tiempo despues del parto sucedió la revisión (unidad)</td>
+<td></td>
+<td>source_enim_2015_wm__PN12U</td>
+</tr>
+<tr>
+<td><code>PN13A</code></td>
+<td>Persona que comprueba la salud del bebé: Médico</td>
+<td></td>
+<td>source_enim_2015_wm__PN13A</td>
+</tr>
+<tr>
+<td><code>PN13B</code></td>
+<td>Persona que comprueba la salud del bebé: Enfermera</td>
+<td></td>
+<td>source_enim_2015_wm__PN13B</td>
+</tr>
+<tr>
+<td><code>PN13C</code></td>
+<td>Persona que comprueba la salud del bebé: Partera profesional técnica</td>
+<td></td>
+<td>source_enim_2015_wm__PN13C</td>
+</tr>
+<tr>
+<td><code>PN13F</code></td>
+<td>Persona que comprueba la salud del bebé: Partera tradicional</td>
+<td></td>
+<td>source_enim_2015_wm__PN13F</td>
+</tr>
+<tr>
+<td><code>PN13G</code></td>
+<td>Persona que comprueba la salud del bebé: Asistente de salud</td>
+<td></td>
+<td>source_enim_2015_wm__PN13G</td>
+</tr>
+<tr>
+<td><code>PN13H</code></td>
+<td>Persona que comprueba la salud del bebé: Pariente/amiga(o)</td>
+<td></td>
+<td>source_enim_2015_wm__PN13H</td>
+</tr>
+<tr>
+<td><code>PN13Q</code></td>
+<td>Persona que comprueba la salud del bebé: No responde</td>
+<td></td>
+<td>source_enim_2015_wm__PN13Q</td>
+</tr>
+<tr>
+<td><code>PN13X</code></td>
+<td>Persona que comprueba la salud del bebé: Otro</td>
+<td></td>
+<td>source_enim_2015_wm__PN13X</td>
+</tr>
+<tr>
+<td><code>PN14</code></td>
+<td>Lugar donde se comprobó la salud del bebé</td>
+<td></td>
+<td>source_enim_2015_wm__PN14</td>
+</tr>
+<tr>
+<td><code>PN14A</code></td>
+<td>Institucion donde realiza revision</td>
+<td></td>
+<td>source_enim_2015_wm__PN14A</td>
+</tr>
+<tr>
+<td><code>PN16</code></td>
+<td>Revisión de la madre despues de salir del centro de salud</td>
+<td></td>
+<td>source_enim_2015_wm__PN16</td>
+</tr>
+<tr>
+<td><code>PN18</code></td>
+<td>Revisión de la salud de la madre después del parto y salir del centro</td>
+<td></td>
+<td>source_enim_2015_wm__PN18</td>
+</tr>
+<tr>
+<td><code>PN19</code></td>
+<td>Revisión de la salud de la madre después del parto</td>
+<td></td>
+<td>source_enim_2015_wm__PN19</td>
+</tr>
+<tr>
+<td><code>PN20</code></td>
+<td>Número de revisiones de la madre después del parto</td>
+<td></td>
+<td>source_enim_2015_wm__PN20</td>
+</tr>
+<tr>
+<td><code>PN21N</code></td>
+<td>Tiempo después del parto sucedió la revisión (número)</td>
+<td></td>
+<td>source_enim_2015_wm__PN21N</td>
+</tr>
+<tr>
+<td><code>PN21U</code></td>
+<td>Tiempo después del parto sucedió la revisión (unidad)</td>
+<td></td>
+<td>source_enim_2015_wm__PN21U</td>
+</tr>
+<tr>
+<td><code>PN22A</code></td>
+<td>Persona que revisa la salud de la madre: Médico</td>
+<td></td>
+<td>source_enim_2015_wm__PN22A</td>
+</tr>
+<tr>
+<td><code>PN22B</code></td>
+<td>Persona que revisa la salud de la madre: Enfermera</td>
+<td></td>
+<td>source_enim_2015_wm__PN22B</td>
+</tr>
+<tr>
+<td><code>PN22C</code></td>
+<td>Persona que revisa la salud de la madre: Partera profesional técnica</td>
+<td></td>
+<td>source_enim_2015_wm__PN22C</td>
+</tr>
+<tr>
+<td><code>PN22F</code></td>
+<td>Persona que revisa la salud de la madre: Partera tradicional</td>
+<td></td>
+<td>source_enim_2015_wm__PN22F</td>
+</tr>
+<tr>
+<td><code>PN22G</code></td>
+<td>Persona que revisa la salud de la madre: Asistente de salud</td>
+<td></td>
+<td>source_enim_2015_wm__PN22G</td>
+</tr>
+<tr>
+<td><code>PN22H</code></td>
+<td>Persona que revisa la salud de la madre: Pariente o amigo</td>
+<td></td>
+<td>source_enim_2015_wm__PN22H</td>
+</tr>
+<tr>
+<td><code>PN22Q</code></td>
+<td>Persona que revisa la salud de la madre: NR</td>
+<td></td>
+<td>source_enim_2015_wm__PN22Q</td>
+</tr>
+<tr>
+<td><code>PN22X</code></td>
+<td>Persona que revisa la salud de la madre: Otro</td>
+<td></td>
+<td>source_enim_2015_wm__PN22X</td>
+</tr>
+<tr>
+<td><code>PN23</code></td>
+<td>Donde se realiza el control</td>
+<td></td>
+<td>source_enim_2015_wm__PN23</td>
+</tr>
+<tr>
+<td><code>PN23A</code></td>
+<td>Institucion donde realiza el control</td>
+<td></td>
+<td>source_enim_2015_wm__PN23A</td>
+</tr>
+<tr>
+<td><code>PN24A</code></td>
+<td>Informes de salud: hemorragia</td>
+<td></td>
+<td>source_enim_2015_wm__PN24A</td>
+</tr>
+<tr>
+<td><code>PN24B</code></td>
+<td>Informes de salud: preclampsia</td>
+<td></td>
+<td>source_enim_2015_wm__PN24B</td>
+</tr>
+<tr>
+<td><code>PN24C</code></td>
+<td>Informes de salud: infecciones</td>
+<td></td>
+<td>source_enim_2015_wm__PN24C</td>
+</tr>
+<tr>
+<td><code>PN24D</code></td>
+<td>Informes de salud: trombosis</td>
+<td></td>
+<td>source_enim_2015_wm__PN24D</td>
+</tr>
+<tr>
+<td><code>PN24E</code></td>
+<td>Informes de salud: nutricion</td>
+<td></td>
+<td>source_enim_2015_wm__PN24E</td>
+</tr>
+<tr>
+<td><code>PN24F</code></td>
+<td>Informes de salud: lactancia</td>
+<td></td>
+<td>source_enim_2015_wm__PN24F</td>
+</tr>
+<tr>
+<td><code>PN24G</code></td>
+<td>Informes de salud: higiene</td>
+<td></td>
+<td>source_enim_2015_wm__PN24G</td>
+</tr>
+<tr>
+<td><code>PN24H</code></td>
+<td>Informes de salud: anticoncepcion</td>
+<td></td>
+<td>source_enim_2015_wm__PN24H</td>
+</tr>
+<tr>
+<td><code>PN24I</code></td>
+<td>Informes de salud: depresion</td>
+<td></td>
+<td>source_enim_2015_wm__PN24I</td>
+</tr>
+<tr>
+<td><code>PN24J</code></td>
+<td>Informes de salud: importancia que el bebe duerma boca arriba</td>
+<td></td>
+<td>source_enim_2015_wm__PN24J</td>
+</tr>
+<tr>
+<td><code>PN2N</code></td>
+<td>Duración de la estancia en el centro de salud (número)</td>
+<td></td>
+<td>source_enim_2015_wm__PN2N</td>
+</tr>
+<tr>
+<td><code>PN2U</code></td>
+<td>Duración de la estancia en el centro de salud (unidad)</td>
+<td></td>
+<td>source_enim_2015_wm__PN2U</td>
+</tr>
+<tr>
+<td><code>PN3</code></td>
+<td>Verificación de la salud del bebé antes de salir del centro de salud</td>
+<td></td>
+<td>source_enim_2015_wm__PN3</td>
+</tr>
+<tr>
+<td><code>PN4</code></td>
+<td>Verificación de la salud de la madre antes de salir del centro de salud</td>
+<td></td>
+<td>source_enim_2015_wm__PN4</td>
+</tr>
+<tr>
+<td><code>PN5</code></td>
+<td>Verificación de la salud del bebé después de salir del centro de salud</td>
+<td></td>
+<td>source_enim_2015_wm__PN5</td>
+</tr>
+<tr>
+<td><code>PN7</code></td>
+<td>Despues del parto personal de salud revisó al bebé</td>
+<td></td>
+<td>source_enim_2015_wm__PN7</td>
+</tr>
+<tr>
+<td><code>PN8</code></td>
+<td>Personal de salud revisó la salud de la madre antes de irse</td>
+<td></td>
+<td>source_enim_2015_wm__PN8</td>
+</tr>
+<tr>
+<td><code>PN9</code></td>
+<td>Personal de salud revisó la salud del bebé antes de irse</td>
+<td></td>
+<td>source_enim_2015_wm__PN9</td>
+</tr>
+<tr>
+<td><code>SB1</code></td>
+<td>Edad en la primera relación sexual</td>
+<td></td>
+<td>source_enim_2015_wm__SB1</td>
+</tr>
+<tr>
+<td><code>SB10</code></td>
+<td>Relación con esa persona</td>
+<td></td>
+<td>source_enim_2015_wm__SB10</td>
+</tr>
+<tr>
+<td><code>SB12</code></td>
+<td>Edad de la persona</td>
+<td></td>
+<td>source_enim_2015_wm__SB12</td>
+</tr>
+<tr>
+<td><code>SB12A</code></td>
+<td>La persona es hombre o mujer</td>
+<td></td>
+<td>source_enim_2015_wm__SB12A</td>
+</tr>
+<tr>
+<td><code>SB13</code></td>
+<td>Realciones sexuales con alguna otra persona</td>
+<td></td>
+<td>source_enim_2015_wm__SB13</td>
+</tr>
+<tr>
+<td><code>SB14</code></td>
+<td>Número de parejas diferentes en los últimos 12 meses</td>
+<td></td>
+<td>source_enim_2015_wm__SB14</td>
+</tr>
+<tr>
+<td><code>SB15</code></td>
+<td>Número de parejas sexuales en la vida</td>
+<td></td>
+<td>source_enim_2015_wm__SB15</td>
+</tr>
+<tr>
+<td><code>SB16</code></td>
+<td>Se utilizó tarjeta</td>
+<td></td>
+<td>source_enim_2015_wm__SB16</td>
+</tr>
+<tr>
+<td><code>SB2</code></td>
+<td>Usó condon en la primera relación sexual</td>
+<td></td>
+<td>source_enim_2015_wm__SB2</td>
+</tr>
+<tr>
+<td><code>SB2A</code></td>
+<td>Sexo de la persona en la primera relación sexual</td>
+<td></td>
+<td>source_enim_2015_wm__SB2A</td>
+</tr>
+<tr>
+<td><code>SB3N</code></td>
+<td>Tiempo transcurrido desde la última relación sexual (número)</td>
+<td></td>
+<td>source_enim_2015_wm__SB3N</td>
+</tr>
+<tr>
+<td><code>SB3U</code></td>
+<td>Tiempo transcurrido desde la última relación sexual (unidad)</td>
+<td></td>
+<td>source_enim_2015_wm__SB3U</td>
+</tr>
+<tr>
+<td><code>SB4</code></td>
+<td>Usó condon en la última relación sexual</td>
+<td></td>
+<td>source_enim_2015_wm__SB4</td>
+</tr>
+<tr>
+<td><code>SB5</code></td>
+<td>Relación con la última pareja sexual</td>
+<td></td>
+<td>source_enim_2015_wm__SB5</td>
+</tr>
+<tr>
+<td><code>SB7</code></td>
+<td>Edad de la última pareja sexual</td>
+<td></td>
+<td>source_enim_2015_wm__SB7</td>
+</tr>
+<tr>
+<td><code>SB7A</code></td>
+<td>Sexo de la persona en la última relación sexual</td>
+<td></td>
+<td>source_enim_2015_wm__SB7A</td>
+</tr>
+<tr>
+<td><code>SB8</code></td>
+<td>Sexo con cualquier otra persona en los últimos 12 meses</td>
+<td></td>
+<td>source_enim_2015_wm__SB8</td>
+</tr>
+<tr>
+<td><code>SB9</code></td>
+<td>Usó condon en la relación sexual con esa persona</td>
+<td></td>
+<td>source_enim_2015_wm__SB9</td>
+</tr>
+<tr>
+<td><code>SD1</code></td>
+<td>Sentia como si no pudiera quitarse la tristeza</td>
+<td></td>
+<td>source_enim_2015_wm__SD1</td>
+</tr>
+<tr>
+<td><code>SD2</code></td>
+<td>Cuesta trabajo concetrarse en lo que hace</td>
+<td></td>
+<td>source_enim_2015_wm__SD2</td>
+</tr>
+<tr>
+<td><code>SD3</code></td>
+<td>Se sintio deprimida</td>
+<td></td>
+<td>source_enim_2015_wm__SD3</td>
+</tr>
+<tr>
+<td><code>SD4</code></td>
+<td>Le parece que todo es un esfuerzo</td>
+<td></td>
+<td>source_enim_2015_wm__SD4</td>
+</tr>
+<tr>
+<td><code>SD5</code></td>
+<td>No durmio bien</td>
+<td></td>
+<td>source_enim_2015_wm__SD5</td>
+</tr>
+<tr>
+<td><code>SD6</code></td>
+<td>Disfruto de la vida</td>
+<td></td>
+<td>source_enim_2015_wm__SD6</td>
+</tr>
+<tr>
+<td><code>SD7</code></td>
+<td>Se sintio triste</td>
+<td></td>
+<td>source_enim_2015_wm__SD7</td>
+</tr>
+<tr>
+<td><code>SD8A</code></td>
+<td>Seguro Social (IMSS)</td>
+<td></td>
+<td>source_enim_2015_wm__SD8A</td>
+</tr>
+<tr>
+<td><code>SD8B</code></td>
+<td>IMSS-Solidaridad-Oportunidades-Prospera</td>
+<td></td>
+<td>source_enim_2015_wm__SD8B</td>
+</tr>
+<tr>
+<td><code>SD8C</code></td>
+<td>ISSSTE o ISSSTE Estatal (ISSEMYM, ISSSTEZAC, etc.)</td>
+<td></td>
+<td>source_enim_2015_wm__SD8C</td>
+</tr>
+<tr>
+<td><code>SD8D</code></td>
+<td>Pemex, Defensa o Marina</td>
+<td></td>
+<td>source_enim_2015_wm__SD8D</td>
+</tr>
+<tr>
+<td><code>SD8E</code></td>
+<td>Seguro Popular o Para una nueva generación o Siglo XXI</td>
+<td></td>
+<td>source_enim_2015_wm__SD8E</td>
+</tr>
+<tr>
+<td><code>SD8F</code></td>
+<td>Seguro Privado</td>
+<td></td>
+<td>source_enim_2015_wm__SD8F</td>
+</tr>
+<tr>
+<td><code>SD8X</code></td>
+<td>Otro seguro</td>
+<td></td>
+<td>source_enim_2015_wm__SD8X</td>
+</tr>
+<tr>
+<td><code>SD8Z</code></td>
+<td>No responde</td>
+<td></td>
+<td>source_enim_2015_wm__SD8Z</td>
+</tr>
+<tr>
+<td><code>tipo_x</code></td>
+<td>&lt;C&gt; Tipo de hogar considerando hogar_h HOUSEHOLD TYPE</td>
+<td></td>
+<td>source_enim_2015_wm__tipo_x</td>
+</tr>
+<tr>
+<td><code>UN10</code></td>
+<td>Fisicamente capaz de embarazarse</td>
+<td></td>
+<td>source_enim_2015_wm__UN10</td>
+</tr>
+<tr>
+<td><code>UN11A</code></td>
+<td>Razones: Relaciones sexuales infrecuentes</td>
+<td></td>
+<td>source_enim_2015_wm__UN11A</td>
+</tr>
+<tr>
+<td><code>UN11B</code></td>
+<td>Razones: Menopausia</td>
+<td></td>
+<td>source_enim_2015_wm__UN11B</td>
+</tr>
+<tr>
+<td><code>UN11C</code></td>
+<td>Razones: Nunca menstruó</td>
+<td></td>
+<td>source_enim_2015_wm__UN11C</td>
+</tr>
+<tr>
+<td><code>UN11D</code></td>
+<td>Razones: Histerectomía</td>
+<td></td>
+<td>source_enim_2015_wm__UN11D</td>
+</tr>
+<tr>
+<td><code>UN11E</code></td>
+<td>Razones: Tratando de quedar embarazada durante 2 años sin resultado</td>
+<td></td>
+<td>source_enim_2015_wm__UN11E</td>
+</tr>
+<tr>
+<td><code>UN11F</code></td>
+<td>Razones: Amenorrea postparto</td>
+<td></td>
+<td>source_enim_2015_wm__UN11F</td>
+</tr>
+<tr>
+<td><code>UN11G</code></td>
+<td>Razones: Amamantamiento</td>
+<td></td>
+<td>source_enim_2015_wm__UN11G</td>
+</tr>
+<tr>
+<td><code>UN11H</code></td>
+<td>Razones: Demasiado mayor</td>
+<td></td>
+<td>source_enim_2015_wm__UN11H</td>
+</tr>
+<tr>
+<td><code>UN11I</code></td>
+<td>Razones: Fatalista</td>
+<td></td>
+<td>source_enim_2015_wm__UN11I</td>
+</tr>
+<tr>
+<td><code>UN11Q</code></td>
+<td>Razones: No responde</td>
+<td></td>
+<td>source_enim_2015_wm__UN11Q</td>
+</tr>
+<tr>
+<td><code>UN11X</code></td>
+<td>Razones: Otro</td>
+<td></td>
+<td>source_enim_2015_wm__UN11X</td>
+</tr>
+<tr>
+<td><code>UN11Z</code></td>
+<td>Razones: No Sabe</td>
+<td></td>
+<td>source_enim_2015_wm__UN11Z</td>
+</tr>
+<tr>
+<td><code>UN13N</code></td>
+<td>Inicio del último período menstrual (número)</td>
+<td></td>
+<td>source_enim_2015_wm__UN13N</td>
+</tr>
+<tr>
+<td><code>UN13U</code></td>
+<td>Inicio del último período menstrual (unidad)</td>
+<td></td>
+<td>source_enim_2015_wm__UN13U</td>
+</tr>
+<tr>
+<td><code>UN2</code></td>
+<td>Quería quedar embarazada en ese momento</td>
+<td></td>
+<td>source_enim_2015_wm__UN2</td>
+</tr>
+<tr>
+<td><code>UN3</code></td>
+<td>Quería o no tener más hijos</td>
+<td></td>
+<td>source_enim_2015_wm__UN3</td>
+</tr>
+<tr>
+<td><code>UN4</code></td>
+<td>Le gustaría tener otro hijo (estando embarazada)</td>
+<td></td>
+<td>source_enim_2015_wm__UN4</td>
+</tr>
+<tr>
+<td><code>UN6</code></td>
+<td>Le gustaría tener otro hijo (no embarazada)</td>
+<td></td>
+<td>source_enim_2015_wm__UN6</td>
+</tr>
+<tr>
+<td><code>UN7N</code></td>
+<td>Tiempo de espera deseado (número)</td>
+<td></td>
+<td>source_enim_2015_wm__UN7N</td>
+</tr>
+<tr>
+<td><code>UN7U</code></td>
+<td>Tiempo de espera deseado (unidad)</td>
+<td></td>
+<td>source_enim_2015_wm__UN7U</td>
+</tr>
+<tr>
+<td><code>upm</code></td>
+<td>&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
+<td></td>
+<td>psu_code</td>
+</tr>
+<tr>
+<td><code>WAGE</code></td>
+<td>Edad</td>
+<td></td>
+<td>source_enim_2015_wm__WAGE</td>
+</tr>
+<tr>
+<td><code>WAGEM</code></td>
+<td>Edad al primer matrimonio / unión</td>
+<td></td>
+<td>source_enim_2015_wm__WAGEM</td>
+</tr>
+<tr>
+<td><code>WB1C</code></td>
+<td>Fecha de nacimiento mujer (CMC)</td>
+<td></td>
+<td>source_enim_2015_wm__WB1C</td>
+</tr>
+<tr>
+<td><code>WB1F</code></td>
+<td>Fecha bandera para WB1</td>
+<td></td>
+<td>source_enim_2015_wm__WB1F</td>
+</tr>
+<tr>
+<td><code>WB1M</code></td>
+<td>Mes de nacimiento de la mujer</td>
+<td></td>
+<td>source_enim_2015_wm__WB1M</td>
+</tr>
+<tr>
+<td><code>WB1Y</code></td>
+<td>Año de nacimiento de la mujer</td>
+<td></td>
+<td>source_enim_2015_wm__WB1Y</td>
+</tr>
+<tr>
+<td><code>WB2</code></td>
+<td>Edad de la mujer</td>
+<td></td>
+<td>source_enim_2015_wm__WB2</td>
+</tr>
+<tr>
+<td><code>WB2A</code></td>
+<td>Se considera Indigena</td>
+<td></td>
+<td>source_enim_2015_wm__WB2A</td>
+</tr>
+<tr>
+<td><code>WB2B</code></td>
+<td>Habla lengua Indigena</td>
+<td></td>
+<td>source_enim_2015_wm__WB2B</td>
+</tr>
+<tr>
+<td><code>WB2C</code></td>
+<td>Edad del entrevistado (calculado)</td>
+<td></td>
+<td>source_enim_2015_wm__WB2C</td>
+</tr>
+<tr>
+<td><code>WB3</code></td>
+<td>Ha asistido a la escuela</td>
+<td></td>
+<td>source_enim_2015_wm__WB3</td>
+</tr>
+<tr>
+<td><code>WB4</code></td>
+<td>Nivel de estudio más alto</td>
+<td></td>
+<td>source_enim_2015_wm__WB4</td>
+</tr>
+<tr>
+<td><code>WB5</code></td>
+<td>Grado más alto completado</td>
+<td></td>
+<td>source_enim_2015_wm__WB5</td>
+</tr>
+<tr>
+<td><code>WB7</code></td>
+<td>Puede leer parte de la frase</td>
+<td></td>
+<td>source_enim_2015_wm__WB7</td>
+</tr>
+<tr>
+<td><code>WDOB</code></td>
+<td>Fecha de nacimiento de la mujer (CMC)</td>
+<td></td>
+<td>source_enim_2015_wm__WDOB</td>
+</tr>
+<tr>
+<td><code>WDOBFC</code></td>
+<td>Fecha de nacimiento del primer hijo (CMC)</td>
+<td></td>
+<td>source_enim_2015_wm__WDOBFC</td>
+</tr>
+<tr>
+<td><code>WDOBLC</code></td>
+<td>Fecha de nacimiento del último hijo (CMC)</td>
+<td></td>
+<td>source_enim_2015_wm__WDOBLC</td>
+</tr>
+<tr>
+<td><code>WDOI</code></td>
+<td>Fecha de la entrevista mujer (CMC)</td>
+<td></td>
+<td>source_enim_2015_wm__WDOI</td>
+</tr>
+<tr>
+<td><code>WDOM</code></td>
+<td>Fecha de matrimonio (CMC)</td>
+<td></td>
+<td>source_enim_2015_wm__WDOM</td>
+</tr>
+<tr>
+<td><code>welevel</code></td>
+<td>Educación de la mujer</td>
+<td></td>
+<td>source_enim_2015_wm__welevel</td>
+</tr>
+<tr>
+<td><code>windex5</code></td>
+<td>Quintiles índice de riqueza</td>
+<td></td>
+<td>source_enim_2015_wm__windex5</td>
+</tr>
+<tr>
+<td><code>windex5r</code></td>
+<td>Quintiles índice de riqueza-rural</td>
+<td></td>
+<td>source_enim_2015_wm__windex5r</td>
+</tr>
+<tr>
+<td><code>windex5u</code></td>
+<td>Quintiles índice de riqueza-urbano</td>
+<td></td>
+<td>source_enim_2015_wm__windex5u</td>
+</tr>
+<tr>
+<td><code>WM1</code></td>
+<td>Número de conglomerado</td>
+<td></td>
+<td>source_enim_2015_wm__WM1</td>
+</tr>
+<tr>
+<td><code>WM10H</code></td>
+<td>Inicio de la entrevista - hora</td>
+<td></td>
+<td>source_enim_2015_wm__WM10H</td>
+</tr>
+<tr>
+<td><code>WM10M</code></td>
+<td>Inicio de la entrevista - minutos</td>
+<td></td>
+<td>source_enim_2015_wm__WM10M</td>
+</tr>
+<tr>
+<td><code>WM11H</code></td>
+<td>Fin de la entrevista - hora</td>
+<td></td>
+<td>source_enim_2015_wm__WM11H</td>
+</tr>
+<tr>
+<td><code>WM11M</code></td>
+<td>Fin de la entrevista - minutos</td>
+<td></td>
+<td>source_enim_2015_wm__WM11M</td>
+</tr>
+<tr>
+<td><code>WM2</code></td>
+<td>Número de hogar</td>
+<td></td>
+<td>source_enim_2015_wm__WM2</td>
+</tr>
+<tr>
+<td><code>WM4</code></td>
+<td>Número de línea de mujer</td>
+<td></td>
+<td>person_line</td>
+</tr>
+<tr>
+<td><code>WM5</code></td>
+<td>Número del entrevistador</td>
+<td></td>
+<td>source_enim_2015_wm__WM5</td>
+</tr>
+<tr>
+<td><code>WM6D</code></td>
+<td>Día de la entrevista</td>
+<td></td>
+<td>source_enim_2015_wm__WM6D</td>
+</tr>
+<tr>
+<td><code>WM6M</code></td>
+<td>Mes de la entrevista</td>
+<td></td>
+<td>source_enim_2015_wm__WM6M</td>
+</tr>
+<tr>
+<td><code>WM6Y</code></td>
+<td>Año de la entrevista</td>
+<td></td>
+<td>source_enim_2015_wm__WM6Y</td>
+</tr>
+<tr>
+<td><code>WM7</code></td>
+<td>Resultado de la entrevista Mujer</td>
+<td></td>
+<td>source_enim_2015_wm__WM7</td>
+</tr>
+<tr>
+<td><code>wmweight</code></td>
+<td>Women's sample weight</td>
+<td></td>
+<td>module_weight</td>
+</tr>
+<tr>
+<td><code>wscore</code></td>
+<td>Combined wealth score</td>
+<td></td>
+<td>source_enim_2015_wm__wscore</td>
+</tr>
+<tr>
+<td><code>wscorer</code></td>
+<td>Rural wealth score</td>
+<td></td>
+<td>source_enim_2015_wm__wscorer</td>
+</tr>
+<tr>
+<td><code>wscoreu</code></td>
+<td>Urban wealth score</td>
+<td></td>
+<td>source_enim_2015_wm__wscoreu</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "navigation.footer", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../assets/navigation.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,37 @@
+release,table,variable,definition,source_codes,measure,comparability,descriptor,kind
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,study_household_code,Clave única del hogar,cunicah,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,person_number,Número de Persona,np,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,age_years,Edad,age_18,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,sex,Sexo,sex_18,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,interview_type,Tipo de Entrevista,tipent_18,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,individual_weight,Factor individual,factori_18,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,household_weight,Factor Hogar,factorh_18,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,reported_hypertension,PreguntaC4.18 ¿Alguna vez le ha dicho un doctor o personal médico que usted tiene hipertensión o presión alta?,c4_18,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,reported_diabetes,PreguntaC6.18¿Alguna vez le ha dicho un doctor o personal médico que usted tiene diabetes?,c6_18,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,ever_worked_for_pay_or_profit,PreguntaI2.18¿Alguna vez en su vida ha tenido o realizado un trabajo por el que recibió un pago o ganancia?,i2_18,,,,ENASEM core interview field
+2018,conjunto_de_datos_sect_a_c_d_f_e_pc_h_i_enasem_2018,self_rated_health,"PreguntaC1.18Ahora tengo algunas preguntas sobre su salud, ¿diría usted que su salud es...",c1_18,,,,ENASEM core interview field
+2018,conjunto_de_datos_archivo_maestro_seguimiento_enasem_2018,person_id,Identificación única del hogar (=CUNICAH) - String,unhhidnp,,,,ENASEM linkage field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,study_household_code,Clave Única del Hogar,cunicah,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,person_number,Número de Persona,np,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,age_years,Edad,age_21,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,sex,Sexo,sex_21,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,interview_type,Tipo de Entrevista,tipent_21,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,individual_weight,Factor individual,factori_21,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,household_weight,Factor Hogar,factorh_21,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,reported_hypertension,Pregunta C4.21 ¿Alguna vez le ha dicho un doctor o personal médico que usted tiene hipertensión o presión alta?,c4_21,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,reported_diabetes,Pregunta C6.21 ¿Alguna vez le ha dicho un doctor o personal médico que usted tiene diabetes?,c6_21,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,ever_worked_for_pay_or_profit,Pregunta I2.21 ¿Alguna vez en su vida ha tenido o realizado un trabajo por el que recibió un pago o ganancia?,i2_21,,,,ENASEM core interview field
+2021,conjunto_de_datos_sect_a_c_d_e_pc_f_h_i_2021_enasem_2021,self_rated_health,"Pregunta C1.21 Ahora tengo algunas preguntas sobre su salud, ¿diría usted que su salud es...?",c1_21,,,,ENASEM core interview field
+2021,conjunto_de_datos_master_follow_up_file_2021_enasem_2021,person_id,Identificación única del hogar (=CUNICAH) - String,unhhidnp,,,,ENASEM linkage field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,study_household_code,Clave única del hogar,cunicah,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,person_number,Número de persona,np,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,age_years,Edad 2012,age_24,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,sex,Sexo 2012 (Hombre=1),sex_24,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,interview_type,Tipo de entrevista 2024,tipent_24,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,individual_weight,Factor individual,factori_24,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,household_weight,Factor del hogar,factorh_24,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,reported_hypertension,Pregunta C4.24 ¿Alguna vez le ha dicho un doctor o personal médico a usted que tiene hipertensión o presión alta?,c4_24,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,reported_diabetes,Pregunta C6.24 ¿Alguna vez le ha dicho un doctor o personal médico a usted que tiene diabetes?,c6_24,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,ever_worked_for_pay_or_profit,"Pregunta I2.24 ¿Alguna vez en su vida, usted ha tenido o realizado un trabajo por el que recibió un pago o ganancia?",i2_24,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_sect_a_c_d_e_pc_f_h_i_enasem_2024,self_rated_health,"Pregunta C1.24 Ahora tengo algunas preguntas sobre su salud, ¿diría usted que su salud es...?",c1_24,,,,ENASEM core interview field
+2024,conjunto_de_datos_tr_enasem24_master_follow_up_file_enasem_2024,person_id,Número de persona - STRING,unhhidnp,,,,ENASEM linkage field

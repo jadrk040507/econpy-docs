@@ -1,0 +1,1154 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for seven Python packages for economic data.">
+      
+      
+      
+        <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/OUTPUT_FIELDS/">
+      
+      
+        <link rel="prev" href="../DICTIONARY/">
+      
+      
+        <link rel="next" href="../MICRODATA/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/econpy.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Derived and administrative fields - econpy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/reference.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#derived-and-administrative-fields" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="econpy" class="md-header__button md-logo" aria-label="econpy" data-md-component="logo">
+      <span class="docs-wordmark">econpy</span>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            econpy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Derived and administrative fields
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jadrk040507/econpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    econpy on GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav id="docs-navigation" class="md-nav md-nav--primary docs-nav" aria-label="Navigation" data-md-level="0">
+  <div class="docs-nav__drawer-bar">
+    <a class="docs-wordmark" href="../..">econpy</a>
+    <button class="docs-nav__close md-icon" type="button" aria-label="Close navigation">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+  <div class="docs-nav__body" data-md-scrollfix>
+    
+    
+    
+      <details class="docs-nav__contents">
+        <summary>On this page</summary>
+        <ul class="md-nav__list">
+          
+            <li><a class="docs-nav__link" href="#common-generated-fields">Common generated fields</a></li>
+          
+            <li><a class="docs-nav__link" href="#enasem">ENASEM</a></li>
+          
+            <li><a class="docs-nav__link" href="#ennvih">ENNViH</a></li>
+          
+            <li><a class="docs-nav__link" href="#imss-asg">IMSS ASG</a></li>
+          
+            <li><a class="docs-nav__link" href="#inegi-average-prices">INEGI average prices</a></li>
+          
+            <li><a class="docs-nav__link" href="#dof-notices-and-replication">DOF notices and replication</a></li>
+          
+            <li><a class="docs-nav__link" href="#official-general-cpi">Official general CPI</a></li>
+          
+        </ul>
+      </details>
+    
+    <ul class="md-nav__list">
+      
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../..">
+          Overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../install/">
+          Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../data/">
+          Working with data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">Time series</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../inegipy/">
+          INEGI Indicator Bank
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../banxicopy/">
+          Banxico SIE
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../fredpy/">
+          FRED and ALFRED
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">International datasets</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../wdipy/">
+          World Development Indicators
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../pwtpy/">
+          Penn World Table
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../oecdpy/">
+          OECD Data Explorer
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">Mexico</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../">
+          mxmicrodata overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release and field catalogues
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../DICTIONARY/">
+          Variable dictionaries
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="./" aria-current="page">
+          Derived and administrative fields
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../MICRODATA/">
+          Survey microdata
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../PANELS/">
+          Panels and IMSS
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../ENCO/">
+          Consumer confidence (ENCO)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../CENSUS/">
+          Population census (ITER and AGEB)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../INPC/">
+          Consumer prices (INPC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../SAIC/">
+          Economic census (SAIC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          mxmicrodata API reference
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../license/">
+          License
+        </a>
+      </li>
+    
+  
+
+    </ul>
+    
+      <div class="docs-nav__source"><a href="https://github.com/jadrk040507/econpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    econpy on GitHub
+  </div>
+</a></div>
+    
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#common-generated-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common generated fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enasem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ENASEM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ennvih" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ENNViH
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imss-asg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IMSS ASG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inegi-average-prices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INEGI average prices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dof-notices-and-replication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOF notices and replication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#official-general-cpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official general CPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="derived-and-administrative-fields">Derived and administrative fields<a class="headerlink" href="#derived-and-administrative-fields" title="Permanent link">&para;</a></h1>
+<p>This page defines fields that come from the package's transformations, or
+from administrative and price files with a separate layout. For original
+survey and census variable names and official definitions, see the
+<a href="../DICTIONARY/">variable dictionaries</a>.</p>
+<h2 id="common-generated-fields">Common generated fields<a class="headerlink" href="#common-generated-fields" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>release</code></td>
+<td>The requested survey release or wave. A stack preserves each source release; it does not join rows between periods.</td>
+</tr>
+<tr>
+<td><code>year</code>, <code>geo_id</code> in population census</td>
+<td>Release year and the concatenated geographic code at the selected level. See the <a href="../CENSUS/#observation-keys">geographic keys</a>.</td>
+</tr>
+<tr>
+<td><code>stable_geo_id</code></td>
+<td>User-supplied label from <code>map_geography()</code>. It does not imply that a boundary was harmonized or that values were reallocated.</td>
+</tr>
+<tr>
+<td><code>reference_year</code>, <code>census_year</code> in SAIC</td>
+<td>Year measured by the Economic Census and the edition that reports it, respectively.</td>
+</tr>
+<tr>
+<td><code>industry_code</code>, <code>industry_level</code> in SAIC</td>
+<td>Published SCIAN activity code and its level in the hierarchy. Use both because a code can occur at more than one level.</td>
+</tr>
+<tr>
+<td><code>municipality_id</code>, <code>geo_id</code> in SAIC</td>
+<td>State plus municipality code for municipal rows; <code>geo_id</code> also identifies state and national totals.</td>
+</tr>
+<tr>
+<td><code>saic_matched</code>, <code>saic_reference_year</code>, <code>saic_municipality_id</code></td>
+<td>Whether the attach operation found a municipal match, and the economic year and municipality used for the match. Other <code>saic_</code> columns repeat the corresponding economic row.</td>
+</tr>
+<tr>
+<td><code>panel_id</code>, <code>link_status</code>, <code>linked_to_next</code> in ENOE</td>
+<td>Candidate segment ID, incoming linkage result, and whether this row has an outgoing accepted link. See the <a href="../PANELS/#enoe-rotating-dwelling-sample">ENOE linkage codes</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="enasem">ENASEM<a class="headerlink" href="#enasem" title="Permanent link">&para;</a></h2>
+<p>In the core interview table, <code>YY</code> below is the last two digits of the
+release year. The age, health, and labor rows are survey responses.
+They do not represent diagnoses inferred by the library.</p>
+<table>
+<thead>
+<tr>
+<th>Harmonized field</th>
+<th>Original input</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>study_household_code</code>, <code>person_number</code></td>
+<td><code>CUNICAH</code>, <code>NP</code></td>
+<td>Published household and person codes, padded to five and three characters.</td>
+</tr>
+<tr>
+<td><code>person_id</code>, <code>tracker_matched</code></td>
+<td>Master file <code>UNHHIDNP</code>, joined using <code>CUNICAH</code> and <code>NP</code></td>
+<td>Published study person identifier, and whether the tracker match supplied it.</td>
+</tr>
+<tr>
+<td><code>year</code></td>
+<td>Requested wave</td>
+<td>Interview year.</td>
+</tr>
+<tr>
+<td><code>age_years</code></td>
+<td><code>AGE_YY</code></td>
+<td>Recorded age in years; <code>888</code> and <code>999</code> are missing.</td>
+</tr>
+<tr>
+<td><code>sex</code></td>
+<td><code>SEX_YY</code></td>
+<td>Recorded sex, normalized to labels.</td>
+</tr>
+<tr>
+<td><code>interview_type</code></td>
+<td><code>TIPENT_YY</code></td>
+<td>Published type of interview, decoded by the core reader.</td>
+</tr>
+<tr>
+<td><code>individual_weight</code>, <code>household_weight</code></td>
+<td><code>FACTORI_YY</code>, <code>FACTORH_YY</code></td>
+<td>Separate published weights for the wave.</td>
+</tr>
+<tr>
+<td><code>reported_hypertension</code>, <code>reported_diabetes</code></td>
+<td><code>C4_YY</code>, <code>C6_YY</code></td>
+<td>Yes/no responses to the relevant diagnosis questions; other codes remain missing.</td>
+</tr>
+<tr>
+<td><code>ever_worked_for_pay_or_profit</code></td>
+<td><code>I2_YY</code></td>
+<td>Whether the respondent ever worked for pay or profit.</td>
+</tr>
+<tr>
+<td><code>self_rated_health</code></td>
+<td><code>C1_YY</code></td>
+<td>Self-rated health: <code>excellent</code>, <code>very_good</code>, <code>good</code>, <code>fair</code>, or <code>poor</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The 2024 master file also supplies <code>tracking()</code>. Its <code>year</code> is the wave
+being described; <code>person_id</code> comes from <code>UNHHIDNP</code>; <code>interview_type_code</code>
+from <code>TIPENT_YY</code>; <code>age_years</code> from <code>EDAD_YY</code> in 2001 and 2003 and
+<code>AGE_YY</code> thereafter; <code>individual_weight</code> from <code>FACTORI_YY</code>; and
+<code>death_status_code</code> from <code>FALLECIDO_YY</code> where available. The
+<code>ambiguous_person_year</code> flag marks conflicting entries for a person-wave;
+those rows have no usable <code>person_id</code> in the returned table.</p>
+<h2 id="ennvih">ENNViH<a class="headerlink" href="#ennvih" title="Permanent link">&para;</a></h2>
+<p>The package works with provider-supplied local Book C files. To list <strong>all</strong>
+original names and labels in a specific round without reading observations,
+open the extracted <code>c_ls.dta</code> with pandas:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pandas.io.stata</span><span class="w"> </span><span class="kn">import</span> <span class="n">StataReader</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">with</span> <span class="n">StataReader</span><span class="p">(</span><span class="s2">"downloads/mxfls/round3/c_ls.dta"</span><span class="p">)</span> <span class="k">as</span> <span class="n">book_c</span><span class="p">:</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">for</span> <span class="n">code</span><span class="p">,</span> <span class="n">definition</span> <span class="ow">in</span> <span class="n">book_c</span><span class="o">.</span><span class="n">variable_labels</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">definition</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">value_labels</span> <span class="o">=</span> <span class="n">book_c</span><span class="o">.</span><span class="n">value_labels</span><span class="p">()</span>
+</code></pre></div>
+<p><code>value_labels</code> contains Stata label sets. See the
+<a href="../PANELS/#ennvih-mexican-family-life-survey">panel guide</a> for provider access
+and wave manuals. The harmonized Book C output contains:</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Original input</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>release</code></td>
+<td>Requested round</td>
+<td><code>2002</code>, <code>2005-2006</code>, or <code>2009-2012</code>.</td>
+</tr>
+<tr>
+<td><code>household_id</code>, <code>person_line</code></td>
+<td><code>folio</code>, <code>ls</code> or <code>ls00</code></td>
+<td>Household and within-roster line for this record.</td>
+</tr>
+<tr>
+<td><code>source_person_key</code></td>
+<td><code>folio</code> plus line in 2002; <code>pid_link</code> later</td>
+<td>Original linkage input normalized to text.</td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td>Baseline key or published link</td>
+<td>Normalized longitudinal person identifier for an unambiguous current roster record.</td>
+</tr>
+<tr>
+<td><code>residency_status_code</code>, <code>current_member</code></td>
+<td><code>ls09</code> in 2002; <code>ls01a</code> later</td>
+<td>Original roster status and whether it indicates a current member.</td>
+</tr>
+<tr>
+<td><code>ambiguous_person_wave</code></td>
+<td>Normalized person key and current membership</td>
+<td>More than one candidate current record has the same ID in this wave.</td>
+</tr>
+<tr>
+<td><code>age_years</code>, <code>sex</code></td>
+<td><code>ls02_1</code>, <code>ls02_2</code>, <code>ls04</code></td>
+<td>Age in years when identified and recorded sex.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="imss-asg">IMSS ASG<a class="headerlink" href="#imss-asg" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Original mnemonic</th>
+<th>Harmonized name</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cve_delegacion</code>, <code>cve_subdelegacion</code></td>
+<td><code>imss_delegation_code</code>, <code>imss_subdelegation_code</code></td>
+<td>Administrative IMSS delegation and subdelegation.</td>
+</tr>
+<tr>
+<td><code>cve_entidad</code>, <code>cve_municipio</code></td>
+<td><code>imss_state_code</code>, <code>imss_municipality_code</code></td>
+<td>Employer registration location according to the IMSS catalogue.</td>
+</tr>
+<tr>
+<td><code>sector_economico_1</code> through <code>sector_economico_4</code></td>
+<td><code>imss_industry_level_1_code</code> through <code>imss_industry_level_4_code</code></td>
+<td>IMSS economic sector codes at the published classification levels.</td>
+</tr>
+<tr>
+<td><code>sexo</code>, <code>rango_edad</code></td>
+<td><code>sex_code</code>, <code>age_band_code</code></td>
+<td>Published sex and age-group codes for the cell.</td>
+</tr>
+<tr>
+<td><code>ta</code></td>
+<td><code>registered_jobs</code></td>
+<td>Total employment registrations in the cell.</td>
+</tr>
+<tr>
+<td><code>tpu</code>, <code>tpc</code></td>
+<td><code>permanent_urban_jobs</code>, <code>permanent_rural_jobs</code></td>
+<td>Permanent employment registrations, urban and rural.</td>
+</tr>
+<tr>
+<td><code>teu</code>, <code>tec</code></td>
+<td><code>temporary_urban_jobs</code>, <code>temporary_rural_jobs</code></td>
+<td>Temporary employment registrations, urban and rural.</td>
+</tr>
+<tr>
+<td><code>asegurados</code></td>
+<td><code>insured_total</code></td>
+<td>Published total of insured persons for the cell; distinct from registered jobs.</td>
+</tr>
+<tr>
+<td><code>ta_sal</code></td>
+<td><code>jobs_with_contribution_wage</code></td>
+<td>Registered jobs with a reported contribution wage.</td>
+</tr>
+<tr>
+<td><code>masa_sal_ta</code></td>
+<td><code>daily_contribution_wage_bill_mxn</code></td>
+<td>Sum of daily contribution wages in nominal Mexican pesos.</td>
+</tr>
+<tr>
+<td>Selection <code>month</code></td>
+<td><code>month</code></td>
+<td>Calendar month of the ASG file.</td>
+</tr>
+</tbody>
+</table>
+<p>Other original ASG fields vary by file. <code>raw(...).columns</code> lists its
+exact header, and <code>table()</code> keeps unreviewed values as <code>source__…</code>.
+Use the provider's <a href="https://datos.imss.gob.mx/group/asegurados">ASG material</a>
+for the original coding catalogues.</p>
+<h2 id="inegi-average-prices">INEGI average prices<a class="headerlink" href="#inegi-average-prices" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Original field</th>
+<th>Normalized field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Año</code>, <code>Mes</code></td>
+<td><code>year</code>, <code>month</code></td>
+<td>Calendar year and month observed; <code>period</code> labels the first day of that month.</td>
+</tr>
+<tr>
+<td><code>Fecha_Pub_DOF</code></td>
+<td><code>publication_date</code></td>
+<td>Date recorded for DOF publication, separate from the observation month.</td>
+</tr>
+<tr>
+<td><code>Clave ciudad</code>, <code>Nombre ciudad</code></td>
+<td><code>city_code</code>, <code>city_name</code></td>
+<td>INEGI price-survey city code and label.</td>
+</tr>
+<tr>
+<td><code>División</code>, <code>Grupo</code>, <code>Clase</code>, <code>Subclase</code></td>
+<td><code>division</code>, <code>group</code>, <code>class</code>, <code>subclass</code></td>
+<td>Published consumption-classification fields.</td>
+</tr>
+<tr>
+<td><code>Clave genérico</code>, <code>Genérico</code></td>
+<td><code>generic_code</code>, <code>generic_name</code></td>
+<td>Basket-specific generic item code and label.</td>
+</tr>
+<tr>
+<td><code>Consecutivo</code></td>
+<td><code>quote_number</code></td>
+<td>Published consecutive number for the specification. It is not a seller or establishment identifier.</td>
+</tr>
+<tr>
+<td><code>Especificación</code></td>
+<td><code>specification</code></td>
+<td>Description of the specific product or service as published.</td>
+</tr>
+<tr>
+<td><code>Precio promedio</code></td>
+<td><code>average_price_mxn</code></td>
+<td>Published monthly average in nominal MXN, for the stated quantity and unit.</td>
+</tr>
+<tr>
+<td><code>Cantidad</code>, <code>Unidad</code></td>
+<td><code>quantity</code>, <code>unit</code></td>
+<td>Quantity and unit accompanying the published price.</td>
+</tr>
+<tr>
+<td><code>Estatus</code></td>
+<td><code>status_code</code></td>
+<td>Provider's original status marker.</td>
+</tr>
+<tr>
+<td>Basket selection</td>
+<td><code>basket</code></td>
+<td>Selected price-export basket (<code>2010</code>, <code>2018</code>, or <code>2024</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><code>catalog()</code> provides the fields <code>basket</code>, <code>kind</code> (<code>city</code> or <code>generic</code>),
+<code>code</code>, <code>name</code>, and <code>source_tree_code</code>, which identifies the source
+selector. List valid codes within the selected basket.</p>
+<h2 id="dof-notices-and-replication">DOF notices and replication<a class="headerlink" href="#dof-notices-and-replication" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dof_key</code></td>
+<td>Price-annex key composed of the city, generic, and published consecutive codes. Interpret within a basket and month.</td>
+</tr>
+<tr>
+<td><code>segment</code>, <code>source</code></td>
+<td>Historical workspace or modern basket segment and its source.</td>
+</tr>
+<tr>
+<td><code>source_price</code></td>
+<td>Printed price value or missing marker from the DOF notice.</td>
+</tr>
+<tr>
+<td><code>reference_price_mxn</code>, <code>new_specification</code>, <code>new_unit</code>, <code>replacement_reason</code></td>
+<td>Reference price, replacement description, unit, and reason printed in a substitution notice, when available.</td>
+</tr>
+<tr>
+<td><code>inegi_reference_price_mxn</code>, <code>inegi_status_code</code>, <code>inegi_price_matches</code></td>
+<td>Optional reference-export value, status, and comparison to the DOF value. They do not replace the DOF value.</td>
+</tr>
+<tr>
+<td><code>trajectory_id</code>, <code>prior_average_price_mxn</code></td>
+<td>Candidate same-basket trajectory ID and prior-month matched price. The ID does not establish an unchanged product or establishment.</td>
+</tr>
+<tr>
+<td><code>price_source_status</code>, <code>replacement_notice_status</code>, <code>comparison_status</code></td>
+<td>Price-annex validity flag, replacement notice availability, and reason a comparison is or is not made.</td>
+</tr>
+<tr>
+<td><code>dof_replacement_records</code>, <code>dof_replacement_candidates</code>, <code>dof_replacement_price_matches</code></td>
+<td>Number of printed records, distinct candidate replacements, and records whose reference price agrees with the published price.</td>
+</tr>
+<tr>
+<td><code>dof_replacement_reason</code></td>
+<td>Published reason or combined reasons for the matched key.</td>
+</tr>
+<tr>
+<td><code>exact_replacement</code>, <code>replacement_disputed</code>, <code>comparable_replacement</code></td>
+<td>Evidence of a unique price-matching candidate; a listed replacement without that evidence; and an exact replacement eligible for comparison with the prior month.</td>
+</tr>
+<tr>
+<td><code>ordinary_comparable</code>, <code>change_denominator</code></td>
+<td>Eligibility for ordinary changes; eligibility for an ordinary change or a matched replacement.</td>
+</tr>
+<tr>
+<td><code>price_increase</code>, <code>price_decrease</code>, <code>log_price_change</code></td>
+<td>Direction flags and log change for an eligible ordinary comparison.</td>
+</tr>
+<tr>
+<td><code>change_or_replacement</code></td>
+<td>Ordinary price increase, ordinary price decrease, or eligible replacement.</td>
+</tr>
+<tr>
+<td><code>adjusted_price_mxn</code>, <code>adjusted_log_price_change</code>, <code>adjusted_price_increase</code>, <code>adjusted_price_decrease</code>, <code>adjusted_change_or_replacement</code></td>
+<td>Paired columns after applying the averaging adjustment.</td>
+</tr>
+<tr>
+<td><code>averaging_adjusted</code>, <code>averaging_assumed_visits_per_month</code></td>
+<td>Whether the price was changed and the scheduled, not observed, collection frequency used by the modern filter.</td>
+</tr>
+<tr>
+<td><code>admissibility_class</code>, <code>review_evidence</code>, <code>visits_per_month</code></td>
+<td>Optional user-supplied review class, source evidence, and cadence attached by the review workflow.</td>
+</tr>
+</tbody>
+</table>
+<p>For the historical Gagnon workspaces, <code>base1</code>/<code>base2</code> supply
+<code>source_city_index</code>, <code>source_generic_index</code>, <code>source_store_index</code>,
+<code>average_price_mxn</code>, and <code>source_month_index</code>. <code>admis1</code>/<code>admis2</code> supply
+<code>source_admissibility</code>, <code>source_brands</code>, <code>source_items</code>, and
+<code>source_definition_id</code>. The separately published vectors are:</p>
+<table>
+<thead>
+<tr>
+<th>Original vector stem</th>
+<th>Output</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cum_traj</code>, <code>ind_tr</code></td>
+<td><code>source_trajectory_length</code>, <code>source_trajectory_id</code></td>
+<td>Published length and ID of the historical trajectory.</td>
+</tr>
+<tr>
+<td><code>den</code>, <code>ind_fr</code></td>
+<td><code>source_change_comparable_or_replaced</code>, <code>source_forced_replacement</code></td>
+<td>Published comparison eligibility and forced-replacement indicators.</td>
+</tr>
+<tr>
+<td><code>num</code>, <code>numup</code>, <code>numdw</code></td>
+<td><code>source_change_or_replaced</code>, <code>source_price_increase</code>, <code>source_price_decrease</code></td>
+<td>Published change or replacement and price direction flags.</td>
+</tr>
+<tr>
+<td><code>dprice</code></td>
+<td><code>source_log_price_change</code></td>
+<td>Published log price change.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>inpc_history.Client.definitions()</code> with <code>segment</code> and
+<code>source_definition_id</code> to get the original specification definitions and
+units. See <a href="../INPC/">INPC</a> for the archive formats and eligibility rules.</p>
+<h2 id="official-general-cpi">Official general CPI<a class="headerlink" href="#official-general-cpi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Output field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>series_id</code>, <code>source_title</code></td>
+<td>Original INEGI series identifier and title.</td>
+</tr>
+<tr>
+<td><code>level</code>, <code>area_position</code>, <code>area_name</code></td>
+<td>Geographic level, position in the index catalogue, and the corresponding label.</td>
+</tr>
+<tr>
+<td><code>period_end</code>, <code>half_month</code>, <code>frequency</code></td>
+<td>End date of the observation period, first/second half indicator when semimonthly, and the selected frequency.</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>Published index level, second half of July 2018 = 100 under the 2024 update. It is not a price or an inflation rate.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../DICTIONARY/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Variable dictionaries">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Variable dictionaries
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../MICRODATA/" class="md-footer__link md-footer__link--next" aria-label="Next: Survey microdata">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Survey microdata
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../assets/navigation.js"></script>
+      
+    
+  </body>
+</html>

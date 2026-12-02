@@ -1,0 +1,2305 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for seven Python packages for economic data.">
+      
+      
+      
+        <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/iter/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/econpy.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Population census · ITER variable dictionary - econpy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/reference.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#population-census-iter-variable-dictionary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="econpy" class="md-header__button md-logo" aria-label="econpy" data-md-component="logo">
+      <span class="docs-wordmark">econpy</span>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            econpy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Population census · ITER variable dictionary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jadrk040507/econpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    econpy on GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav id="docs-navigation" class="md-nav md-nav--primary docs-nav" aria-label="Navigation" data-md-level="0">
+  <div class="docs-nav__drawer-bar">
+    <a class="docs-wordmark" href="../../..">econpy</a>
+    <button class="docs-nav__close md-icon" type="button" aria-label="Close navigation">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+  <div class="docs-nav__body" data-md-scrollfix>
+    
+    
+    
+      <details class="docs-nav__contents">
+        <summary>On this page</summary>
+        <ul class="md-nav__list">
+          
+            <li><a class="docs-nav__link" href="#iter-2020">iter · 2020</a></li>
+          
+        </ul>
+      </details>
+    
+    <ul class="md-nav__list">
+      
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../..">
+          Overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../install/">
+          Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../data/">
+          Working with data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">Time series</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../inegipy/">
+          INEGI Indicator Bank
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../banxicopy/">
+          Banxico SIE
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../fredpy/">
+          FRED and ALFRED
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">International datasets</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../wdipy/">
+          World Development Indicators
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../pwtpy/">
+          Penn World Table
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../oecdpy/">
+          OECD Data Explorer
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">Mexico</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../">
+          mxmicrodata overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../catalog/">
+          Release and field catalogues
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../DICTIONARY/">
+          Variable dictionaries
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../OUTPUT_FIELDS/">
+          Derived and administrative fields
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../MICRODATA/">
+          Survey microdata
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../PANELS/">
+          Panels and IMSS
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../ENCO/">
+          Consumer confidence (ENCO)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../CENSUS/">
+          Population census (ITER and AGEB)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../INPC/">
+          Consumer prices (INPC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../SAIC/">
+          Economic census (SAIC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../REFERENCE/">
+          mxmicrodata API reference
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../license/">
+          License
+        </a>
+      </li>
+    
+  
+
+    </ul>
+    
+      <div class="docs-nav__source"><a href="https://github.com/jadrk040507/econpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    econpy on GitHub
+  </div>
+</a></div>
+    
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#iter-2020" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iter · 2020
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="population-census-iter-variable-dictionary">Population census · ITER variable dictionary<a class="headerlink" href="#population-census-iter-variable-dictionary" title="Permanent link">&para;</a></h1>
+<p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="original.csv">Original fields and definitions (CSV)</a></p>
+<p>This page shows each table's latest covered release. The CSV includes <strong>all covered releases</strong>, including earlier codes, descriptions, source types, lengths, catalogues and valid ranges where supplied. For uncatalogued fields, an empty description means no label is available in the checked material.</p>
+<p><a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
+<h2 id="iter-2020"><code>iter</code> · 2020<a class="headerlink" href="#iter-2020" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Original code</th>
+<th>Official label</th>
+<th>Definition</th>
+<th>Harmonized output or use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALTITUD</code></td>
+<td>Altitud</td>
+<td>Altura a la que se encuentra una localidad, respecto al nivel medio del mar, expresada en metros.</td>
+<td>source_iter_2020__ALTITUD</td>
+</tr>
+<tr>
+<td><code>ENTIDAD</code></td>
+<td>Clave de entidad federativa</td>
+<td>Código que identifica a la entidad federativa. El código 00 identifica a los registros con los totales a nivel nacional.</td>
+<td>state_code</td>
+</tr>
+<tr>
+<td><code>GRAPROES</code></td>
+<td>Grado promedio de escolaridad</td>
+<td>Resultado de dividir el monto de grados escolares aprobados por las personas de 15 a 130 años de edad entre las personas del mismo grupo de edad. Excluye a las personas que no especificaron los grados aprobados.</td>
+<td>mean_years_schooling_age_15_plus</td>
+</tr>
+<tr>
+<td><code>GRAPROES_F</code></td>
+<td>Grado promedio de escolaridad de la población femenina</td>
+<td>Resultado de dividir el monto de grados escolares aprobados por las mujeres de 15 a 130 años de edad entre las mujeres del mismo grupo de edad. Excluye a las mujeres que no especificaron los grados aprobados.</td>
+<td>mean_years_schooling_female_age_15_plus</td>
+</tr>
+<tr>
+<td><code>GRAPROES_M</code></td>
+<td>Grado promedio de escolaridad de la población masculina</td>
+<td>Resultado de dividir el monto de grados escolares aprobados por los hombres de 15 a 130 años de edad entre los hombres del mismo grupo de edad. Excluye a los hombres que no especificaron los grados aprobados.</td>
+<td>mean_years_schooling_male_age_15_plus</td>
+</tr>
+<tr>
+<td><code>HOGJEF_F</code></td>
+<td>Hogares censales con persona de referencia mujer</td>
+<td>Hogares en viviendas particulares habitadas donde la persona de referencia es mujer. Se considera un hogar en cada vivienda particular. Incluye casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea; local no construido para habitación; vivienda móvil; refugio y no especificado de vivienda particular.</td>
+<td>source_iter_2020__HOGJEF_F</td>
+</tr>
+<tr>
+<td><code>HOGJEF_M</code></td>
+<td>Hogares censales con persona de referencia hombre</td>
+<td>Hogares en viviendas particulares habitadas donde la persona de referencia es hombre. Se considera un hogar en cada vivienda particular. Incluye casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea; local no construido para habitación; vivienda móvil; refugio y no especificado de vivienda particular.</td>
+<td>source_iter_2020__HOGJEF_M</td>
+</tr>
+<tr>
+<td><code>LATITUD</code></td>
+<td>Latitud</td>
+<td>Ubicación de la localidad expresada en grados, minutos, segundos y milésimas de segundo. Las primeras tres posiciones corresponden a los grados y su símbolo; las siguientes tres posiciones indican los minutos y su símbolo y las siguientes 8 posiciones corresponden a los segundos, sus milésimas separados por un punto y su símbolo, la última posición indica que es la latitud situada al norte del ecuador (N).</td>
+<td>source_iter_2020__LATITUD</td>
+</tr>
+<tr>
+<td><code>LOC</code></td>
+<td>Clave de localidad</td>
+<td>Código que identifica a la localidad al interior de cada municipio o demarcación territorial conforme al Marco Geoestadístico. El código 0000 identifica a los registros con los totales a nivel de municipio o demarcación territorial.</td>
+<td>locality_code</td>
+</tr>
+<tr>
+<td><code>LONGITUD</code></td>
+<td>Longitud</td>
+<td>Ubicación de la localidad expresada en grados, minutos, segundos y milésimas de segundo. Las primeras tres o cuatro posiciones corresponden a los grados y su símbolo; las siguientes tres posiciones indican los minutos y su símbolo y las siguientes 8 posiciones corresponden a los segundos, sus milésimas separados por un punto y su símbolo, la última posición indica que es la longitud situada al Oeste del meridiano de Greenwich (W).</td>
+<td>source_iter_2020__LONGITUD</td>
+</tr>
+<tr>
+<td><code>MUN</code></td>
+<td>Clave de municipio o demarcación territorial</td>
+<td>Código que identifica al municipio o demarcación territorial al interior de una entidad federativa, conforme al Marco Geoestadístico. El código 000 identifica a los registros con los totales a nivel de entidad federativa.</td>
+<td>municipality_code</td>
+</tr>
+<tr>
+<td><code>NOM_ENT</code></td>
+<td>Entidad federativa</td>
+<td>Nombre oficial de la entidad federativa.</td>
+<td>state_name</td>
+</tr>
+<tr>
+<td><code>NOM_LOC</code></td>
+<td>Localidad</td>
+<td>Nombre con el que se reconoce a la localidad dado por la ley o la costumbre.</td>
+<td>locality_name</td>
+</tr>
+<tr>
+<td><code>NOM_MUN</code></td>
+<td>Municipio o demarcación territorial</td>
+<td>Nombre oficial del municipio o demarcación territorial en el caso de la Ciudad de México.</td>
+<td>municipality_name</td>
+</tr>
+<tr>
+<td><code>OCUPVIVPAR</code></td>
+<td>Ocupantes en viviendas particulares habitadas</td>
+<td>Personas que residen en viviendas particulares habitadas de cualquier clase: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio; local no construido para habitación, vivienda móvil; refugio y no especificado de vivienda particular. Incluye una estimación de personas en viviendas particulares sin información de ocupantes y menores omitidos.</td>
+<td>source_iter_2020__OCUPVIVPAR</td>
+</tr>
+<tr>
+<td><code>P12A14NOA</code></td>
+<td>Población de 12 a 14 años que no asiste a la escuela</td>
+<td>Personas de 12 a 14 años de edad que no van a la escuela.</td>
+<td>not_attending_school_age_12_14</td>
+</tr>
+<tr>
+<td><code>P12A14NOAF</code></td>
+<td>Población femenina de 12 a 14 años que no asiste a la escuela</td>
+<td>Mujeres de 12 a 14 años de edad que no van a la escuela.</td>
+<td>not_attending_school_female_age_12_14</td>
+</tr>
+<tr>
+<td><code>P12A14NOAM</code></td>
+<td>Población masculina de 12 a 14 años que no asiste a la escuela</td>
+<td>Hombres de 12 a 14 años de edad que no van a la escuela.</td>
+<td>not_attending_school_male_age_12_14</td>
+</tr>
+<tr>
+<td><code>P12YM_CASA</code></td>
+<td>Población de 12 años y más casada o unida</td>
+<td>Personas de 12 a 130 años de edad casadas sólo por el civil; casadas sólo religiosamente o; casadas por el civil y religiosamente o en unión libre.</td>
+<td>source_iter_2020__P12YM_CASA</td>
+</tr>
+<tr>
+<td><code>P12YM_SEPA</code></td>
+<td>Población de 12 años y más que estuvo casada o unida</td>
+<td>Personas de 12 a 130 años de edad que están separadas, divorciadas o viudas.</td>
+<td>source_iter_2020__P12YM_SEPA</td>
+</tr>
+<tr>
+<td><code>P12YM_SOLT</code></td>
+<td>Población de 12 años y más soltera o nunca unida</td>
+<td>Personas de 12 a 130 años de edad solteras.</td>
+<td>source_iter_2020__P12YM_SOLT</td>
+</tr>
+<tr>
+<td><code>P15A17A</code></td>
+<td>Población de 15 a 17 años que asiste a la escuela</td>
+<td>Personas de 15 a 17 años de edad que van a la escuela.</td>
+<td>attending_school_age_15_17</td>
+</tr>
+<tr>
+<td><code>P15A17A_F</code></td>
+<td>Población femenina de 15 a 17 años que asiste a la escuela</td>
+<td>Mujeres de 15 a 17 años de edad que van a la escuela.</td>
+<td>attending_school_female_age_15_17</td>
+</tr>
+<tr>
+<td><code>P15A17A_M</code></td>
+<td>Población masculina de 15 a 17 años que asiste a la escuela</td>
+<td>Hombres de 15 a 17 años de edad que van a la escuela.</td>
+<td>attending_school_male_age_15_17</td>
+</tr>
+<tr>
+<td><code>P15PRI_CO</code></td>
+<td>Población de 15 años y más con primaria completa</td>
+<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
+<td>complete_primary_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15PRI_COF</code></td>
+<td>Población femenina de 15 años y más con primaria completa</td>
+<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
+<td>complete_primary_female_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15PRI_COM</code></td>
+<td>Población masculina de 15 años y más con primaria completa</td>
+<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
+<td>complete_primary_male_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15PRI_IN</code></td>
+<td>Población de 15 años y más con primaria incompleta</td>
+<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a las personas que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>incomplete_primary_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15PRI_INF</code></td>
+<td>Población femenina de 15 años y más con primaria incompleta</td>
+<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a las mujeres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>incomplete_primary_female_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15PRI_INM</code></td>
+<td>Población masculina de 15 años y más con primaria incompleta</td>
+<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a los hombres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>incomplete_primary_male_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15SEC_CO</code></td>
+<td>Población de 15 años y más con secundaria completa</td>
+<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
+<td>complete_lower_secondary_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15SEC_COF</code></td>
+<td>Población femenina de 15 años y más con secundaria completa</td>
+<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
+<td>complete_lower_secondary_female_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15SEC_COM</code></td>
+<td>Población masculina de 15 años y más con secundaria completa</td>
+<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
+<td>complete_lower_secondary_male_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15SEC_IN</code></td>
+<td>Población de 15 años y más con secundaria incompleta</td>
+<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a las personas que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>incomplete_lower_secondary_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15SEC_INF</code></td>
+<td>Población femenina de 15 años y más con secundaria incompleta</td>
+<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a las mujeres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>incomplete_lower_secondary_female_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15SEC_INM</code></td>
+<td>Población masculina de 15 años y más con secundaria incompleta</td>
+<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a los hombres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>incomplete_lower_secondary_male_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15YM_AN</code></td>
+<td>Población de 15 años y más analfabeta</td>
+<td>Personas de 15 a 130 años de edad que no saben leer y escribir un recado.</td>
+<td>illiterate_population_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15YM_AN_F</code></td>
+<td>Población femenina de 15 años y más analfabeta</td>
+<td>Mujeres de 15 a 130 años de edad que no saben leer y escribir un recado.</td>
+<td>illiterate_population_female_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15YM_AN_M</code></td>
+<td>Población masculina de 15 años y más analfabeta</td>
+<td>Hombres de 15 a 130 años de edad que no saben leer y escribir un recado.</td>
+<td>illiterate_population_male_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15YM_SE</code></td>
+<td>Población de 15 años y más sin escolaridad</td>
+<td>Personas de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar.</td>
+<td>no_schooling_beyond_preschool_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15YM_SE_F</code></td>
+<td>Población femenina de 15 años y más sin escolaridad</td>
+<td>Mujeres de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar.</td>
+<td>no_schooling_beyond_preschool_female_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P15YM_SE_M</code></td>
+<td>Población masculina de 15 años y más sin escolaridad</td>
+<td>Hombres de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar.</td>
+<td>no_schooling_beyond_preschool_male_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P18A24A</code></td>
+<td>Población de 18 a 24 años que asiste a la escuela</td>
+<td>Personas de 18 a 24 años de edad que van a la escuela.</td>
+<td>attending_school_age_18_24</td>
+</tr>
+<tr>
+<td><code>P18A24A_F</code></td>
+<td>Población femenina de 18 a 24 años que asiste a la escuela</td>
+<td>Mujeres de 18 a 24 años de edad que van a la escuela.</td>
+<td>attending_school_female_age_18_24</td>
+</tr>
+<tr>
+<td><code>P18A24A_M</code></td>
+<td>Población masculina de 18 a 24 años que asiste a la escuela</td>
+<td>Hombres de 18 a 24 años de edad que van a la escuela.</td>
+<td>attending_school_male_age_18_24</td>
+</tr>
+<tr>
+<td><code>P18YM_PB</code></td>
+<td>Población de 18 años y más con educación posbásica</td>
+<td>Personas de 18 a 130 años de edad que tienen como máxima escolaridad algún grado aprobado en preparatoria o bachillerato; normal básica; estudios técnicos o comerciales con secundaria terminada; estudios técnicos o comerciales con preparatoria terminada; normal de licenciatura; licenciatura o profesional; especialidad; maestría o doctorado. Incluye a las personas que no especificaron los grados aprobados en los niveles señalados.</td>
+<td>source_iter_2020__P18YM_PB</td>
+</tr>
+<tr>
+<td><code>P18YM_PB_F</code></td>
+<td>Población femenina de 18 años y más con educación posbásica</td>
+<td>Mujeres de 18 a 130 años de edad que tienen como máxima escolaridad algún grado aprobado: preparatoria o bachillerato; normal básica; estudios técnicos o comerciales con secundaria terminada; estudios técnicos o comerciales con preparatoria terminada; normal de licenciatura; licenciatura o profesional; especialidad; maestría o doctorado. Incluye a las personas que no especificaron los grados aprobados en los niveles señalados.</td>
+<td>source_iter_2020__P18YM_PB_F</td>
+</tr>
+<tr>
+<td><code>P18YM_PB_M</code></td>
+<td>Población masculina de 18 años y más con educación posbásica</td>
+<td>Hombres de 18 a 130 años de edad que tienen como máxima escolaridad algún grado aprobado en preparatoria o bachillerato; normal básica; estudios técnicos o comerciales con secundaria terminada; estudios técnicos o comerciales con preparatoria terminada; normal de licenciatura; licenciatura o profesional; especialidad; maestría o doctorado. Incluye a las personas que no especificaron los grados aprobados en los niveles señalados.</td>
+<td>source_iter_2020__P18YM_PB_M</td>
+</tr>
+<tr>
+<td><code>P3A5_NOA</code></td>
+<td>Población de 3 a 5 años que no asiste a la escuela</td>
+<td>Personas de 3 a 5 años de edad que no van a la escuela.</td>
+<td>not_attending_school_age_3_5</td>
+</tr>
+<tr>
+<td><code>P3A5_NOA_F</code></td>
+<td>Población femenina de 3 a 5 años que no asiste a la escuela</td>
+<td>Mujeres de 3 a 5 años de edad que no van a la escuela.</td>
+<td>not_attending_school_female_age_3_5</td>
+</tr>
+<tr>
+<td><code>P3A5_NOA_M</code></td>
+<td>Población masculina de 3 a 5 años que no asiste a la escuela</td>
+<td>Hombres de 3 a 5 años de edad que no van a la escuela.</td>
+<td>not_attending_school_male_age_3_5</td>
+</tr>
+<tr>
+<td><code>P3HLI_HE</code></td>
+<td>Población de 3 años y más que habla alguna lengua indígena y habla español</td>
+<td>Personas de 3 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
+<td>indigenous_language_speakers_with_spanish_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P3HLI_HE_F</code></td>
+<td>Población femenina de 3 años y más que habla alguna lengua indígena y habla español</td>
+<td>Mujeres de 3 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
+<td>indigenous_language_speakers_with_spanish_female_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P3HLI_HE_M</code></td>
+<td>Población masculina de 3 años y más que habla alguna lengua indígena y habla español</td>
+<td>Hombres de 3 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
+<td>indigenous_language_speakers_with_spanish_male_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P3HLINHE</code></td>
+<td>Población de 3 años y más que habla alguna lengua indígena y no habla español</td>
+<td>Personas de 3 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
+<td>indigenous_language_speakers_no_spanish_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P3HLINHE_F</code></td>
+<td>Población femenina de 3 años y más que habla alguna lengua indígena y no habla español</td>
+<td>Mujeres de 3 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
+<td>indigenous_language_speakers_no_spanish_female_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P3HLINHE_M</code></td>
+<td>Población masculina de 3 años y más que habla alguna lengua indígena y no habla español</td>
+<td>Hombres de 3 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
+<td>indigenous_language_speakers_no_spanish_male_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P3YM_HLI</code></td>
+<td>Población de 3 años y más que habla alguna lengua indígena</td>
+<td>Personas de 3 a 130 años de edad que hablan alguna lengua indígena.</td>
+<td>indigenous_language_speakers_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P3YM_HLI_F</code></td>
+<td>Población femenina de 3 años y más que habla alguna lengua indígena</td>
+<td>Mujeres de 3 a 130 años de edad que hablan alguna lengua indígena.</td>
+<td>indigenous_language_speakers_female_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P3YM_HLI_M</code></td>
+<td>Población masculina de 3 años y más que habla alguna lengua indígena</td>
+<td>Hombres de 3 a 130 años de edad que hablan alguna lengua indígena.</td>
+<td>indigenous_language_speakers_male_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P5_HLI</code></td>
+<td>Población de 5 años y más que habla alguna lengua indígena</td>
+<td>Personas de 5 a 130 años de edad que hablan alguna lengua indígena.</td>
+<td>indigenous_language_speakers_age_5_plus</td>
+</tr>
+<tr>
+<td><code>P5_HLI_HE</code></td>
+<td>Población de 5 años y más que habla alguna lengua indígena y habla español</td>
+<td>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
+<td>indigenous_language_speakers_age_5_plus_with_spanish</td>
+</tr>
+<tr>
+<td><code>P5_HLI_NHE</code></td>
+<td>Población de 5 años y más que habla alguna lengua indígena y no habla español</td>
+<td>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
+<td>indigenous_language_speakers_age_5_plus_no_spanish</td>
+</tr>
+<tr>
+<td><code>P6A11_NOA</code></td>
+<td>Población de 6 a 11 años que no asiste a la escuela</td>
+<td>Personas de 6 a 11 años de edad que no van a la escuela.</td>
+<td>not_attending_school_age_6_11</td>
+</tr>
+<tr>
+<td><code>P6A11_NOAF</code></td>
+<td>Población femenina de 6 a 11 años que no asiste a la escuela</td>
+<td>Mujeres de 6 a 11 años de edad que no van a la escuela.</td>
+<td>not_attending_school_female_age_6_11</td>
+</tr>
+<tr>
+<td><code>P6A11_NOAM</code></td>
+<td>Población masculina de 6 a 11 años que no asiste a la escuela</td>
+<td>Hombres de 6 a 11 años de edad que no van a la escuela.</td>
+<td>not_attending_school_male_age_6_11</td>
+</tr>
+<tr>
+<td><code>P8A14AN</code></td>
+<td>Población de 8 a 14 años que no sabe leer y escribir</td>
+<td>Personas de 8 a 14 años de edad que no saben leer y escribir un recado.</td>
+<td>illiterate_population_age_8_14</td>
+</tr>
+<tr>
+<td><code>P8A14AN_F</code></td>
+<td>Población femenina de 8 a 14 años que no sabe leer y escribir</td>
+<td>Mujeres de 8 a 14 años de edad que no saben leer y escribir un recado.</td>
+<td>illiterate_population_female_age_8_14</td>
+</tr>
+<tr>
+<td><code>P8A14AN_M</code></td>
+<td>Población masculina de 8 a 14 años que no sabe leer y escribir</td>
+<td>Hombres de 8 a 14 años de edad que no saben leer y escribir un recado.</td>
+<td>illiterate_population_male_age_8_14</td>
+</tr>
+<tr>
+<td><code>P_0A2</code></td>
+<td>Población de 0 a 2 años</td>
+<td>Personas de 0 a 2 años de edad.</td>
+<td>population_age_0_2</td>
+</tr>
+<tr>
+<td><code>P_0A2_F</code></td>
+<td>Población femenina de 0 a 2 años</td>
+<td>Mujeres de 0 a 2 años de edad.</td>
+<td>population_female_age_0_2</td>
+</tr>
+<tr>
+<td><code>P_0A2_M</code></td>
+<td>Población masculina de 0 a 2 años</td>
+<td>Hombres de 0 a 2 años de edad.</td>
+<td>population_male_age_0_2</td>
+</tr>
+<tr>
+<td><code>P_0A4</code></td>
+<td>Población de 0 a 4 años</td>
+<td>Personas de 0 a 4 años de edad.</td>
+<td>population_age_0_4</td>
+</tr>
+<tr>
+<td><code>P_0A4_F</code></td>
+<td>Población femenina de 0 a 4 años</td>
+<td>Mujeres de 0 a 4 años de edad.</td>
+<td>population_female_age_0_4</td>
+</tr>
+<tr>
+<td><code>P_0A4_M</code></td>
+<td>Población masculina de 0 a 4 años</td>
+<td>Hombres de 0 a 4 años de edad.</td>
+<td>population_male_age_0_4</td>
+</tr>
+<tr>
+<td><code>P_10A14</code></td>
+<td>Población de 10 a 14 años</td>
+<td>Personas de 10 a 14 años de edad.</td>
+<td>population_age_10_14</td>
+</tr>
+<tr>
+<td><code>P_10A14_F</code></td>
+<td>Población femenina de 10 a 14 años</td>
+<td>Mujeres de 10 a 14 años de edad.</td>
+<td>population_female_age_10_14</td>
+</tr>
+<tr>
+<td><code>P_10A14_M</code></td>
+<td>Población masculina de 10 a 14 años</td>
+<td>Hombres de 10 a 14 años de edad.</td>
+<td>population_male_age_10_14</td>
+</tr>
+<tr>
+<td><code>P_12A14</code></td>
+<td>Población de 12 a 14 años</td>
+<td>Personas de 12 a 14 años de edad.</td>
+<td>population_age_12_14</td>
+</tr>
+<tr>
+<td><code>P_12A14_F</code></td>
+<td>Población femenina de 12 a 14 años</td>
+<td>Mujeres de 12 a 14 años de edad.</td>
+<td>population_female_age_12_14</td>
+</tr>
+<tr>
+<td><code>P_12A14_M</code></td>
+<td>Población masculina de 12 a 14 años</td>
+<td>Hombres de 12 a 14 años de edad.</td>
+<td>population_male_age_12_14</td>
+</tr>
+<tr>
+<td><code>P_12YMAS</code></td>
+<td>Población de 12 años y más</td>
+<td>Personas de 12 a 130 años de edad.</td>
+<td>population_age_12_plus</td>
+</tr>
+<tr>
+<td><code>P_12YMAS_F</code></td>
+<td>Población femenina de 12 años y más</td>
+<td>Mujeres de 12 a 130 años de edad.</td>
+<td>population_female_age_12_plus</td>
+</tr>
+<tr>
+<td><code>P_12YMAS_M</code></td>
+<td>Población masculina de 12 años y más</td>
+<td>Hombres de 12 a 130 años de edad.</td>
+<td>population_male_age_12_plus</td>
+</tr>
+<tr>
+<td><code>P_15A17</code></td>
+<td>Población de 15 a 17 años</td>
+<td>Personas de 15 a 17 años de edad.</td>
+<td>population_age_15_17</td>
+</tr>
+<tr>
+<td><code>P_15A17_F</code></td>
+<td>Población femenina de 15 a 17 años</td>
+<td>Mujeres de 15 a 17 años de edad.</td>
+<td>population_female_age_15_17</td>
+</tr>
+<tr>
+<td><code>P_15A17_M</code></td>
+<td>Población masculina de 15 a 17 años</td>
+<td>Hombres de 15 a 17 años de edad.</td>
+<td>population_male_age_15_17</td>
+</tr>
+<tr>
+<td><code>P_15A19</code></td>
+<td>Población de 15 a 19 años</td>
+<td>Personas de 15 a 19 años de edad.</td>
+<td>population_age_15_19</td>
+</tr>
+<tr>
+<td><code>P_15A19_F</code></td>
+<td>Población femenina de 15 a 19 años</td>
+<td>Mujeres de 15 a 19 años de edad.</td>
+<td>population_female_age_15_19</td>
+</tr>
+<tr>
+<td><code>P_15A19_M</code></td>
+<td>Población masculina de 15 a 19 años</td>
+<td>Hombres de 15 a 19 años de edad.</td>
+<td>population_male_age_15_19</td>
+</tr>
+<tr>
+<td><code>P_15A49_F</code></td>
+<td>Población femenina de 15 a 49 años</td>
+<td>Mujeres de 15 a 49 años de edad.</td>
+<td>population_female_age_15_49</td>
+</tr>
+<tr>
+<td><code>P_15YMAS</code></td>
+<td>Población de 15 años y más</td>
+<td>Personas de 15 a 130 años de edad.</td>
+<td>population_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P_15YMAS_F</code></td>
+<td>Población femenina de 15 años y más</td>
+<td>Mujeres de 15 a 130 años de edad.</td>
+<td>population_female_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P_15YMAS_M</code></td>
+<td>Población masculina de 15 años y más</td>
+<td>Hombres de 15 a 130 años de edad.</td>
+<td>population_male_age_15_plus</td>
+</tr>
+<tr>
+<td><code>P_18A24</code></td>
+<td>Población de 18 a 24 años</td>
+<td>Personas de 18 a 24 años de edad.</td>
+<td>population_age_18_24</td>
+</tr>
+<tr>
+<td><code>P_18A24_F</code></td>
+<td>Población femenina de 18 a 24 años</td>
+<td>Mujeres de 18 a 24 años de edad.</td>
+<td>population_female_age_18_24</td>
+</tr>
+<tr>
+<td><code>P_18A24_M</code></td>
+<td>Población masculina de 18 a 24 años</td>
+<td>Hombres de 18 a 24 años de edad.</td>
+<td>population_male_age_18_24</td>
+</tr>
+<tr>
+<td><code>P_18YMAS</code></td>
+<td>Población de 18 años y más</td>
+<td>Personas de 18 a 130 años de edad.</td>
+<td>population_age_18_plus</td>
+</tr>
+<tr>
+<td><code>P_18YMAS_F</code></td>
+<td>Población femenina de 18 años y más</td>
+<td>Mujeres de 18 a 130 años de edad.</td>
+<td>population_female_age_18_plus</td>
+</tr>
+<tr>
+<td><code>P_18YMAS_M</code></td>
+<td>Población masculina de 18 años y más</td>
+<td>Hombres de 18 a 130 años de edad.</td>
+<td>population_male_age_18_plus</td>
+</tr>
+<tr>
+<td><code>P_20A24</code></td>
+<td>Población de 20 a 24 años</td>
+<td>Personas de 20 a 24 años de edad.</td>
+<td>population_age_20_24</td>
+</tr>
+<tr>
+<td><code>P_20A24_F</code></td>
+<td>Población femenina de 20 a 24 años</td>
+<td>Mujeres de 20 a 24 años de edad.</td>
+<td>population_female_age_20_24</td>
+</tr>
+<tr>
+<td><code>P_20A24_M</code></td>
+<td>Población masculina de 20 a 24 años</td>
+<td>Hombres de 20 a 24 años de edad.</td>
+<td>population_male_age_20_24</td>
+</tr>
+<tr>
+<td><code>P_25A29</code></td>
+<td>Población de 25 a 29 años</td>
+<td>Personas de 25 a 29 años de edad.</td>
+<td>population_age_25_29</td>
+</tr>
+<tr>
+<td><code>P_25A29_F</code></td>
+<td>Población femenina de 25 a 29 años</td>
+<td>Mujeres de 25 a 29 años de edad.</td>
+<td>population_female_age_25_29</td>
+</tr>
+<tr>
+<td><code>P_25A29_M</code></td>
+<td>Población masculina de 25 a 29 años</td>
+<td>Hombres de 25 a 29 años de edad.</td>
+<td>population_male_age_25_29</td>
+</tr>
+<tr>
+<td><code>P_30A34</code></td>
+<td>Población de 30 a 34 años</td>
+<td>Personas de 30 a 34 años de edad.</td>
+<td>population_age_30_34</td>
+</tr>
+<tr>
+<td><code>P_30A34_F</code></td>
+<td>Población femenina de 30 a 34 años</td>
+<td>Mujeres de 30 a 34 años de edad.</td>
+<td>population_female_age_30_34</td>
+</tr>
+<tr>
+<td><code>P_30A34_M</code></td>
+<td>Población masculina de 30 a 34 años</td>
+<td>Hombres de 30 a 34 años de edad.</td>
+<td>population_male_age_30_34</td>
+</tr>
+<tr>
+<td><code>P_35A39</code></td>
+<td>Población de 35 a 39 años</td>
+<td>Personas de 35 a 39 años de edad.</td>
+<td>population_age_35_39</td>
+</tr>
+<tr>
+<td><code>P_35A39_F</code></td>
+<td>Población femenina de 35 a 39 años</td>
+<td>Mujeres de 35 a 39 años de edad.</td>
+<td>population_female_age_35_39</td>
+</tr>
+<tr>
+<td><code>P_35A39_M</code></td>
+<td>Población masculina de 35 a 39 años</td>
+<td>Hombres de 35 a 39 años de edad.</td>
+<td>population_male_age_35_39</td>
+</tr>
+<tr>
+<td><code>P_3A5</code></td>
+<td>Población de 3 a 5 años</td>
+<td>Personas de 3 a 5 años de edad.</td>
+<td>population_age_3_5</td>
+</tr>
+<tr>
+<td><code>P_3A5_F</code></td>
+<td>Población femenina de 3 a 5 años</td>
+<td>Mujeres de 3 a 5 años de edad.</td>
+<td>population_female_age_3_5</td>
+</tr>
+<tr>
+<td><code>P_3A5_M</code></td>
+<td>Población masculina de 3 a 5 años</td>
+<td>Hombres de 3 a 5 años de edad.</td>
+<td>population_male_age_3_5</td>
+</tr>
+<tr>
+<td><code>P_3YMAS</code></td>
+<td>Población de 3 años y más</td>
+<td>Personas de 3 a 130 años de edad.</td>
+<td>population_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P_3YMAS_F</code></td>
+<td>Población femenina de 3 años y más</td>
+<td>Mujeres de 3 a 130 años de edad.</td>
+<td>population_female_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P_3YMAS_M</code></td>
+<td>Población masculina de 3 años y más</td>
+<td>Hombres de 3 a 130 años de edad.</td>
+<td>population_male_age_3_plus</td>
+</tr>
+<tr>
+<td><code>P_40A44</code></td>
+<td>Población de 40 a 44 años</td>
+<td>Personas de 40 a 44 años de edad.</td>
+<td>population_age_40_44</td>
+</tr>
+<tr>
+<td><code>P_40A44_F</code></td>
+<td>Población femenina de 40 a 44 años</td>
+<td>Mujeres de 40 a 44 años de edad.</td>
+<td>population_female_age_40_44</td>
+</tr>
+<tr>
+<td><code>P_40A44_M</code></td>
+<td>Población masculina de 40 a 44 años</td>
+<td>Hombres de 40 a 44 años de edad.</td>
+<td>population_male_age_40_44</td>
+</tr>
+<tr>
+<td><code>P_45A49</code></td>
+<td>Población de 45 a 49 años</td>
+<td>Personas de 45 a 49 años de edad.</td>
+<td>population_age_45_49</td>
+</tr>
+<tr>
+<td><code>P_45A49_F</code></td>
+<td>Población femenina de 45 a 49 años</td>
+<td>Mujeres de 45 a 49 años de edad.</td>
+<td>population_female_age_45_49</td>
+</tr>
+<tr>
+<td><code>P_45A49_M</code></td>
+<td>Población masculina de 45 a 49 años</td>
+<td>Hombres de 45 a 49 años de edad.</td>
+<td>population_male_age_45_49</td>
+</tr>
+<tr>
+<td><code>P_50A54</code></td>
+<td>Población de 50 a 54 años</td>
+<td>Personas de 50 a 54 años de edad.</td>
+<td>population_age_50_54</td>
+</tr>
+<tr>
+<td><code>P_50A54_F</code></td>
+<td>Población femenina de 50 a 54 años</td>
+<td>Mujeres de 50 a 54 años de edad.</td>
+<td>population_female_age_50_54</td>
+</tr>
+<tr>
+<td><code>P_50A54_M</code></td>
+<td>Población masculina de 50 a 54 años</td>
+<td>Hombres de 50 a 54 años de edad.</td>
+<td>population_male_age_50_54</td>
+</tr>
+<tr>
+<td><code>P_55A59</code></td>
+<td>Población de 55 a 59 años</td>
+<td>Personas de 55 a 59 años de edad.</td>
+<td>population_age_55_59</td>
+</tr>
+<tr>
+<td><code>P_55A59_F</code></td>
+<td>Población femenina de 55 a 59 años</td>
+<td>Mujeres de 55 a 59 años de edad.</td>
+<td>population_female_age_55_59</td>
+</tr>
+<tr>
+<td><code>P_55A59_M</code></td>
+<td>Población masculina de 55 a 59 años</td>
+<td>Hombres de 55 a 59 años de edad.</td>
+<td>population_male_age_55_59</td>
+</tr>
+<tr>
+<td><code>P_5A9</code></td>
+<td>Población de 5 a 9 años</td>
+<td>Personas de 5 a 9 años de edad.</td>
+<td>population_age_5_9</td>
+</tr>
+<tr>
+<td><code>P_5A9_F</code></td>
+<td>Población femenina de 5 a 9 años</td>
+<td>Mujeres de 5 a 9 años de edad.</td>
+<td>population_female_age_5_9</td>
+</tr>
+<tr>
+<td><code>P_5A9_M</code></td>
+<td>Población masculina de 5 a 9 años</td>
+<td>Hombres de 5 a 9 años de edad.</td>
+<td>population_male_age_5_9</td>
+</tr>
+<tr>
+<td><code>P_5YMAS</code></td>
+<td>Población de 5 años y más</td>
+<td>Personas de 5 a 130 años de edad.</td>
+<td>population_age_5_plus</td>
+</tr>
+<tr>
+<td><code>P_5YMAS_F</code></td>
+<td>Población femenina de 5 años y más</td>
+<td>Mujeres de 5 a 130 años de edad.</td>
+<td>population_female_age_5_plus</td>
+</tr>
+<tr>
+<td><code>P_5YMAS_M</code></td>
+<td>Población masculina de 5 años y más</td>
+<td>Hombres de 5 a 130 años de edad.</td>
+<td>population_male_age_5_plus</td>
+</tr>
+<tr>
+<td><code>P_60A64</code></td>
+<td>Población de 60 a 64 años</td>
+<td>Personas de 60 a 64 años de edad.</td>
+<td>population_age_60_64</td>
+</tr>
+<tr>
+<td><code>P_60A64_F</code></td>
+<td>Población femenina de 60 a 64 años</td>
+<td>Mujeres de 60 a 64 años de edad.</td>
+<td>population_female_age_60_64</td>
+</tr>
+<tr>
+<td><code>P_60A64_M</code></td>
+<td>Población masculina de 60 a 64 años</td>
+<td>Hombres de 60 a 64 años de edad.</td>
+<td>population_male_age_60_64</td>
+</tr>
+<tr>
+<td><code>P_60YMAS</code></td>
+<td>Población de 60 años y más</td>
+<td>Personas de 60 a 130 años de edad.</td>
+<td>population_age_60_plus</td>
+</tr>
+<tr>
+<td><code>P_60YMAS_F</code></td>
+<td>Población femenina de 60 años y más</td>
+<td>Mujeres de 60 a 130 años de edad.</td>
+<td>population_female_age_60_plus</td>
+</tr>
+<tr>
+<td><code>P_60YMAS_M</code></td>
+<td>Población masculina de 60 años y más</td>
+<td>Hombres de 60 a 130 años de edad.</td>
+<td>population_male_age_60_plus</td>
+</tr>
+<tr>
+<td><code>P_65A69</code></td>
+<td>Población de 65 a 69 años</td>
+<td>Personas de 65 a 69 años de edad.</td>
+<td>population_age_65_69</td>
+</tr>
+<tr>
+<td><code>P_65A69_F</code></td>
+<td>Población femenina de 65 a 69 años</td>
+<td>Mujeres de 65 a 69 años de edad.</td>
+<td>population_female_age_65_69</td>
+</tr>
+<tr>
+<td><code>P_65A69_M</code></td>
+<td>Población masculina de 65 a 69 años</td>
+<td>Hombres de 65 a 69 años de edad.</td>
+<td>population_male_age_65_69</td>
+</tr>
+<tr>
+<td><code>P_6A11</code></td>
+<td>Población de 6 a 11 años</td>
+<td>Personas de 6 a 11 años de edad.</td>
+<td>population_age_6_11</td>
+</tr>
+<tr>
+<td><code>P_6A11_F</code></td>
+<td>Población femenina de 6 a 11 años</td>
+<td>Mujeres de 6 a 11 años de edad.</td>
+<td>population_female_age_6_11</td>
+</tr>
+<tr>
+<td><code>P_6A11_M</code></td>
+<td>Población masculina de 6 a 11 años</td>
+<td>Hombres de 6 a 11 años de edad.</td>
+<td>population_male_age_6_11</td>
+</tr>
+<tr>
+<td><code>P_70A74</code></td>
+<td>Población de 70 a 74 años</td>
+<td>Personas de 70 a 74 años de edad.</td>
+<td>population_age_70_74</td>
+</tr>
+<tr>
+<td><code>P_70A74_F</code></td>
+<td>Población femenina de 70 a 74 años</td>
+<td>Mujeres de 70 a 74 años de edad.</td>
+<td>population_female_age_70_74</td>
+</tr>
+<tr>
+<td><code>P_70A74_M</code></td>
+<td>Población masculina de 70 a 74 años</td>
+<td>Hombres de 70 a 74 años de edad.</td>
+<td>population_male_age_70_74</td>
+</tr>
+<tr>
+<td><code>P_75A79</code></td>
+<td>Población de 75 a 79 años</td>
+<td>Personas de 75 a 79 años de edad.</td>
+<td>population_age_75_79</td>
+</tr>
+<tr>
+<td><code>P_75A79_F</code></td>
+<td>Población femenina de 75 a 79 años</td>
+<td>Mujeres de 75 a 79 años de edad.</td>
+<td>population_female_age_75_79</td>
+</tr>
+<tr>
+<td><code>P_75A79_M</code></td>
+<td>Población masculina de 75 a 79 años</td>
+<td>Hombres de 75 a 79 años de edad.</td>
+<td>population_male_age_75_79</td>
+</tr>
+<tr>
+<td><code>P_80A84</code></td>
+<td>Población de 80 a 84 años</td>
+<td>Personas de 80 a 84 años de edad.</td>
+<td>population_age_80_84</td>
+</tr>
+<tr>
+<td><code>P_80A84_F</code></td>
+<td>Población femenina de 80 a 84 años</td>
+<td>Mujeres de 80 a 84 años de edad.</td>
+<td>population_female_age_80_84</td>
+</tr>
+<tr>
+<td><code>P_80A84_M</code></td>
+<td>Población masculina de 80 a 84 años</td>
+<td>Hombres de 80 a 84 años de edad.</td>
+<td>population_male_age_80_84</td>
+</tr>
+<tr>
+<td><code>P_85YMAS</code></td>
+<td>Población de 85 años y más</td>
+<td>Personas de 85 a 130 años de edad.</td>
+<td>population_age_85_plus</td>
+</tr>
+<tr>
+<td><code>P_85YMAS_F</code></td>
+<td>Población femenina de 85 años y más</td>
+<td>Mujeres de 85 a 130 años de edad.</td>
+<td>population_female_age_85_plus</td>
+</tr>
+<tr>
+<td><code>P_85YMAS_M</code></td>
+<td>Población masculina de 85 años y más</td>
+<td>Hombres de 85 a 130 años de edad.</td>
+<td>population_male_age_85_plus</td>
+</tr>
+<tr>
+<td><code>P_8A14</code></td>
+<td>Población de 8 a 14 años</td>
+<td>Personas de 8 a 14 años de edad.</td>
+<td>population_age_8_14</td>
+</tr>
+<tr>
+<td><code>P_8A14_F</code></td>
+<td>Población femenina de 8 a 14 años</td>
+<td>Mujeres de 8 a 14 años de edad.</td>
+<td>population_female_age_8_14</td>
+</tr>
+<tr>
+<td><code>P_8A14_M</code></td>
+<td>Población masculina de 8 a 14 años</td>
+<td>Hombres de 8 a 14 años de edad.</td>
+<td>population_male_age_8_14</td>
+</tr>
+<tr>
+<td><code>PAFIL_IPRIV</code></td>
+<td>Población afiliada a servicios de salud en una institución privada</td>
+<td>Total de personas que están afiliadas a servicios médicos en instituciones de salud privadas.</td>
+<td>source_iter_2020__PAFIL_IPRIV</td>
+</tr>
+<tr>
+<td><code>PAFIL_OTRAI</code></td>
+<td>Población afiliada a servicios de salud en otra institución</td>
+<td>Total de personas que están afiliadas a servicios médicos en cualquier otra institución de salud pública o privada.</td>
+<td>source_iter_2020__PAFIL_OTRAI</td>
+</tr>
+<tr>
+<td><code>PAFIL_PDOM</code></td>
+<td>Población afiliada a servicios de salud en PEMEX, Defensa o Marina</td>
+<td>Total de personas que están afiliadas a servicios médicos en Petróleos Mexicanos (PEMEX), la Secretaría de la Defensa Nacional (SEDENA) o la Secretaría de Marina Armada de México (SEMAR).</td>
+<td>source_iter_2020__PAFIL_PDOM</td>
+</tr>
+<tr>
+<td><code>PCATOLICA</code></td>
+<td>Población con religión católica</td>
+<td>Personas que tienen como creencia o preferencia espiritual la religión católica</td>
+<td>source_iter_2020__PCATOLICA</td>
+</tr>
+<tr>
+<td><code>PCDISC_AUD</code></td>
+<td>Población con discapacidad para oír, aun usando aparato auditivo</td>
+<td>Personas que tienen mucha dificultad o no pueden oír, aun usando aparato auditivo.</td>
+<td>source_iter_2020__PCDISC_AUD</td>
+</tr>
+<tr>
+<td><code>PCDISC_LENG</code></td>
+<td>Población con discapacidad para hablar o comunicarse</td>
+<td>Personas que tienen mucha dificultad o no pueden hablar o comunicarse.</td>
+<td>source_iter_2020__PCDISC_LENG</td>
+</tr>
+<tr>
+<td><code>PCDISC_MEN</code></td>
+<td>Población con discapacidad para recordar o concentrarse</td>
+<td>Personas que tienen mucha dificultad o no pueden recordar o concentrarse.</td>
+<td>source_iter_2020__PCDISC_MEN</td>
+</tr>
+<tr>
+<td><code>PCDISC_MOT</code></td>
+<td>Población con discapacidad para caminar, subir o bajar</td>
+<td>Personas que tiene mucha dificultad o no pueden caminar, subir o bajar.</td>
+<td>source_iter_2020__PCDISC_MOT</td>
+</tr>
+<tr>
+<td><code>PCDISC_MOT2</code></td>
+<td>Población con discapacidad para vestirse, bañarse o comer</td>
+<td>Personas que tienen mucha dificultad o no pueden bañarse, vestirse o comer.</td>
+<td>source_iter_2020__PCDISC_MOT2</td>
+</tr>
+<tr>
+<td><code>PCDISC_VIS</code></td>
+<td>Población con discapacidad para ver, aun usando lentes</td>
+<td>Personas que tienen mucha dificultad o no pueden ver, aun cuando usen lentes.</td>
+<td>source_iter_2020__PCDISC_VIS</td>
+</tr>
+<tr>
+<td><code>PCLIM_CSB</code></td>
+<td>Población con limitación para caminar, subir o bajar</td>
+<td>Personas que tienen poca dificultad para caminar, subir o bajar.</td>
+<td>source_iter_2020__PCLIM_CSB</td>
+</tr>
+<tr>
+<td><code>PCLIM_HACO</code></td>
+<td>Población con limitación para hablar o comunicarse</td>
+<td>Personas que tienen poca dificultad para hablar o comunicarse.</td>
+<td>source_iter_2020__PCLIM_HACO</td>
+</tr>
+<tr>
+<td><code>PCLIM_MOT2</code></td>
+<td>Población con limitación para vestirse, bañarse o comer</td>
+<td>Personas que tienen poca dificultad para bañarse, vestirse o comer.</td>
+<td>source_iter_2020__PCLIM_MOT2</td>
+</tr>
+<tr>
+<td><code>PCLIM_OAUD</code></td>
+<td>Población con limitación para oír, aun usando aparato auditivo</td>
+<td>Personas que tienen poca dificultad para oír, aun usando aparato auditivo.</td>
+<td>source_iter_2020__PCLIM_OAUD</td>
+</tr>
+<tr>
+<td><code>PCLIM_PMEN</code></td>
+<td>Población con algún problema o condición mental</td>
+<td>Personas con algún problema o condición mental, como las relacionadas con el trastorno de la conciencia, retraso mental y las alteraciones de la conducta del individuo con otras personas en su entorno social. Incluye a la población que declaró realizar actividades cotidianas con mucha dificultad o no poder hacerlas o las hace con poca dificultad.</td>
+<td>source_iter_2020__PCLIM_PMEN</td>
+</tr>
+<tr>
+<td><code>PCLIM_RE_CO</code></td>
+<td>Población con limitación para recordar o concentrarse</td>
+<td>Personas que tienen poca dificultad para recordar o concentrarse.</td>
+<td>source_iter_2020__PCLIM_RE_CO</td>
+</tr>
+<tr>
+<td><code>PCLIM_VIS</code></td>
+<td>Población con limitación para ver, aun usando lentes</td>
+<td>Personas que tienen poca dificultad para ver, aun usando lentes.</td>
+<td>source_iter_2020__PCLIM_VIS</td>
+</tr>
+<tr>
+<td><code>PCON_DISC</code></td>
+<td>Población con discapacidad</td>
+<td>Personas que realizan con mucha dificultad o no pueden hacer al menos una de las siguientes actividades: ver, aun usando lentes; oír, aun usando aparato auditivo; caminar, subir o bajar; recordar o concentrarse; bañarse, vestirse o comer; hablar o comunicarse.</td>
+<td>source_iter_2020__PCON_DISC</td>
+</tr>
+<tr>
+<td><code>PCON_LIMI</code></td>
+<td>Población con limitación</td>
+<td>Personas que realizan con poca dificultad al menos una de las siguientes actividades: ver, aun usando lentes; oír, aun usando aparato auditivo; caminar, subir o bajar; recordar o concentrarse; bañarse, vestirse o comer; hablar o comunicarse.</td>
+<td>source_iter_2020__PCON_LIMI</td>
+</tr>
+<tr>
+<td><code>PDER_IMSS</code></td>
+<td>Población afiliada a servicios de salud en el IMSS</td>
+<td>Total de personas que están afiliadas a servicios médicos en el Instituto Mexicano del Seguro Social (IMSS).</td>
+<td>source_iter_2020__PDER_IMSS</td>
+</tr>
+<tr>
+<td><code>PDER_IMSSB</code></td>
+<td>Población afiliada a servicios de salud en el IMSS BIENESTAR</td>
+<td>Total de personas que están afiliadas a servicios médicos en el Instituto Mexicano del Seguro Social (IMSS) BIENESTAR</td>
+<td>source_iter_2020__PDER_IMSSB</td>
+</tr>
+<tr>
+<td><code>PDER_ISTE</code></td>
+<td>Población afiliada a servicios de salud en el ISSSTE</td>
+<td>Total de personas que están afiliadas a servicios médicos en el Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado.</td>
+<td>source_iter_2020__PDER_ISTE</td>
+</tr>
+<tr>
+<td><code>PDER_ISTEE</code></td>
+<td>Población afiliada a servicios de salud en el ISSSTE estatal</td>
+<td>Total de personas que están afiliadas a servicios médicos en los institutos de seguridad social de los estados (ISSSTE, ISSSEMyM, ISSSTEZAC, ISSSPEA o ISSSTESON).</td>
+<td>source_iter_2020__PDER_ISTEE</td>
+</tr>
+<tr>
+<td><code>PDER_SEGP</code></td>
+<td>Población afiliada a servicios de salud en el Instituto de Salud para el Bienestar</td>
+<td>Total de personas que están afiliadas a servicios médicos en la Secretaría de Salud, mediante en el Instituto de Salud para el Bienestar.</td>
+<td>source_iter_2020__PDER_SEGP</td>
+</tr>
+<tr>
+<td><code>PDER_SS</code></td>
+<td>Población afiliada a servicios de salud</td>
+<td>Total de personas que están afiliadas a servicios médicos en alguna institución de salud pública o privada como: el Instituto Mexicano del Seguro Social (IMSS), el Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado (ISSSTE e ISSSTE estatal), Petróleos Mexicanos (PEMEX), la Secretaría de la Defensa Nacional (SEDENA), la Secretaría de Marina Armada de México (SEMAR), el Instituto de Salud para el Bienestar (INSABI) o en otra.</td>
+<td>source_iter_2020__PDER_SS</td>
+</tr>
+<tr>
+<td><code>PDESOCUP</code></td>
+<td>Población de 12 años y más desocupada</td>
+<td>Personas de 12 a 130 años de edad que no tenían trabajo, pero buscaron trabajo en la semana de referencia.</td>
+<td>unemployed_population_age_12_plus</td>
+</tr>
+<tr>
+<td><code>PDESOCUP_F</code></td>
+<td>Población femenina de 12 años y más desocupada</td>
+<td>Mujeres de 12 a 130 años de edad que no tenían trabajo, pero buscaron trabajo en la semana de referencia.</td>
+<td>unemployed_population_female_age_12_plus</td>
+</tr>
+<tr>
+<td><code>PDESOCUP_M</code></td>
+<td>Población masculina de 12 años y más desocupada</td>
+<td>Hombres de 12 a 130 años de edad que no tenían trabajo, pero buscaron trabajo en la semana de referencia.</td>
+<td>unemployed_population_male_age_12_plus</td>
+</tr>
+<tr>
+<td><code>PE_INAC</code></td>
+<td>Población de 12 años y más no económicamente activa</td>
+<td>Personas de 12 a 130 años de edad pensionadas o jubiladas; estudiantes; dedicadas a los quehaceres del hogar; están incapacitadas permanentemente para trabajar; o no trabajan.</td>
+<td>not_in_labor_force_age_12_plus</td>
+</tr>
+<tr>
+<td><code>PE_INAC_F</code></td>
+<td>Población femenina de 12 años y más no económicamente activa</td>
+<td>Mujeres de 12 a 130 años de edad pensionadas o jubiladas; estudiantes; dedicadas a los quehaceres del hogar; están incapacitadas permanentemente para trabajar; o no trabajan.</td>
+<td>not_in_labor_force_female_age_12_plus</td>
+</tr>
+<tr>
+<td><code>PE_INAC_M</code></td>
+<td>Población masculina de 12 años y más no económicamente activa</td>
+<td>Hombres de 12 a 130 años de edad pensionados o jubilados; estudiantes; dedicados a los quehaceres del hogar; están incapacitados permanentemente para trabajar; o no trabajan.</td>
+<td>not_in_labor_force_male_age_12_plus</td>
+</tr>
+<tr>
+<td><code>PEA</code></td>
+<td>Población de 12 años y más económicamente activa</td>
+<td>Personas de 12 a 130 años de edad que trabajaron, tenían trabajo pero no trabajaron o buscaron trabajo en la semana de referencia.</td>
+<td>labor_force_age_12_plus</td>
+</tr>
+<tr>
+<td><code>PEA_F</code></td>
+<td>Población femenina de 12 años y más económicamente activa</td>
+<td>Mujeres de 12 a 130 años de edad que trabajaron, tenían trabajo pero no trabajaron o buscaron trabajo en la semana de referencia.</td>
+<td>labor_force_female_age_12_plus</td>
+</tr>
+<tr>
+<td><code>PEA_M</code></td>
+<td>Población masculina de 12 años y más económicamente activa</td>
+<td>Hombres de 12 a 130 años de edad que trabajaron, tenían trabajo pero no trabajaron o buscaron trabajo en la semana de referencia.</td>
+<td>labor_force_male_age_12_plus</td>
+</tr>
+<tr>
+<td><code>PHOG_IND</code></td>
+<td>Población en hogares censales indígenas</td>
+<td>Total de personas que forman hogares censales donde la persona de referencia del hogar o su cónyuge o alguno de los ascendientes de estos, declararon hablar lengua indígena.</td>
+<td>source_iter_2020__PHOG_IND</td>
+</tr>
+<tr>
+<td><code>PHOGJEF_F</code></td>
+<td>Población en hogares censales con persona de referencia mujer</td>
+<td>Personas en hogares censales donde la persona de referencia es mujer. Se considera un hogar en cada vivienda particular. Incluye casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea; local no construido para habitación; vivienda móvil; refugio y no especificado de vivienda particular.</td>
+<td>source_iter_2020__PHOGJEF_F</td>
+</tr>
+<tr>
+<td><code>PHOGJEF_M</code></td>
+<td>Población en hogares censales con persona de referencia hombre</td>
+<td>Personas en hogares censales donde la persona de referencia es hombre. Se considera un hogar en cada vivienda particular. Incluye casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea; local no construido para habitación; vivienda móvil; refugio y no especificado de vivienda particular.</td>
+<td>source_iter_2020__PHOGJEF_M</td>
+</tr>
+<tr>
+<td><code>PNACENT</code></td>
+<td>Población nacida en la entidad</td>
+<td>Personas nacidas en la misma entidad federativa.</td>
+<td>born_in_current_state</td>
+</tr>
+<tr>
+<td><code>PNACENT_F</code></td>
+<td>Población femenina nacida en la entidad</td>
+<td>Mujeres nacidas en la misma entidad federativa.</td>
+<td>source_iter_2020__PNACENT_F</td>
+</tr>
+<tr>
+<td><code>PNACENT_M</code></td>
+<td>Población masculina nacida en la entidad</td>
+<td>Hombres nacidos en la misma entidad federativa.</td>
+<td>source_iter_2020__PNACENT_M</td>
+</tr>
+<tr>
+<td><code>PNACOE</code></td>
+<td>Población nacida en otra entidad</td>
+<td>Personas nacidas en otra entidad federativa.</td>
+<td>born_in_other_mexican_state</td>
+</tr>
+<tr>
+<td><code>PNACOE_F</code></td>
+<td>Población femenina nacida en otra entidad</td>
+<td>Mujeres nacidas en otra entidad federativa.</td>
+<td>source_iter_2020__PNACOE_F</td>
+</tr>
+<tr>
+<td><code>PNACOE_M</code></td>
+<td>Población masculina nacida en otra entidad</td>
+<td>Hombres nacidos en otra entidad federativa.</td>
+<td>source_iter_2020__PNACOE_M</td>
+</tr>
+<tr>
+<td><code>POB0_14</code></td>
+<td>Población de 0 a 14 años</td>
+<td>Personas de 0 a 14 años de edad.</td>
+<td>population_age_0_14</td>
+</tr>
+<tr>
+<td><code>POB15_64</code></td>
+<td>Población de 15 a 64 años</td>
+<td>Personas de 15 a 64 años de edad.</td>
+<td>population_age_15_64</td>
+</tr>
+<tr>
+<td><code>POB65_MAS</code></td>
+<td>Población de 65 años y más</td>
+<td>Personas de 65 a 130 años de edad.</td>
+<td>population_age_65_plus</td>
+</tr>
+<tr>
+<td><code>POB_AFRO</code></td>
+<td>Población que se considera afromexicana o afrodescendiente</td>
+<td>Personas que se consideran afromexicanos o afrodescendientes.</td>
+<td>source_iter_2020__POB_AFRO</td>
+</tr>
+<tr>
+<td><code>POB_AFRO_F</code></td>
+<td>Población femenina que se considera afromexicana o afrodescendiente</td>
+<td>Mujeres que se consideran afromexicanas o afrodescendientes.</td>
+<td>source_iter_2020__POB_AFRO_F</td>
+</tr>
+<tr>
+<td><code>POB_AFRO_M</code></td>
+<td>Población masculina que se considera afromexicana o afrodescendiente</td>
+<td>Hombres que se consideran afromexicanos o afrodescendientes.</td>
+<td>source_iter_2020__POB_AFRO_M</td>
+</tr>
+<tr>
+<td><code>POBFEM</code></td>
+<td>Población femenina</td>
+<td>Total de mujeres que residen habitualmente en el país, la entidad federativa, el municipio o la demarcación territorial y la localidad. Incluye la estimación del número de mujeres en viviendas particulares sin información de ocupantes. Incluye a la población que no especificó su edad.</td>
+<td>population_female</td>
+</tr>
+<tr>
+<td><code>POBHOG</code></td>
+<td>Población en hogares censales</td>
+<td>Personas en hogares censales. Se considera un hogar en cada vivienda particular. Incluye casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea; local no construido para habitación; vivienda móvil; refugio y no especificado de vivienda particular.</td>
+<td>source_iter_2020__POBHOG</td>
+</tr>
+<tr>
+<td><code>POBMAS</code></td>
+<td>Población masculina</td>
+<td>Total de hombres que residen habitualmente en el país, la entidad federativa, el municipio o la demarcación territorial y la localidad. Incluye la estimación del número de hombres en viviendas particulares sin información de ocupantes. Incluye a la población que no especificó su edad.</td>
+<td>population_male</td>
+</tr>
+<tr>
+<td><code>POBTOT</code></td>
+<td>Población total</td>
+<td>Total de personas que residen habitualmente en el país, la entidad federativa, el municipio o la demarcación territorial y la localidad. Incluye la estimación del número de personas en viviendas particulares sin información de ocupantes. Incluye a la población que no especificó su edad.</td>
+<td>population_total</td>
+</tr>
+<tr>
+<td><code>POCUPADA</code></td>
+<td>Población de 12 años y más ocupada</td>
+<td>Personas de 12 a 130 años de edad que trabajaron o que no trabajaron, pero sí tenían trabajo en la semana de referencia.</td>
+<td>employed_population_age_12_plus</td>
+</tr>
+<tr>
+<td><code>POCUPADA_F</code></td>
+<td>Población femenina de 12 años y más ocupada</td>
+<td>Mujeres de 12 a 130 años de edad que trabajaron o que no trabajaron, pero sí tenían trabajo en la semana de referencia.</td>
+<td>employed_population_female_age_12_plus</td>
+</tr>
+<tr>
+<td><code>POCUPADA_M</code></td>
+<td>Población masculina de 12 años y más ocupada</td>
+<td>Hombres de 12 a 130 años de edad que trabajaron o que no trabajaron, pero sí tenían trabajo en la semana de referencia.</td>
+<td>employed_population_male_age_12_plus</td>
+</tr>
+<tr>
+<td><code>POTRAS_REL</code></td>
+<td>Población con otras religiones diferentes a las anteriores</td>
+<td>Personas con otras creencias o preferencias espirituales diferentes a las anteriores.</td>
+<td>source_iter_2020__POTRAS_REL</td>
+</tr>
+<tr>
+<td><code>PRES2015</code></td>
+<td>Población de 5 años y más residente en la entidad en marzo de 2015</td>
+<td>Personas de 5 a 130 años de edad que entre 2015 y 2020 residían en la misma entidad federativa.</td>
+<td>same_state_at_migration_reference_age_5_plus</td>
+</tr>
+<tr>
+<td><code>PRES2015_F</code></td>
+<td>Población femenina de 5 años y más residente en la entidad en marzo de 2015</td>
+<td>Mujeres de 5 a 130 años de edad que entre 2015 y 2020 residían en la misma entidad federativa.</td>
+<td>source_iter_2020__PRES2015_F</td>
+</tr>
+<tr>
+<td><code>PRES2015_M</code></td>
+<td>Población masculina de 5 años y más residente en la entidad en marzo de 2015</td>
+<td>Hombres de 5 a 130 años de edad que entre 2015 y 2020 residían en la misma entidad federativa.</td>
+<td>source_iter_2020__PRES2015_M</td>
+</tr>
+<tr>
+<td><code>PRESOE15</code></td>
+<td>Población de 5 años y más residente en otra entidad en marzo de 2015</td>
+<td>Personas de 5 a 130 años de edad que en el 2015 residían en otra entidad federativa.</td>
+<td>other_mexican_state_at_migration_reference_age_5_plus</td>
+</tr>
+<tr>
+<td><code>PRESOE15_F</code></td>
+<td>Población femenina de 5 años y más residente en otra entidad en marzo de 2015</td>
+<td>Mujeres de 5 a 130 años de edad que en 2015 residían en otra entidad federativa.</td>
+<td>source_iter_2020__PRESOE15_F</td>
+</tr>
+<tr>
+<td><code>PRESOE15_M</code></td>
+<td>Población masculina de 5 años y más residente en otra entidad en marzo de 2015</td>
+<td>Hombres de 5 a 130 años de edad que en 2015 residían en otra entidad federativa.</td>
+<td>source_iter_2020__PRESOE15_M</td>
+</tr>
+<tr>
+<td><code>PRO_CRIEVA</code></td>
+<td>Población con grupo religioso protestante/cristiano evangélico</td>
+<td>Incluye a las denominaciones religiosas del grupo protestante/cristiano evangélico: protestante, pentecostal, iglesia del Dios vivo, columna y apoyo de la verdad, la luz del mundo, cristiana, evangélica, iglesia de Jesucristo de los santos de los últimos días (mormón) entre otras.</td>
+<td>source_iter_2020__PRO_CRIEVA</td>
+</tr>
+<tr>
+<td><code>PRO_OCUP_C</code></td>
+<td>Promedio de ocupantes por cuarto en viviendas particulares habitadas</td>
+<td>Resultado de dividir el número de personas que residen en viviendas particulares habitadas entre el número de cuartos de esas viviendas. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__PRO_OCUP_C</td>
+</tr>
+<tr>
+<td><code>PROM_HNV</code></td>
+<td>Promedio de hijas e hijos nacidos vivos</td>
+<td>Resultado de dividir el total de hijas e hijos nacidos vivos de las mujeres de 12 a 130 años de edad, entre el total de mujeres del mismo grupo de edad. Excluye a las mujeres que no especificaron el número de hijas e hijos nacidos vivos y a las que sí han tenido, pero no especificaron el total de ellos.</td>
+<td>source_iter_2020__PROM_HNV</td>
+</tr>
+<tr>
+<td><code>PROM_OCUP</code></td>
+<td>Promedio de ocupantes en viviendas particulares habitadas</td>
+<td>Resultado de dividir el número de personas que residen en viviendas particulares habitadas, entre el número de esas viviendas.</td>
+<td>source_iter_2020__PROM_OCUP</td>
+</tr>
+<tr>
+<td><code>PSIN_RELIG</code></td>
+<td>Población sin religión o sin adscripción religiosa</td>
+<td>Personas que declararon no tener religión o no estar adscritas en alguna.</td>
+<td>source_iter_2020__PSIN_RELIG</td>
+</tr>
+<tr>
+<td><code>PSIND_LIM</code></td>
+<td>Población sin discapacidad, limitación, problema o condición mental</td>
+<td>Personas que no tienen dificultad para realizar alguna actividad cotidiana como: ver, aun usando lentes; oír aun usando aparato auditivo; caminar, subir o bajar; recordar o concentrarse; bañarse, vestirse o comer; hablar o comunicarse, ni tampoco tiene algún problema o condición mental.</td>
+<td>source_iter_2020__PSIND_LIM</td>
+</tr>
+<tr>
+<td><code>PSINDER</code></td>
+<td>Población sin afiliación a servicios de salud</td>
+<td>Total de personas que no están afiliadas a servicios médicos en ninguna institución pública o privada</td>
+<td>source_iter_2020__PSINDER</td>
+</tr>
+<tr>
+<td><code>REL_H_M</code></td>
+<td>Relación hombres-mujeres</td>
+<td>Resultado de dividir el total de hombres entre el total de mujeres y multiplicarlo por cien. Indica el número de hombres por cada 100 mujeres.</td>
+<td>source_iter_2020__REL_H_M</td>
+</tr>
+<tr>
+<td><code>TAMLOC</code></td>
+<td>Tamaño de localidad</td>
+<td>Total de personas que residen habitualmente en la localidad, y se clasifica el tamaño con base en el número de la población de la localidad.</td>
+<td>source_iter_2020__TAMLOC</td>
+</tr>
+<tr>
+<td><code>TOTHOG</code></td>
+<td>Total de hogares censales</td>
+<td>Hogares en viviendas particulares habitadas. Se considera un hogar en cada vivienda particular. Incluye casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio; local no construido para habitación; vivienda móvil; refugio y no especificado de vivienda particular.</td>
+<td>source_iter_2020__TOTHOG</td>
+</tr>
+<tr>
+<td><code>TVIVHAB</code></td>
+<td>Total de viviendas habitadas</td>
+<td>Viviendas particulares y colectivas habitadas. Incluye a las viviendas sin información de ocupantes</td>
+<td>occupied_dwellings</td>
+</tr>
+<tr>
+<td><code>TVIVPAR</code></td>
+<td>Total de viviendas particulares</td>
+<td>Viviendas particulares habitadas, deshabitadas y de uso temporal. Excluye a las viviendas sin información de ocupantes.</td>
+<td>source_iter_2020__TVIVPAR</td>
+</tr>
+<tr>
+<td><code>TVIVPARHAB</code></td>
+<td>Total de viviendas particulares habitadas</td>
+<td>Viviendas particulares habitadas de cualquier clase: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio; local no construido para habitación, vivienda móvil; refugio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__TVIVPARHAB</td>
+</tr>
+<tr>
+<td><code>VIVPAR_DES</code></td>
+<td>Viviendas particulares deshabitadas</td>
+<td>Viviendas particulares deshabitadas.</td>
+<td>source_iter_2020__VIVPAR_DES</td>
+</tr>
+<tr>
+<td><code>VIVPAR_HAB</code></td>
+<td>Viviendas particulares habitadas</td>
+<td>Viviendas particulares habitadas de cualquier clase: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio; local no construido para habitación, vivienda móvil; refugio y no especificado de vivienda particular. Excluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VIVPAR_HAB</td>
+</tr>
+<tr>
+<td><code>VIVPAR_UT</code></td>
+<td>Viviendas particulares de uso temporal</td>
+<td>Viviendas particulares de uso temporal.</td>
+<td>source_iter_2020__VIVPAR_UT</td>
+</tr>
+<tr>
+<td><code>VIVPARH_CV</code></td>
+<td>Total de viviendas particulares habitadas con características</td>
+<td>Viviendas particulares habitadas a las que se les captan sus características, incluye casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VIVPARH_CV</td>
+</tr>
+<tr>
+<td><code>VIVTOT</code></td>
+<td>Total de viviendas</td>
+<td>Viviendas particulares habitadas, deshabitadas, de uso temporal y colectivas. Incluye a las viviendas sin información de ocupantes.</td>
+<td>dwellings_total</td>
+</tr>
+<tr>
+<td><code>VPH_1CUART</code></td>
+<td>Viviendas particulares habitadas con sólo un cuarto</td>
+<td>Viviendas particulares habitadas que tienen sólo un cuarto. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_1CUART</td>
+</tr>
+<tr>
+<td><code>VPH_1DOR</code></td>
+<td>Viviendas particulares habitadas con un dormitorio</td>
+<td>Viviendas particulares habitadas con un dormitorio. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_one_bedroom</td>
+</tr>
+<tr>
+<td><code>VPH_2CUART</code></td>
+<td>Viviendas particulares habitadas con dos cuartos</td>
+<td>Viviendas particulares habitadas que tienen dos cuartos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_2CUART</td>
+</tr>
+<tr>
+<td><code>VPH_2YMASD</code></td>
+<td>Viviendas particulares habitadas con dos dormitorios y más</td>
+<td>Viviendas particulares habitadas que usan para dormir entre 2 y 25 cuartos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_two_or_more_bedrooms</td>
+</tr>
+<tr>
+<td><code>VPH_3YMASC</code></td>
+<td>Viviendas particulares habitadas con 3 cuartos y más</td>
+<td>Viviendas particulares habitadas que tienen entre 3 y 25 cuartos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_3YMASC</td>
+</tr>
+<tr>
+<td><code>VPH_AEASP</code></td>
+<td>Viviendas particulares habitadas que disponen de agua entubada y se abastecen del servicio público de agua</td>
+<td>Viviendas particulares habitadas que tienen agua entubada y se abastecen del servicio público de agua. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_AEASP</td>
+</tr>
+<tr>
+<td><code>VPH_AGUADV</code></td>
+<td>Viviendas particulares habitadas que disponen de agua entubada en el ámbito de la vivienda</td>
+<td>Viviendas particulares habitadas que tienen disponibilidad de agua entubada dentro de la vivienda o sólo en el patio o terreno. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_AGUADV</td>
+</tr>
+<tr>
+<td><code>VPH_AGUAFV</code></td>
+<td>Viviendas particulares habitadas que no disponen de agua entubada en el ámbito de la vivienda</td>
+<td>Viviendas particulares habitadas que no tienen disponibilidad de agua entubada. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_AGUAFV</td>
+</tr>
+<tr>
+<td><code>VPH_AUTOM</code></td>
+<td>Viviendas particulares habitadas que disponen de automóvil o camioneta</td>
+<td>Viviendas particulares habitadas que tienen automóvil o camioneta. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_car_or_pickup</td>
+</tr>
+<tr>
+<td><code>VPH_BICI</code></td>
+<td>Viviendas particulares habitadas que disponen de bicicleta como medio de transporte</td>
+<td>Viviendas particulares habitadas que tienen bicicleta que se utilice como medio de transporte. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_BICI</td>
+</tr>
+<tr>
+<td><code>VPH_C_ELEC</code></td>
+<td>Viviendas particulares habitadas que disponen de energía eléctrica</td>
+<td>Viviendas particulares habitadas que tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_electricity</td>
+</tr>
+<tr>
+<td><code>VPH_C_SERV</code></td>
+<td>Viviendas particulares habitadas que disponen de energía eléctrica, agua entubada de la red pública y drenaje</td>
+<td>Viviendas particulares habitadas que tienen energía eléctrica, agua entubada dentro de la vivienda o sólo en el patio o terreno y drenaje conectado a la red pública; una fosa séptica o tanque séptico (biodigestor); una tubería que va a dar a una barranca o grieta, río, lago o mar. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_C_SERV</td>
+</tr>
+<tr>
+<td><code>VPH_CEL</code></td>
+<td>Viviendas particulares habitadas que disponen de teléfono celular</td>
+<td>Viviendas particulares habitadas que tienen teléfono celular. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_cell_phone</td>
+</tr>
+<tr>
+<td><code>VPH_CISTER</code></td>
+<td>Viviendas particulares habitadas que disponen de cisterna o aljibe</td>
+<td>Viviendas particulares habitadas que tienen cisterna o aljibe. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_CISTER</td>
+</tr>
+<tr>
+<td><code>VPH_CVJ</code></td>
+<td>Viviendas particulares habitadas que disponen de consola de videojuegos</td>
+<td>Viviendas particulares habitadas que tienen consola de videojuegos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_CVJ</td>
+</tr>
+<tr>
+<td><code>VPH_DRENAJ</code></td>
+<td>Viviendas particulares habitadas que disponen de drenaje</td>
+<td>Viviendas particulares habitadas que tienen drenaje conectado a la red pública; una fosa séptica o tanque séptico (biodigestor); una tubería que va a dar a una barranca o grieta, río, lago o mar. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_drainage</td>
+</tr>
+<tr>
+<td><code>VPH_DSADMA</code></td>
+<td>Viviendas particulares que disponen de drenaje y sanitario con admisión de agua</td>
+<td>Viviendas particulares habitadas que tienen drenaje conectado a la red pública; una fosa séptica o tanque séptico (biodigestor); una tubería que va a dar a una barranca o grieta, río, lago o mar; taza de baño (excusado o sanitario); letrina (pozo u hoyo) con admisión de agua. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_DSADMA</td>
+</tr>
+<tr>
+<td><code>VPH_EXCSA</code></td>
+<td>Viviendas particulares habitadas que disponen de excusado o sanitario</td>
+<td>Viviendas particulares habitadas que tienen taza de baño (excusado o sanitario). Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_EXCSA</td>
+</tr>
+<tr>
+<td><code>VPH_HMICRO</code></td>
+<td>Viviendas particulares habitadas que disponen de horno de microondas</td>
+<td>Viviendas particulares habitadas que tienen horno de microondas. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_HMICRO</td>
+</tr>
+<tr>
+<td><code>VPH_INTER</code></td>
+<td>Viviendas particulares habitadas que disponen de Internet</td>
+<td>Viviendas particulares habitadas que tienen Internet. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_internet</td>
+</tr>
+<tr>
+<td><code>VPH_LAVAD</code></td>
+<td>Viviendas particulares habitadas que disponen de lavadora</td>
+<td>Viviendas particulares habitadas que tienen lavadora. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_washing_machine</td>
+</tr>
+<tr>
+<td><code>VPH_LETR</code></td>
+<td>Viviendas particulares habitadas que disponen de letrina (pozo u hoyo)</td>
+<td>Viviendas particulares habitadas que tienen letrina (pozo u hoyo). Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_LETR</td>
+</tr>
+<tr>
+<td><code>VPH_MOTO</code></td>
+<td>Viviendas particulares habitadas que disponen de motocicleta o motoneta</td>
+<td>Viviendas particulares habitadas que tienen motocicleta o motoneta. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_MOTO</td>
+</tr>
+<tr>
+<td><code>VPH_NDACMM</code></td>
+<td>Viviendas particulares habitadas que no disponen de automóvil o camioneta, ni de motocicleta o motoneta</td>
+<td>Viviendas particulares habitadas que no tienen automóvil o camioneta ni motocicleta o motoneta. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_NDACMM</td>
+</tr>
+<tr>
+<td><code>VPH_NDEAED</code></td>
+<td>Viviendas particulares habitadas que no disponen de energía eléctrica, agua entubada, ni drenaje</td>
+<td>Viviendas particulares habitadas que no tienen energía eléctrica, agua entubada ni drenaje. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_NDEAED</td>
+</tr>
+<tr>
+<td><code>VPH_NODREN</code></td>
+<td>Viviendas particulares habitadas que no disponen de drenaje</td>
+<td>Viviendas particulares habitadas que no tienen drenaje. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_without_drainage</td>
+</tr>
+<tr>
+<td><code>VPH_PC</code></td>
+<td>Viviendas particulares habitadas que disponen de computadora, laptop o tablet</td>
+<td>Viviendas particulares habitadas que tienen computadora, laptop o tablet. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_PC</td>
+</tr>
+<tr>
+<td><code>VPH_PISODT</code></td>
+<td>Viviendas particulares habitadas con piso de material diferente de tierra</td>
+<td>Viviendas particulares habitadas con piso de cemento o firme, madera, mosaico u otro material. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_non_dirt_floor</td>
+</tr>
+<tr>
+<td><code>VPH_PISOTI</code></td>
+<td>Viviendas particulares habitadas con piso de tierra</td>
+<td>Viviendas particulares habitadas con piso de tierra. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_dirt_floor</td>
+</tr>
+<tr>
+<td><code>VPH_RADIO</code></td>
+<td>Viviendas particulares habitadas que disponen de radio</td>
+<td>Viviendas particulares habitadas que tienen algún aparato o dispositivo para oír radio. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_RADIO</td>
+</tr>
+<tr>
+<td><code>VPH_REFRI</code></td>
+<td>Viviendas particulares habitadas que disponen de refrigerador</td>
+<td>Viviendas particulares habitadas que tienen refrigerador. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_refrigerator</td>
+</tr>
+<tr>
+<td><code>VPH_S_ELEC</code></td>
+<td>Viviendas particulares habitadas que no disponen de energía eléctrica</td>
+<td>Viviendas particulares habitadas que no tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_without_electricity</td>
+</tr>
+<tr>
+<td><code>VPH_SINCINT</code></td>
+<td>Viviendas particulares habitadas sin computadora ni Internet</td>
+<td>Viviendas particulares habitadas que no cuentan con computadora, laptop o tablet ni Internet. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_SINCINT</td>
+</tr>
+<tr>
+<td><code>VPH_SINLTC</code></td>
+<td>Viviendas particulares habitadas sin línea telefónica fija ni teléfono celular</td>
+<td>Viviendas particulares habitadas que no cuentan con línea telefónica fija, ni teléfono celular. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_SINLTC</td>
+</tr>
+<tr>
+<td><code>VPH_SINRTV</code></td>
+<td>Viviendas particulares habitadas sin radio ni televisor</td>
+<td>Viviendas particulares habitadas que no cuentan con algún aparato o dispositivo para oír radio ni televisor. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_SINRTV</td>
+</tr>
+<tr>
+<td><code>VPH_SINTIC</code></td>
+<td>Viviendas particulares habitadas sin tecnologías de la información y de la comunicación (TIC)</td>
+<td>Viviendas particulares habitadas que no cuentan con algún aparato o dispositivo para oír radio; televisor; computadora, laptop o tablet; línea telefónica fija; teléfono celular; Internet; servicio de televisión de paga (cable o satelital); servicio de películas, música o videos de paga por Internet ni consola de videojuegos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_SINTIC</td>
+</tr>
+<tr>
+<td><code>VPH_SNBIEN</code></td>
+<td>Viviendas particulares habitadas sin ningún bien</td>
+<td>Viviendas particulares habitadas donde no cuentan con refrigerador; lavadora; horno de microondas automóvil o camioneta; motocicleta o motoneta; bicicleta que se utilice como medio de transporte; algún aparato o dispositivo para oír radio; televisor; computadora, laptop o tablet; Internet; línea telefónica fija; teléfono celular; servicio de televisión de paga (cable o satelital); servicio de películas, música o videos de paga por Internet ni consola de videojuegos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_SNBIEN</td>
+</tr>
+<tr>
+<td><code>VPH_SPMVPI</code></td>
+<td>Viviendas particulares habitadas que disponen de servicio de películas, música o videos de paga por Internet</td>
+<td>Viviendas particulares habitadas que tienen servicio de películas, música o videos de paga por Internet. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_SPMVPI</td>
+</tr>
+<tr>
+<td><code>VPH_STVP</code></td>
+<td>Viviendas particulares habitadas que disponen de servicio de televisión de paga</td>
+<td>Viviendas particulares habitadas que tienen servicio de televisión de paga (cable o satelital). Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_STVP</td>
+</tr>
+<tr>
+<td><code>VPH_TELEF</code></td>
+<td>Viviendas particulares habitadas que disponen de línea telefónica fija</td>
+<td>Viviendas particulares habitadas que tienen línea telefónica fija. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_landline</td>
+</tr>
+<tr>
+<td><code>VPH_TINACO</code></td>
+<td>Viviendas particulares habitadas que disponen de tinaco</td>
+<td>Viviendas particulares habitadas que tienen tinaco. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>source_iter_2020__VPH_TINACO</td>
+</tr>
+<tr>
+<td><code>VPH_TV</code></td>
+<td>Viviendas particulares habitadas que disponen de televisor</td>
+<td>Viviendas particulares habitadas que tienen televisor. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes.</td>
+<td>occupied_private_dwellings_with_tv</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "navigation.footer", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../assets/navigation.js"></script>
+      
+    
+  </body>
+</html>
