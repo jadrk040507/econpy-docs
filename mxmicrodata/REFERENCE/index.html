@@ -321,6 +321,21 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../../international/">
+          Browse international data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Indicators and panels</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
         <a class="docs-nav__link" href="../../wdipy/">
           World Development Indicators
         </a>
@@ -339,6 +354,28 @@
       <li>
         <a class="docs-nav__link" href="../../oecdpy/">
           OECD Data Explorer
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../international/pwt-variables/">
+          PWT variable dictionary
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../international/microdata/">
+          Survey microdata
         </a>
       </li>
     
@@ -759,6 +796,9 @@ for supported editions and provider archives.</p>
   identifiers as text when reopening extracts. Invalid selections generally
   raise <code>ValueError</code>; unreadable sources or inconsistent data can raise
   <code>mxmicrodata.DataError</code>.</li>
+<li><a href="../DICTIONARY/#short-harmonized-names"><code>short_names(frame)</code></a> returns a
+  harmonized table with concise aliases for selected columns. It works
+  after reading; pass the default names to reader selectors.</li>
 </ul>
 <h2 id="surveys-mxmicrodata">Surveys: <code>mxmicrodata</code><a class="headerlink" href="#surveys-mxmicrodata" title="Permanent link">&para;</a></h2>
 <table>

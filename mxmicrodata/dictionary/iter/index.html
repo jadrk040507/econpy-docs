@@ -307,6 +307,21 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../../../international/">
+          Browse international data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Indicators and panels</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
         <a class="docs-nav__link" href="../../../wdipy/">
           World Development Indicators
         </a>
@@ -325,6 +340,28 @@
       <li>
         <a class="docs-nav__link" href="../../../oecdpy/">
           OECD Data Explorer
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/pwt-variables/">
+          PWT variable dictionary
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/microdata/">
+          Survey microdata
         </a>
       </li>
     
@@ -546,8 +583,8 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../CENSUS/">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open the edition list under a module to see which periods its ranges include. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the Python names and their source inputs. See the harmonized CSV for units and comparability notes by edition.</p>
-<p>Under <strong>Original variables</strong>, a <code>source_…</code> name in <strong>Python column</strong> means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. The harmonized CSV lists both <code>short_name</code> and the default <code>variable</code> used by the reader, plus units and comparability notes by edition.</p>
+<p>Under <strong>Original variables</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <h2 id="iter"><code>iter</code><a class="headerlink" href="#iter" title="Permanent link">&para;</a></h2>
 <details class="docs-edition-list">
 <summary>6 documented editions · 1990 to 2020</summary>
@@ -562,7 +599,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -6425,10 +6462,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -6451,30 +6488,6 @@
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>attending_school_female_age_15_17</code></td>
-<td><code>P15A17A_F</code></td>
-<td>Mujeres de 15 a 17 años de edad que van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>attending_school_female_age_18_24</code></td>
-<td><code>P18A24A_F</code></td>
-<td>Mujeres de 18 a 24 años de edad que van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>attending_school_male_age_15_17</code></td>
-<td><code>P15A17A_M</code></td>
-<td>Hombres de 15 a 17 años de edad que van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>attending_school_male_age_18_24</code></td>
-<td><code>P18A24A_M</code></td>
-<td>Hombres de 18 a 24 años de edad que van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
 <td><code>born_in_current_state</code></td>
 <td><code>PNACENT</code></td>
 <td>Población que reside y nació en la entidad. (2000)<br>Personas nacidas en la misma entidad federativa. (2010–2020)</td>
@@ -6487,205 +6500,157 @@
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>complete_lower_secondary_age_15_plus</code></td>
-<td><code>P15SEC_CO</code></td>
-<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>complete_lower_secondary_female_age_15_plus</code></td>
-<td><code>P15SEC_COF</code></td>
-<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>complete_lower_secondary_male_age_15_plus</code></td>
-<td><code>P15SEC_COM</code></td>
-<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>complete_primary_age_15_plus</code></td>
-<td><code>P15PRI_CO</code></td>
-<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>complete_primary_female_age_15_plus</code></td>
-<td><code>P15PRI_COF</code></td>
-<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>complete_primary_male_age_15_plus</code></td>
-<td><code>P15PRI_COM</code></td>
-<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
 <td><code>dwellings_total</code></td>
 <td><code>VIVTOT</code></td>
 <td>Viviendas particulares habitadas, deshabitadas, de uso temporal y colectivas. Incluye a las viviendas particulares sin información de sus ocupantes. (2010)<br>Viviendas particulares habitadas, deshabitadas, de uso temporal y colectivas. Incluye a las viviendas sin información de ocupantes. (2020)</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>employed_population_age_12_plus</code></td>
+<td><code>employed_age_12plus</code></td>
 <td><code>POB_OCUP</code> (1990)<br><code>POCUPADA</code> (2000, 2010–2020)</td>
 <td>Personas de 12 años y más que realizaron cualquier actividad económica en la semana de referencia, a cambio de un sueldo, salario, jornal u otro tipo de pago en dinero o especie. Incluye además, a las personas que tenían trabajo pero no trabajaron en la semana de referencia por alguna causa temporal (vacaciones, licencia, enfermedad, mal tiempo, huelga o estaban en espera de iniciar o continuar con las labores agrícolas). Incluye también a las personas que ayudaron en el predio, fábrica, tienda o taller de algún familiar sin recibir sueldo o salario de ninguna especie; y a los aprendices o ayudantes que trabajaron sin remuneración. (1990)<br>Población de 12 años y más que trabajó en la semana de referencia. Incluye la población que tenía trabajo, pero no trabajó en la semana de referencia. (2000)<br>Personas de 12 a 130 años de edad que trabajaron o que no trabajaron pero sí tenían trabajo en la semana de referencia. (2010)<br>Personas de 12 a 130 años de edad que trabajaron o que no trabajaron, pero sí tenían trabajo en la semana de referencia. (2020)</td>
 <td>1990, 2000, 2010–2020</td>
 </tr>
 <tr>
-<td><code>employed_population_female_age_12_plus</code></td>
+<td><code>employed_f_age_12plus</code></td>
 <td><code>POCUPADA_F</code></td>
 <td>Mujeres de 12 a 130 años de edad que trabajaron o que no trabajaron pero sí tenían trabajo en la semana de referencia. (2010)<br>Mujeres de 12 a 130 años de edad que trabajaron o que no trabajaron, pero sí tenían trabajo en la semana de referencia. (2020)</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>employed_population_male_age_12_plus</code></td>
+<td><code>employed_m_age_12plus</code></td>
 <td><code>POCUPADA_M</code></td>
 <td>Hombres de 12 a 130 años de edad que trabajaron o que no trabajaron pero sí tenían trabajo en la semana de referencia. (2010)<br>Hombres de 12 a 130 años de edad que trabajaron o que no trabajaron, pero sí tenían trabajo en la semana de referencia. (2020)</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>illiterate_population_age_15_plus</code></td>
+<td><code>illiterate_age_15plus</code></td>
 <td><code>ANALFBET</code> (1990)<br><code>P15ANALFA</code> (1995)<br><code>P15_ANALF</code> (2000)<br><code>P_15MAAN</code> (2005)<br><code>P15YM_AN</code> (2010–2020)</td>
 <td>Personas de 15 años y más que no saben leer y escribir un recado. (1990)<br>Población de 15 a 130 años de edad que no saben leer y escribir (1995)<br>Población de 15 años y más que no sabe leer y escribir. (2000)<br>Personas de 15 a 130 años de edad que no saben leer y escribir. (2005)<br>Personas de 15 a 130 años de edad que no saben leer ni escribir. (2010)<br>Personas de 15 a 130 años de edad que no saben leer y escribir un recado. (2020)</td>
 <td>All (6)</td>
 </tr>
 <tr>
-<td><code>illiterate_population_age_8_14</code></td>
+<td><code>illiterate_age_8_14</code></td>
 <td><code>P8A14AN</code></td>
 <td>Personas de 8 a 14 años de edad que no saben leer y escribir. (2010)<br>Personas de 8 a 14 años de edad que no saben leer y escribir un recado. (2020)</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>illiterate_population_female_age_15_plus</code></td>
+<td><code>illiterate_f_age_15plus</code></td>
 <td><code>P_F_15MAAN</code> (2005)<br><code>P15YM_AN_F</code> (2010–2020)</td>
 <td>Mujeres de 15 a 130 años de edad que no saben leer y escribir. (2005)<br>Mujeres de 15 a 130 años de edad que no saben leer ni escribir. (2010)<br>Mujeres de 15 a 130 años de edad que no saben leer y escribir un recado. (2020)</td>
 <td>2005–2020</td>
 </tr>
 <tr>
-<td><code>illiterate_population_female_age_8_14</code></td>
+<td><code>illiterate_f_age_8_14</code></td>
 <td><code>P8A14AN_F</code></td>
 <td>Mujeres de 8 a 14 años de edad que no saben leer y escribir. (2010)<br>Mujeres de 8 a 14 años de edad que no saben leer y escribir un recado. (2020)</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>illiterate_population_male_age_15_plus</code></td>
+<td><code>illiterate_m_age_15plus</code></td>
 <td><code>P_M_15MAAN</code> (2005)<br><code>P15YM_AN_M</code> (2010–2020)</td>
 <td>Hombres de 15 a 130 años de edad que no saben leer y escribir. (2005)<br>Hombres de 15 a 130 años de edad que no saben leer ni escribir. (2010)<br>Hombres de 15 a 130 años de edad que no saben leer y escribir un recado. (2020)</td>
 <td>2005–2020</td>
 </tr>
 <tr>
-<td><code>illiterate_population_male_age_8_14</code></td>
+<td><code>illiterate_m_age_8_14</code></td>
 <td><code>P8A14AN_M</code></td>
 <td>Hombres de 8 a 14 años de edad que no saben leer y escribir. (2010)<br>Hombres de 8 a 14 años de edad que no saben leer y escribir un recado. (2020)</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>incomplete_lower_secondary_age_15_plus</code></td>
-<td><code>P15SEC_IN</code></td>
-<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a las personas que no especificaron los grados aprobados en el nivel señalado.</td>
+<td><code>in_school_f_age_15_17</code></td>
+<td><code>P15A17A_F</code></td>
+<td>Mujeres de 15 a 17 años de edad que van a la escuela.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>incomplete_lower_secondary_female_age_15_plus</code></td>
-<td><code>P15SEC_INF</code></td>
-<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a las mujeres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td><code>in_school_f_age_18_24</code></td>
+<td><code>P18A24A_F</code></td>
+<td>Mujeres de 18 a 24 años de edad que van a la escuela.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>incomplete_lower_secondary_male_age_15_plus</code></td>
-<td><code>P15SEC_INM</code></td>
-<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a los hombres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td><code>in_school_m_age_15_17</code></td>
+<td><code>P15A17A_M</code></td>
+<td>Hombres de 15 a 17 años de edad que van a la escuela.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>incomplete_primary_age_15_plus</code></td>
-<td><code>P15PRI_IN</code></td>
-<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a las personas que no especificaron los grados aprobados en el nivel señalado.</td>
+<td><code>in_school_m_age_18_24</code></td>
+<td><code>P18A24A_M</code></td>
+<td>Hombres de 18 a 24 años de edad que van a la escuela.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>incomplete_primary_female_age_15_plus</code></td>
-<td><code>P15PRI_INF</code></td>
-<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a las mujeres que no especificaron los grados aprobados en el nivel señalado.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>incomplete_primary_male_age_15_plus</code></td>
-<td><code>P15PRI_INM</code></td>
-<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a los hombres que no especificaron los grados aprobados en el nivel señalado.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>indigenous_language_speakers_age_3_plus</code></td>
+<td><code>indig_lang_age_3plus</code></td>
 <td><code>P3YM_HLI</code></td>
 <td>Personas de 3 a 130 años de edad que hablan alguna lengua indígena.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_age_5_plus</code></td>
+<td><code>indig_lang_age_5plus</code></td>
 <td><code>P5HLIND</code> (1995)<br><code>P5_HLI</code> (2000, 2010–2020)<br><code>P5YMAHLI</code> (2005)</td>
 <td>Personas de 5 a 130 años de edad que hablan alguna lengua indígena. (1995, 2005, 2020)<br>Población de 5 años y más que habla lengua indígena. (2000)<br>Personas de 5 años y más que hablan alguna lengua indígena. (2010)</td>
 <td>1995–2020</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_age_5_plus_no_spanish</code></td>
+<td><code>indig_lang_age_5plus_no_spanish</code></td>
 <td><code>N_HAB_ESP</code> (1990)<br><code>P5HLIYNE</code> (1995)<br><code>P5_HLIYNE</code> (2000)<br><code>P5YMALINE</code> (2005)<br><code>P5_HLI_NHE</code> (2010–2020)</td>
 <td>Personas de 5 años y más que hablan alguna lengua indígena y no usan la lengua española para la comunicación verbal. Si la persona habla más de una lengua indígena, se considera aquella que use con más frecuencia. (1990)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y que no hablan español (1995)<br>Población de 5 años y más que habla alguna lengua indígena y no habla español. (2000)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y no hablan español. (2005)<br>Personas de 5 años y más que hablan alguna lengua indígena y no hablan español. (2010)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y además no hablan español. (2020)</td>
 <td>All (6)</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_age_5_plus_with_spanish</code></td>
+<td><code>indig_lang_age_5plus_with_spanish</code></td>
 <td><code>HABLA_ESP</code> (1990)<br><code>P5HLIYE</code> (1995)<br><code>P5_HLIYE</code> (2000)<br><code>P5YMALIES</code> (2005)<br><code>P5_HLI_HE</code> (2010–2020)</td>
 <td>Personas de 5 años y más que hablan alguna lengua indígena y además usan la lengua española para la comunicación verbal. Si la persona habla más de una lengua indígena, se considera aquella que use con más frecuencia. (1990)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y además hablan español (1995)<br>Población de 5 años y más que habla alguna lengua indígena y además habla español. (2000)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y además hablan español. (2005, 2020)<br>Personas de 5 años y más que hablan alguna lengua indígena y que hablan español. (2010)</td>
 <td>All (6)</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_female_age_3_plus</code></td>
+<td><code>indig_lang_f_age_3plus</code></td>
 <td><code>P3YM_HLI_F</code></td>
 <td>Mujeres de 3 a 130 años de edad que hablan alguna lengua indígena.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_male_age_3_plus</code></td>
+<td><code>indig_lang_m_age_3plus</code></td>
 <td><code>P3YM_HLI_M</code></td>
 <td>Hombres de 3 a 130 años de edad que hablan alguna lengua indígena.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_no_spanish_age_3_plus</code></td>
+<td><code>indig_lang_no_spanish_age_3plus</code></td>
 <td><code>P3HLINHE</code></td>
 <td>Personas de 3 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_no_spanish_female_age_3_plus</code></td>
+<td><code>indig_lang_no_spanish_f_age_3plus</code></td>
 <td><code>P3HLINHE_F</code></td>
 <td>Mujeres de 3 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_no_spanish_male_age_3_plus</code></td>
+<td><code>indig_lang_no_spanish_m_age_3plus</code></td>
 <td><code>P3HLINHE_M</code></td>
 <td>Hombres de 3 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_with_spanish_age_3_plus</code></td>
+<td><code>indig_lang_with_spanish_age_3plus</code></td>
 <td><code>P3HLI_HE</code></td>
 <td>Personas de 3 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_with_spanish_female_age_3_plus</code></td>
+<td><code>indig_lang_with_spanish_f_age_3plus</code></td>
 <td><code>P3HLI_HE_F</code></td>
 <td>Mujeres de 3 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>indigenous_language_speakers_with_spanish_male_age_3_plus</code></td>
+<td><code>indig_lang_with_spanish_m_age_3plus</code></td>
 <td><code>P3HLI_HE_M</code></td>
 <td>Hombres de 3 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
 <td>2010–2020</td>
@@ -6697,19 +6662,19 @@
 <td>1990, 2000, 2010–2020</td>
 </tr>
 <tr>
-<td><code>labor_force_female_age_12_plus</code></td>
+<td><code>labor_force_f_age_12plus</code></td>
 <td><code>PEA_F</code></td>
 <td>Mujeres de 12 años y más que trabajaron; tenían trabajo pero no trabajaron o; buscaron trabajo en la semana de referencia. (2010)<br>Mujeres de 12 a 130 años de edad que trabajaron, tenían trabajo pero no trabajaron o buscaron trabajo en la semana de referencia. (2020)</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>labor_force_male_age_12_plus</code></td>
+<td><code>labor_force_m_age_12plus</code></td>
 <td><code>PEA_M</code></td>
 <td>Hombres de 12 años y más que trabajaron; tenían trabajo pero no trabajaron o; buscaron trabajo en la semana de referencia. (2010)<br>Hombres de 12 a 130 años de edad que trabajaron, tenían trabajo pero no trabajaron o buscaron trabajo en la semana de referencia. (2020)</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>literate_population_age_15_plus</code></td>
+<td><code>literate_age_15plus</code></td>
 <td><code>ALFABET</code> (1990)<br><code>P15ALFA</code> (1995)<br><code>P15_ALFAB</code> (2000)</td>
 <td>Personas de 15 años y más que saben leer y escribir un recado. (1990)<br>Población de 15 a 130 años de edad que saben leer y escribir (1995)<br>Población de 15 años y más que sabe leer y escribir. (2000)</td>
 <td>1990–2000</td>
@@ -6727,19 +6692,55 @@
 <td>All (6)</td>
 </tr>
 <tr>
-<td><code>mean_years_schooling_age_15_plus</code></td>
+<td><code>lower_sec_complete_age_15plus</code></td>
+<td><code>P15SEC_CO</code></td>
+<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>lower_sec_complete_f_age_15plus</code></td>
+<td><code>P15SEC_COF</code></td>
+<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>lower_sec_complete_m_age_15plus</code></td>
+<td><code>P15SEC_COM</code></td>
+<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>lower_sec_incomplete_age_15plus</code></td>
+<td><code>P15SEC_IN</code></td>
+<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a las personas que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>lower_sec_incomplete_f_age_15plus</code></td>
+<td><code>P15SEC_INF</code></td>
+<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a las mujeres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>lower_sec_incomplete_m_age_15plus</code></td>
+<td><code>P15SEC_INM</code></td>
+<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a los hombres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>mean_school_years_age_15plus</code></td>
 <td><code>GRADOESCO</code> (2000)<br><code>GRAPROES</code> (2005–2020)</td>
 <td>Es el resultado de dividir la suma de los años aprobados desde el primero de primaria hasta el último grado alcanzado de las personas de 15 años y más, entre el total de la población de 15 años y más. Se incluye la población de 15 años y más con cero grados aprobados y se excluye a la población de 15 años y más con grados no especificados en algún nivel y a la población con nivel de escolaridad no especificado. (2000)<br>Resultado de dividir el monto de grados escolares aprobados por las personas de 15 a 130 años de edad entre las personas del mismo grupo de edad. Excluye a las personas que no especificaron los grados aprobados. (2005–2020)</td>
 <td>2000–2020</td>
 </tr>
 <tr>
-<td><code>mean_years_schooling_female_age_15_plus</code></td>
+<td><code>mean_school_years_f_age_15plus</code></td>
 <td><code>GRADOES_F</code> (2005)<br><code>GRAPROES_F</code> (2010–2020)</td>
 <td>Resultado de dividir el monto de grados escolares aprobados por las mujeres de 15 a 130 años de edad entre las mujeres del mismo grupo de edad. Excluye a las mujeres que no especificaron los grados aprobados.</td>
 <td>2005–2020</td>
 </tr>
 <tr>
-<td><code>mean_years_schooling_male_age_15_plus</code></td>
+<td><code>mean_school_years_m_age_15plus</code></td>
 <td><code>GRADOES_M</code> (2005)<br><code>GRAPROES_M</code> (2010–2020)</td>
 <td>Resultado de dividir el monto de grados escolares aprobados por los hombres de 15 a 130 años de edad entre los hombres del mismo grupo de edad. Excluye a los hombres que no (2005)<br>Resultado de dividir el monto de grados escolares aprobados por los hombres de 15 a 130 años de edad entre los hombres del mismo grupo de edad. Excluye a los hombres que no especificaron los grados aprobados. (2010–2020)</td>
 <td>2005–2020</td>
@@ -6757,94 +6758,112 @@
 <td>All (6)</td>
 </tr>
 <tr>
-<td><code>no_schooling_beyond_preschool_age_15_plus</code></td>
-<td><code>P15YM_SE</code></td>
-<td>Personas de 15 a 130 años de edad que no aprobaron ningún grado de escolaridad o que solo tienen nivel preescolar (2010)<br>Personas de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar. (2020)</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>no_schooling_beyond_preschool_female_age_15_plus</code></td>
-<td><code>P15YM_SE_F</code></td>
-<td>Mujeres de 15 a 130 años de edad que no aprobaron ningún grado de escolaridad o que solo tienen nivel preescolar (2010)<br>Mujeres de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar. (2020)</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>no_schooling_beyond_preschool_male_age_15_plus</code></td>
-<td><code>P15YM_SE_M</code></td>
-<td>Hombres de 15 a 130 años de edad que no aprobaron ningún grado de escolaridad o que solo tienen nivel preescolar (2010)<br>Hombres de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar. (2020)</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>not_attending_school_age_12_14</code></td>
-<td><code>P12A14_NOA</code> (2005)<br><code>P12A14NOA</code> (2010–2020)</td>
-<td>Personas de 12 a 14 años de edad que no van a la escuela.</td>
-<td>2005–2020</td>
-</tr>
-<tr>
-<td><code>not_attending_school_age_3_5</code></td>
-<td><code>P3A5_NOA</code></td>
-<td>Personas de 3 a 5 años de edad que no van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>not_attending_school_age_6_11</code></td>
-<td><code>P_6A11_NOA</code> (2005)<br><code>P6A11_NOA</code> (2010–2020)</td>
-<td>Personas de 6 a 11 años de edad que no van a la escuela.</td>
-<td>2005–2020</td>
-</tr>
-<tr>
-<td><code>not_attending_school_female_age_12_14</code></td>
-<td><code>P12A14NOAF</code></td>
-<td>Mujeres de 12 a 14 años de edad que no van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>not_attending_school_female_age_3_5</code></td>
-<td><code>P3A5_NOA_F</code></td>
-<td>Mujeres de 3 a 5 años de edad que no van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>not_attending_school_female_age_6_11</code></td>
-<td><code>P6A11_NOAF</code></td>
-<td>Mujeres de 6 a 11 años de edad que no van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>not_attending_school_male_age_12_14</code></td>
-<td><code>P12A14NOAM</code></td>
-<td>Hombres de 12 a 14 años de edad que no van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>not_attending_school_male_age_3_5</code></td>
-<td><code>P3A5_NOA_M</code></td>
-<td>Hombres de 3 a 5 años de edad que no van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>not_attending_school_male_age_6_11</code></td>
-<td><code>P6A11_NOAM</code></td>
-<td>Hombres de 6 a 11 años de edad que no van a la escuela.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>not_in_labor_force_age_12_plus</code></td>
+<td><code>not_in_labor_force_age_12plus</code></td>
 <td><code>P_E_INAC</code> (1990)<br><code>PECOINACT</code> (2000)<br><code>PE_INAC</code> (2010–2020)</td>
 <td>Personas de 12 años y más que en la semana de referencia no realizaron ninguna actividad económica, ni buscaron trabajo. La población económicamente inactiva se clasifica en: estudiantes; personas dedicadas a los quehaceres de su hogar; jubilados o pensionados; incapacitados permanentemente para trabajar y otro tipo de inactivos. (1990)<br>Población de 12 años y más que no trabajó ni busca trabajo en la semana de referencia. (2000)<br>Personas de 12 años y más pensionadas o jubiladas, estudiantes, dedicadas a los quehaceres del hogar, que tienen alguna limitación física o mental permanente que le impide trabajar. (2010)<br>Personas de 12 a 130 años de edad pensionadas o jubiladas; estudiantes; dedicadas a los quehaceres del hogar; están incapacitadas permanentemente para trabajar; o no trabajan. (2020)</td>
 <td>1990, 2000, 2010–2020</td>
 </tr>
 <tr>
-<td><code>not_in_labor_force_female_age_12_plus</code></td>
+<td><code>not_in_labor_force_f_age_12plus</code></td>
 <td><code>PE_INAC_F</code></td>
 <td>Mujeres de 12 años y más pensionadas o jubiladas, estudiantes, dedicadas a los quehaceres del hogar, que tienen alguna limitación física o mental permanente que le impide trabajar. (2010)<br>Mujeres de 12 a 130 años de edad pensionadas o jubiladas; estudiantes; dedicadas a los quehaceres del hogar; están incapacitadas permanentemente para trabajar; o no trabajan. (2020)</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>not_in_labor_force_male_age_12_plus</code></td>
+<td><code>not_in_labor_force_m_age_12plus</code></td>
 <td><code>PE_INAC_M</code></td>
 <td>Hombres de 12 años y más pensionados o jubilados, estudiantes, dedicados a los quehaceres del hogar, que tienen alguna limitación física o mental permanente que le impide trabajar. (2010)<br>Hombres de 12 a 130 años de edad pensionados o jubilados; estudiantes; dedicados a los quehaceres del hogar; están incapacitados permanentemente para trabajar; o no trabajan. (2020)</td>
 <td>2010–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_2plus_bedrooms</code></td>
+<td><code>VPH_2YMASD</code></td>
+<td>Viviendas particulares habitadas que usan para dormir entre 2 y 25 cuartos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005)<br>Viviendas particulares habitadas que usan para dormir entre 2 y 25 cuartos.Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que usan para dormir entre 2 y 25 cuartos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2005–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_car_or_pickup</code></td>
+<td><code>VPH_AUTOM</code></td>
+<td>Viviendas particulares habitadas que tienen automóvil o camioneta. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen automóvil o camioneta. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_cell_phone</code></td>
+<td><code>VPH_CEL</code></td>
+<td>Viviendas particulares habitadas que tienen teléfono celular. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen teléfono celular. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_dirt_floor</code></td>
+<td><code>VPH_CON_PT</code> (2005)<br><code>VPH_PISOTI</code> (2010–2020)</td>
+<td>Viviendas particulares habitadas con piso de tierra. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas con piso de tierra. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2005–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_drainage</code></td>
+<td><code>VP_DRENAJ</code> (2000)<br><code>VPH_DREN</code> (2005)<br><code>VPH_DRENAJ</code> (2010–2020)</td>
+<td>Viviendas particulares habitadas que disponen de drenaje conectado a la red pública, fosa séptica, barranca o grieta, río, lago o mar. Excluye a las viviendas particulares sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen drenaje conectado a la red pública, fosa séptica, barranca, grieta, río, lago o mar. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas que tienen drenaje conectado a la red pública; una fosa séptica o tanque séptico (biodigestor); una tubería que va a dar a una barranca o grieta, río, lago o mar. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2000–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_electricity</code></td>
+<td><code>C_E_ELECT</code> (1990)<br><code>VIVP_ELEC</code> (1995)<br><code>VP_ELECTR</code> (2000)<br><code>VPH_ENEL</code> (2005)<br><code>VPH_C_ELEC</code> (2010–2020)</td>
+<td>Viviendas particulares habitadas que tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa sola, departamento en edificio, casa en vecindad ó cuarto de azotea, vivienda móvil y refugio. Excluye a las viviendas sin información de ocupantes y a los refugios. (1990)<br>Viviendas particulares habitadas que disponen de luz eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (1995)<br>Viviendas particulares habitadas que disponen de energía eléctrica. Excluye a las viviendas particulares sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005)<br>Viviendas particulares habitadas que tienen luz eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>All (6)</td>
+</tr>
+<tr>
+<td><code>occ_priv_internet</code></td>
+<td><code>VPH_INTER</code></td>
+<td>Viviendas particulares habitadas que tienen servicio de internet. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen Internet. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_landline</code></td>
+<td><code>VPH_TELEF</code></td>
+<td>Viviendas particulares habitadas que tienen línea telefónica fija. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen línea telefónica fija. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_no_drainage</code></td>
+<td><code>VPH_NODREN</code></td>
+<td>Viviendas particulares habitadas que no tienen drenaje. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas que no tienen drenaje. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2005–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_no_electricity</code></td>
+<td><code>VPH_S_ELEC</code></td>
+<td>Viviendas particulares habitadas que no tienen luz eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que no tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_non_dirt_floor</code></td>
+<td><code>PISO_TIE</code> (1990)<br><code>VP_PISDES</code> (2000)<br><code>VPH_PIDT</code> (2005)<br><code>VPH_PISODT</code> (2010–2020)</td>
+<td>Viviendas particulares habitadas con piso de cemento, mosaico, madera y otros recubrimientos. Excluye a las viviendas sin información de ocupantes y a los refugios. (1990, 2000)<br>Viviendas particulares habitadas con piso de cemento o firme, madera, mosaico u otro material. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas con piso de cemento o firme, madera, mosaico u otro material. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>1990, 2000–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_one_bedroom</code></td>
+<td><code>VPH_1DOR</code></td>
+<td>Viviendas particulares habitadas donde sólo uno de los cuartos se usa para dormir. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa (2005)<br>Viviendas particulares habitadas donde sólo uno de los cuartos se usa para dormir. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas con un dormitorio. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2005–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_refrigerator</code></td>
+<td><code>VP_REFRI</code> (2000)<br><code>VPH_REFR</code> (2005)<br><code>VPH_REFRI</code> (2010–2020)</td>
+<td>Viviendas particulares habitadas que disponen de refrigerador. Excluye a las viviendas sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen refrigerador. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas que tienen refrigerador. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2000–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_tv</code></td>
+<td><code>VP_TV</code> (2000)<br><code>VPH_TV</code> (2005–2020)</td>
+<td>Viviendas particulares habitadas que disponen de televisión. Excluye a las viviendas sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen televisión. Comprende las viviendas particulares para las que se captaron las (2005)<br>Viviendas particulares habitadas que tienen televisor. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen televisor. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2000–2020</td>
+</tr>
+<tr>
+<td><code>occ_priv_washing_machine</code></td>
+<td><code>VP_LAVAD</code> (2000)<br><code>VPH_LAVA</code> (2005)<br><code>VPH_LAVAD</code> (2010–2020)</td>
+<td>Viviendas particulares habitadas que disponen de lavadora. Excluye a las viviendas sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen lavadora. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005)<br>Viviendas particulares habitadas que tienen lavadora.Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen lavadora. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td>2000–2020</td>
 </tr>
 <tr>
 <td><code>occupied_dwellings</code></td>
@@ -6853,100 +6872,256 @@
 <td>All (6)</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_car_or_pickup</code></td>
-<td><code>VPH_AUTOM</code></td>
-<td>Viviendas particulares habitadas que tienen automóvil o camioneta. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen automóvil o camioneta. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>occupied_private_dwellings_with_cell_phone</code></td>
-<td><code>VPH_CEL</code></td>
-<td>Viviendas particulares habitadas que tienen teléfono celular. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen teléfono celular. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>occupied_private_dwellings_with_dirt_floor</code></td>
-<td><code>VPH_CON_PT</code> (2005)<br><code>VPH_PISOTI</code> (2010–2020)</td>
-<td>Viviendas particulares habitadas con piso de tierra. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas con piso de tierra. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td><code>out_of_school_age_12_14</code></td>
+<td><code>P12A14_NOA</code> (2005)<br><code>P12A14NOA</code> (2010–2020)</td>
+<td>Personas de 12 a 14 años de edad que no van a la escuela.</td>
 <td>2005–2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_drainage</code></td>
-<td><code>VP_DRENAJ</code> (2000)<br><code>VPH_DREN</code> (2005)<br><code>VPH_DRENAJ</code> (2010–2020)</td>
-<td>Viviendas particulares habitadas que disponen de drenaje conectado a la red pública, fosa séptica, barranca o grieta, río, lago o mar. Excluye a las viviendas particulares sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen drenaje conectado a la red pública, fosa séptica, barranca, grieta, río, lago o mar. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas que tienen drenaje conectado a la red pública; una fosa séptica o tanque séptico (biodigestor); una tubería que va a dar a una barranca o grieta, río, lago o mar. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td><code>out_of_school_age_3_5</code></td>
+<td><code>P3A5_NOA</code></td>
+<td>Personas de 3 a 5 años de edad que no van a la escuela.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>out_of_school_age_6_11</code></td>
+<td><code>P_6A11_NOA</code> (2005)<br><code>P6A11_NOA</code> (2010–2020)</td>
+<td>Personas de 6 a 11 años de edad que no van a la escuela.</td>
+<td>2005–2020</td>
+</tr>
+<tr>
+<td><code>out_of_school_f_age_12_14</code></td>
+<td><code>P12A14NOAF</code></td>
+<td>Mujeres de 12 a 14 años de edad que no van a la escuela.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>out_of_school_f_age_3_5</code></td>
+<td><code>P3A5_NOA_F</code></td>
+<td>Mujeres de 3 a 5 años de edad que no van a la escuela.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>out_of_school_f_age_6_11</code></td>
+<td><code>P6A11_NOAF</code></td>
+<td>Mujeres de 6 a 11 años de edad que no van a la escuela.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>out_of_school_m_age_12_14</code></td>
+<td><code>P12A14NOAM</code></td>
+<td>Hombres de 12 a 14 años de edad que no van a la escuela.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>out_of_school_m_age_3_5</code></td>
+<td><code>P3A5_NOA_M</code></td>
+<td>Hombres de 3 a 5 años de edad que no van a la escuela.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>out_of_school_m_age_6_11</code></td>
+<td><code>P6A11_NOAM</code></td>
+<td>Hombres de 6 a 11 años de edad que no van a la escuela.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_10_14</code></td>
+<td><code>P_10A14_F</code></td>
+<td>Mujeres de 10 a 14 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_12_14</code></td>
+<td><code>P_12A14_F</code></td>
+<td>Mujeres de 12 a 14 años de edad.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_12plus</code></td>
+<td><code>P_12YMAS_F</code></td>
+<td>Mujeres de 12 a 130 años de edad.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_15_17</code></td>
+<td><code>P_15A17_F</code></td>
+<td>Mujeres de 15 a 17 años de edad.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_15_19</code></td>
+<td><code>P_15A19_F</code></td>
+<td>Mujeres de 15 a 19 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_15_49</code></td>
+<td><code>POBF15_49</code> (2000)<br><code>P_F_15A49</code> (2005)<br><code>P_15A49_F</code> (2010–2020)</td>
+<td>Población femenina de 15 a 49 años. (2000)<br>Mujeres de 15 a 49 años de edad. (2005–2020)</td>
 <td>2000–2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_electricity</code></td>
-<td><code>C_E_ELECT</code> (1990)<br><code>VIVP_ELEC</code> (1995)<br><code>VP_ELECTR</code> (2000)<br><code>VPH_ENEL</code> (2005)<br><code>VPH_C_ELEC</code> (2010–2020)</td>
-<td>Viviendas particulares habitadas que tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa sola, departamento en edificio, casa en vecindad ó cuarto de azotea, vivienda móvil y refugio. Excluye a las viviendas sin información de ocupantes y a los refugios. (1990)<br>Viviendas particulares habitadas que disponen de luz eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (1995)<br>Viviendas particulares habitadas que disponen de energía eléctrica. Excluye a las viviendas particulares sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005)<br>Viviendas particulares habitadas que tienen luz eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
-<td>All (6)</td>
+<td><code>pop_f_age_15plus</code></td>
+<td><code>P_15YMAS_F</code></td>
+<td>Mujeres de 15 a 130 años de edad.</td>
+<td>2005–2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_internet</code></td>
-<td><code>VPH_INTER</code></td>
-<td>Viviendas particulares habitadas que tienen servicio de internet. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen Internet. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td><code>pop_f_age_18_24</code></td>
+<td><code>P_18A24_F</code></td>
+<td>Mujeres de 18 a 24 años de edad.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_landline</code></td>
-<td><code>VPH_TELEF</code></td>
-<td>Viviendas particulares habitadas que tienen línea telefónica fija. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen línea telefónica fija. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td><code>pop_f_age_18plus</code></td>
+<td><code>PFEMEN18_</code> (2000)<br><code>P_F_18YMAS</code> (2005)<br><code>P_18YMAS_F</code> (2010–2020)</td>
+<td>Población femenina de 18 años y más. (2000)<br>Mujeres de 18 a 130 años de edad. (2005–2020)</td>
+<td>2000–2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_20_24</code></td>
+<td><code>P_20A24_F</code></td>
+<td>Mujeres de 20 a 24 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_25_29</code></td>
+<td><code>P_25A29_F</code></td>
+<td>Mujeres de 25 a 29 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_30_34</code></td>
+<td><code>P_30A34_F</code></td>
+<td>Mujeres de 30 a 34 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_35_39</code></td>
+<td><code>P_35A39_F</code></td>
+<td>Mujeres de 35 a 39 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_3plus</code></td>
+<td><code>P_3YMAS_F</code></td>
+<td>Mujeres de 3 a 130 años de edad.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_non_dirt_floor</code></td>
-<td><code>PISO_TIE</code> (1990)<br><code>VP_PISDES</code> (2000)<br><code>VPH_PIDT</code> (2005)<br><code>VPH_PISODT</code> (2010–2020)</td>
-<td>Viviendas particulares habitadas con piso de cemento, mosaico, madera y otros recubrimientos. Excluye a las viviendas sin información de ocupantes y a los refugios. (1990, 2000)<br>Viviendas particulares habitadas con piso de cemento o firme, madera, mosaico u otro material. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas con piso de cemento o firme, madera, mosaico u otro material. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
-<td>1990, 2000–2020</td>
+<td><code>pop_f_age_40_44</code></td>
+<td><code>P_40A44_F</code></td>
+<td>Mujeres de 40 a 44 años de edad.</td>
+<td>2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_one_bedroom</code></td>
-<td><code>VPH_1DOR</code></td>
-<td>Viviendas particulares habitadas donde sólo uno de los cuartos se usa para dormir. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa (2005)<br>Viviendas particulares habitadas donde sólo uno de los cuartos se usa para dormir. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas con un dormitorio. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td><code>pop_f_age_45_49</code></td>
+<td><code>P_45A49_F</code></td>
+<td>Mujeres de 45 a 49 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_50_54</code></td>
+<td><code>P_50A54_F</code></td>
+<td>Mujeres de 50 a 54 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_55_59</code></td>
+<td><code>P_55A59_F</code></td>
+<td>Mujeres de 55 a 59 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_5plus</code></td>
+<td><code>P_5YMAS_F</code></td>
+<td>Mujeres de 5 a 130 años de edad.</td>
 <td>2005–2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_refrigerator</code></td>
-<td><code>VP_REFRI</code> (2000)<br><code>VPH_REFR</code> (2005)<br><code>VPH_REFRI</code> (2010–2020)</td>
-<td>Viviendas particulares habitadas que disponen de refrigerador. Excluye a las viviendas sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen refrigerador. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas que tienen refrigerador. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
-<td>2000–2020</td>
+<td><code>pop_f_age_60_64</code></td>
+<td><code>P_60A64_F</code></td>
+<td>Mujeres de 60 a 64 años de edad.</td>
+<td>2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_tv</code></td>
-<td><code>VP_TV</code> (2000)<br><code>VPH_TV</code> (2005–2020)</td>
-<td>Viviendas particulares habitadas que disponen de televisión. Excluye a las viviendas sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen televisión. Comprende las viviendas particulares para las que se captaron las (2005)<br>Viviendas particulares habitadas que tienen televisor. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen televisor. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
-<td>2000–2020</td>
-</tr>
-<tr>
-<td><code>occupied_private_dwellings_with_two_or_more_bedrooms</code></td>
-<td><code>VPH_2YMASD</code></td>
-<td>Viviendas particulares habitadas que usan para dormir entre 2 y 25 cuartos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005)<br>Viviendas particulares habitadas que usan para dormir entre 2 y 25 cuartos.Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que usan para dormir entre 2 y 25 cuartos. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td><code>pop_f_age_60plus</code></td>
+<td><code>P_F_60YMAS</code> (2005)<br><code>P_60YMAS_F</code> (2010–2020)</td>
+<td>Mujeres de 60 a 130 años de edad.</td>
 <td>2005–2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_with_washing_machine</code></td>
-<td><code>VP_LAVAD</code> (2000)<br><code>VPH_LAVA</code> (2005)<br><code>VPH_LAVAD</code> (2010–2020)</td>
-<td>Viviendas particulares habitadas que disponen de lavadora. Excluye a las viviendas sin información de ocupantes y a los refugios. (2000)<br>Viviendas particulares habitadas que tienen lavadora. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005)<br>Viviendas particulares habitadas que tienen lavadora.Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que tienen lavadora. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
-<td>2000–2020</td>
+<td><code>pop_f_age_65_69</code></td>
+<td><code>P_65A69_F</code></td>
+<td>Mujeres de 65 a 69 años de edad.</td>
+<td>2020</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_without_drainage</code></td>
-<td><code>VPH_NODREN</code></td>
-<td>Viviendas particulares habitadas que no tienen drenaje. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2005–2010)<br>Viviendas particulares habitadas que no tienen drenaje. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
-<td>2005–2020</td>
+<td><code>pop_f_age_65plus</code></td>
+<td><code>P_65YMAS_F</code></td>
+<td>Mujeres de 65 a 130 años de edad.</td>
+<td>2005</td>
 </tr>
 <tr>
-<td><code>occupied_private_dwellings_without_electricity</code></td>
-<td><code>VPH_S_ELEC</code></td>
-<td>Viviendas particulares habitadas que no tienen luz eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como casa independiente, departamento en edificio, vivienda o cuarto en vecindad y vivienda o cuarto en azotea y a las que no especificaron clase de vivienda. (2010)<br>Viviendas particulares habitadas que no tienen energía eléctrica. Comprende las viviendas particulares para las que se captaron las características de la vivienda, clasificadas como: casa única en el terreno; casa que comparte terreno con otra(s); casa dúplex; departamento en edificio; vivienda en vecindad o cuartería; vivienda en cuarto de azotea de un edificio y no especificado de vivienda particular. Incluye a las viviendas particulares sin información de ocupantes. (2020)</td>
+<td><code>pop_f_age_70_74</code></td>
+<td><code>P_70A74_F</code></td>
+<td>Mujeres de 70 a 74 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_75_79</code></td>
+<td><code>P_75A79_F</code></td>
+<td>Mujeres de 75 a 79 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_80_84</code></td>
+<td><code>P_80A84_F</code></td>
+<td>Mujeres de 80 a 84 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_f_age_85plus</code></td>
+<td><code>P_85YMAS_F</code></td>
+<td>Mujeres de 85 a 130 años de edad.</td>
+<td>2020</td>
+</tr>
+<tr>
+<td><code>pop_m_age_12plus</code></td>
+<td><code>P_12YMAS_M</code></td>
+<td>Hombres de 12 a 130 años de edad.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>other_mexican_state_at_migration_reference_age_5_plus</code></td>
-<td><code>P_OE2000</code> (2005)<br><code>PRESOE05</code> (2010)<br><code>PRESOE15</code> (2020)</td>
-<td>Personas de 5 a 130 años de edad que en el año 2000 residían en otra entidad federativa. (2005)<br>Personas de 5 a 130 años de edad que en el año 2005 residían en otra entidad federativa. (2010)<br>Personas de 5 a 130 años de edad que en el 2015 residían en otra entidad federativa. (2020)</td>
+<td><code>pop_m_age_15plus</code></td>
+<td><code>P_15YMAS_M</code></td>
+<td>Hombres de 15 a 130 años de edad.</td>
 <td>2005–2020</td>
+</tr>
+<tr>
+<td><code>pop_m_age_18plus</code></td>
+<td><code>PMASC18_</code> (2000)<br><code>P_M_18YMAS</code> (2005)<br><code>P_18YMAS_M</code> (2010–2020)</td>
+<td>Población masculina de 18 años y más. (2000)<br>Hombres de 18 a 130 años de edad. (2005–2020)</td>
+<td>2000–2020</td>
+</tr>
+<tr>
+<td><code>pop_m_age_60plus</code></td>
+<td><code>P_M_60YMAS</code> (2005)<br><code>P_60YMAS_M</code> (2010–2020)</td>
+<td>Hombres de 60 a 130 años de edad.</td>
+<td>2005–2020</td>
+</tr>
+<tr>
+<td><code>pop_m_age_65plus</code></td>
+<td><code>P_65YMAS_M</code></td>
+<td>Hombres de 65 a 130 años de edad.</td>
+<td>2005</td>
+</tr>
+<tr>
+<td><code>pop_m_age_85plus</code></td>
+<td><code>P_85YMAS_M</code></td>
+<td>Hombres de 85 a 130 años de edad.</td>
+<td>2020</td>
 </tr>
 <tr>
 <td><code>population_age_0_14</code></td>
@@ -7189,154 +7364,16 @@
 <td>2005, 2020</td>
 </tr>
 <tr>
-<td><code>population_female_age_10_14</code></td>
-<td><code>P_10A14_F</code></td>
-<td>Mujeres de 10 a 14 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_12_14</code></td>
-<td><code>P_12A14_F</code></td>
-<td>Mujeres de 12 a 14 años de edad.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_12_plus</code></td>
-<td><code>P_12YMAS_F</code></td>
-<td>Mujeres de 12 a 130 años de edad.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_15_17</code></td>
-<td><code>P_15A17_F</code></td>
-<td>Mujeres de 15 a 17 años de edad.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_15_19</code></td>
-<td><code>P_15A19_F</code></td>
-<td>Mujeres de 15 a 19 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_15_49</code></td>
-<td><code>POBF15_49</code> (2000)<br><code>P_F_15A49</code> (2005)<br><code>P_15A49_F</code> (2010–2020)</td>
-<td>Población femenina de 15 a 49 años. (2000)<br>Mujeres de 15 a 49 años de edad. (2005–2020)</td>
-<td>2000–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_15_plus</code></td>
-<td><code>P_15YMAS_F</code></td>
-<td>Mujeres de 15 a 130 años de edad.</td>
-<td>2005–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_18_24</code></td>
-<td><code>P_18A24_F</code></td>
-<td>Mujeres de 18 a 24 años de edad.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_18_plus</code></td>
-<td><code>PFEMEN18_</code> (2000)<br><code>P_F_18YMAS</code> (2005)<br><code>P_18YMAS_F</code> (2010–2020)</td>
-<td>Población femenina de 18 años y más. (2000)<br>Mujeres de 18 a 130 años de edad. (2005–2020)</td>
-<td>2000–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_20_24</code></td>
-<td><code>P_20A24_F</code></td>
-<td>Mujeres de 20 a 24 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_25_29</code></td>
-<td><code>P_25A29_F</code></td>
-<td>Mujeres de 25 a 29 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_30_34</code></td>
-<td><code>P_30A34_F</code></td>
-<td>Mujeres de 30 a 34 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_35_39</code></td>
-<td><code>P_35A39_F</code></td>
-<td>Mujeres de 35 a 39 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
 <td><code>population_female_age_3_5</code></td>
 <td><code>P_3A5_F</code></td>
 <td>Mujeres de 3 a 5 años de edad.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>population_female_age_3_plus</code></td>
-<td><code>P_3YMAS_F</code></td>
-<td>Mujeres de 3 a 130 años de edad.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_40_44</code></td>
-<td><code>P_40A44_F</code></td>
-<td>Mujeres de 40 a 44 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_45_49</code></td>
-<td><code>P_45A49_F</code></td>
-<td>Mujeres de 45 a 49 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_50_54</code></td>
-<td><code>P_50A54_F</code></td>
-<td>Mujeres de 50 a 54 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_55_59</code></td>
-<td><code>P_55A59_F</code></td>
-<td>Mujeres de 55 a 59 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
 <td><code>population_female_age_5_9</code></td>
 <td><code>P_5A9_F</code></td>
 <td>Mujeres de 5 a 9 años de edad.</td>
 <td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_5_plus</code></td>
-<td><code>P_5YMAS_F</code></td>
-<td>Mujeres de 5 a 130 años de edad.</td>
-<td>2005–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_60_64</code></td>
-<td><code>P_60A64_F</code></td>
-<td>Mujeres de 60 a 64 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_60_plus</code></td>
-<td><code>P_F_60YMAS</code> (2005)<br><code>P_60YMAS_F</code> (2010–2020)</td>
-<td>Mujeres de 60 a 130 años de edad.</td>
-<td>2005–2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_65_69</code></td>
-<td><code>P_65A69_F</code></td>
-<td>Mujeres de 65 a 69 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_65_plus</code></td>
-<td><code>P_65YMAS_F</code></td>
-<td>Mujeres de 65 a 130 años de edad.</td>
-<td>2005</td>
 </tr>
 <tr>
 <td><code>population_female_age_6_11</code></td>
@@ -7349,30 +7386,6 @@
 <td><code>P_6A14_F</code></td>
 <td>Mujeres de 6 a 14 años de edad.</td>
 <td>2005</td>
-</tr>
-<tr>
-<td><code>population_female_age_70_74</code></td>
-<td><code>P_70A74_F</code></td>
-<td>Mujeres de 70 a 74 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_75_79</code></td>
-<td><code>P_75A79_F</code></td>
-<td>Mujeres de 75 a 79 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_80_84</code></td>
-<td><code>P_80A84_F</code></td>
-<td>Mujeres de 80 a 84 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
-<td><code>population_female_age_85_plus</code></td>
-<td><code>P_85YMAS_F</code></td>
-<td>Mujeres de 85 a 130 años de edad.</td>
-<td>2020</td>
 </tr>
 <tr>
 <td><code>population_female_age_8_14</code></td>
@@ -7417,12 +7430,6 @@
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>population_male_age_12_plus</code></td>
-<td><code>P_12YMAS_M</code></td>
-<td>Hombres de 12 a 130 años de edad.</td>
-<td>2010–2020</td>
-</tr>
-<tr>
 <td><code>population_male_age_15_17</code></td>
 <td><code>P_15A17_M</code></td>
 <td>Hombres de 15 a 17 años de edad.</td>
@@ -7435,22 +7442,10 @@
 <td>2020</td>
 </tr>
 <tr>
-<td><code>population_male_age_15_plus</code></td>
-<td><code>P_15YMAS_M</code></td>
-<td>Hombres de 15 a 130 años de edad.</td>
-<td>2005–2020</td>
-</tr>
-<tr>
 <td><code>population_male_age_18_24</code></td>
 <td><code>P_18A24_M</code></td>
 <td>Hombres de 18 a 24 años de edad.</td>
 <td>2010–2020</td>
-</tr>
-<tr>
-<td><code>population_male_age_18_plus</code></td>
-<td><code>PMASC18_</code> (2000)<br><code>P_M_18YMAS</code> (2005)<br><code>P_18YMAS_M</code> (2010–2020)</td>
-<td>Población masculina de 18 años y más. (2000)<br>Hombres de 18 a 130 años de edad. (2005–2020)</td>
-<td>2000–2020</td>
 </tr>
 <tr>
 <td><code>population_male_age_20_24</code></td>
@@ -7531,22 +7526,10 @@
 <td>2020</td>
 </tr>
 <tr>
-<td><code>population_male_age_60_plus</code></td>
-<td><code>P_M_60YMAS</code> (2005)<br><code>P_60YMAS_M</code> (2010–2020)</td>
-<td>Hombres de 60 a 130 años de edad.</td>
-<td>2005–2020</td>
-</tr>
-<tr>
 <td><code>population_male_age_65_69</code></td>
 <td><code>P_65A69_M</code></td>
 <td>Hombres de 65 a 69 años de edad.</td>
 <td>2020</td>
-</tr>
-<tr>
-<td><code>population_male_age_65_plus</code></td>
-<td><code>P_65YMAS_M</code></td>
-<td>Hombres de 65 a 130 años de edad.</td>
-<td>2005</td>
 </tr>
 <tr>
 <td><code>population_male_age_6_11</code></td>
@@ -7579,12 +7562,6 @@
 <td>2020</td>
 </tr>
 <tr>
-<td><code>population_male_age_85_plus</code></td>
-<td><code>P_85YMAS_M</code></td>
-<td>Hombres de 85 a 130 años de edad.</td>
-<td>2020</td>
-</tr>
-<tr>
 <td><code>population_male_age_8_14</code></td>
 <td><code>P_8A14_M</code></td>
 <td>Hombres de 8 a 14 años de edad.</td>
@@ -7597,10 +7574,70 @@
 <td>All (6)</td>
 </tr>
 <tr>
-<td><code>same_state_at_migration_reference_age_5_plus</code></td>
+<td><code>preschool_at_most_age_15plus</code></td>
+<td><code>P15YM_SE</code></td>
+<td>Personas de 15 a 130 años de edad que no aprobaron ningún grado de escolaridad o que solo tienen nivel preescolar (2010)<br>Personas de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar. (2020)</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>preschool_at_most_f_age_15plus</code></td>
+<td><code>P15YM_SE_F</code></td>
+<td>Mujeres de 15 a 130 años de edad que no aprobaron ningún grado de escolaridad o que solo tienen nivel preescolar (2010)<br>Mujeres de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar. (2020)</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>preschool_at_most_m_age_15plus</code></td>
+<td><code>P15YM_SE_M</code></td>
+<td>Hombres de 15 a 130 años de edad que no aprobaron ningún grado de escolaridad o que solo tienen nivel preescolar (2010)<br>Hombres de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar. (2020)</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>prev_other_mx_state_age_5plus</code></td>
+<td><code>P_OE2000</code> (2005)<br><code>PRESOE05</code> (2010)<br><code>PRESOE15</code> (2020)</td>
+<td>Personas de 5 a 130 años de edad que en el año 2000 residían en otra entidad federativa. (2005)<br>Personas de 5 a 130 años de edad que en el año 2005 residían en otra entidad federativa. (2010)<br>Personas de 5 a 130 años de edad que en el 2015 residían en otra entidad federativa. (2020)</td>
+<td>2005–2020</td>
+</tr>
+<tr>
+<td><code>prev_same_state_age_5plus</code></td>
 <td><code>P5_RES95</code> (2000)<br><code>P_RE2000</code> (2005)<br><code>PRES2005</code> (2010)<br><code>PRES2015</code> (2020)</td>
 <td>Población de 5 años y más residente que residía en la entidad en 1995. (2000)<br>Personas de 5 a 130 años de edad que en los años 2000 y 2005 residían en la misma entidad federativa. (2005)<br>Personas de 5 a 130 años de edad que en los años 2005 y 2010 residían en la misma entidad federativa. (2010)<br>Personas de 5 a 130 años de edad que entre 2015 y 2020 residían en la misma entidad federativa. (2020)</td>
 <td>2000–2020</td>
+</tr>
+<tr>
+<td><code>primary_complete_age_15plus</code></td>
+<td><code>P15PRI_CO</code></td>
+<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>primary_complete_f_age_15plus</code></td>
+<td><code>P15PRI_COF</code></td>
+<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>primary_complete_m_age_15plus</code></td>
+<td><code>P15PRI_COM</code></td>
+<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>primary_incomplete_age_15plus</code></td>
+<td><code>P15PRI_IN</code></td>
+<td>Personas de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a las personas que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>primary_incomplete_f_age_15plus</code></td>
+<td><code>P15PRI_INF</code></td>
+<td>Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a las mujeres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>2010–2020</td>
+</tr>
+<tr>
+<td><code>primary_incomplete_m_age_15plus</code></td>
+<td><code>P15PRI_INM</code></td>
+<td>Hombres de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a los hombres que no especificaron los grados aprobados en el nivel señalado.</td>
+<td>2010–2020</td>
 </tr>
 <tr>
 <td><code>state_code</code></td>
@@ -7615,19 +7652,19 @@
 <td>All (6)</td>
 </tr>
 <tr>
-<td><code>unemployed_population_age_12_plus</code></td>
+<td><code>unemployed_age_12plus</code></td>
 <td><code>PDESOCUP</code></td>
 <td>Personas de 12 a 130 años de edad que no tenían trabajo, pero buscaron trabajo en la semana de referencia.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>unemployed_population_female_age_12_plus</code></td>
+<td><code>unemployed_f_age_12plus</code></td>
 <td><code>PDESOCUP_F</code></td>
 <td>Mujeres de 12 a 130 años de edad que no tenían trabajo, pero buscaron trabajo en la semana de referencia.</td>
 <td>2010–2020</td>
 </tr>
 <tr>
-<td><code>unemployed_population_male_age_12_plus</code></td>
+<td><code>unemployed_m_age_12plus</code></td>
 <td><code>PDESOCUP_M</code></td>
 <td>Hombres de 12 a 130 años de edad que no tenían trabajo, pero buscaron trabajo en la semana de referencia.</td>
 <td>2010–2020</td>

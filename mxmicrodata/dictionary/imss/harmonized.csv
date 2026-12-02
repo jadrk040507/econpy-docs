@@ -1,35 +1,35 @@
-release,table,variable,definition,source_codes,measure,comparability,descriptor,kind
-2024-12,asg,insured_total,Número de asegurados,asegurados,,,,IMSS field
-layout-2026-07-21,asg,insured_total,Número de asegurados,asegurados,,,,IMSS field
-2024-12,asg,imss_delegation_code,Identificador de la delegación de adscripción al IMSS,cve_delegacion,,,,IMSS field
-layout-2026-07-21,asg,imss_delegation_code,Identificador de la delegación de adscripción al IMSS,cve_delegacion,,,,IMSS field
-2024-12,asg,imss_state_code,Identificador de la entidad federativa (catálogo IMSS),cve_entidad,,,,IMSS field
-layout-2026-07-21,asg,imss_state_code,Identificador de la entidad federativa (catálogo IMSS),cve_entidad,,,,IMSS field
-2024-12,asg,imss_municipality_code,Identificador del municipio (catálogo IMSS),cve_municipio,,,,IMSS field
-layout-2026-07-21,asg,imss_municipality_code,Identificador del municipio (catálogo IMSS),cve_municipio,,,,IMSS field
-2024-12,asg,imss_subdelegation_code,Identificador de la subdelegación de adscripción al IMSS,cve_subdelegacion,,,,IMSS field
-layout-2026-07-21,asg,imss_subdelegation_code,Identificador de la subdelegación de adscripción al IMSS,cve_subdelegacion,,,,IMSS field
-2024-12,asg,daily_contribution_wage_bill_mxn,Masa salarial asociada a puestos de trabajo afiliados,masa_sal_ta,,,,IMSS field
-layout-2026-07-21,asg,daily_contribution_wage_bill_mxn,Masa salarial asociada a puestos de trabajo afiliados,masa_sal_ta,,,,IMSS field
-2024-12,asg,age_band_code,Identificador de rango de edad,rango_edad,,,,IMSS field
-layout-2026-07-21,asg,age_band_code,Identificador de rango de edad,rango_edad,,,,IMSS field
-2024-12,asg,imss_industry_level_1_code,"Identificador de sector económico a 1 posición (división, catálogo IMSS)",sector_economico_1,,,,IMSS field
-layout-2026-07-21,asg,imss_industry_level_1_code,"Identificador de sector económico a 1 posición (división, catálogo IMSS)",sector_economico_1,,,,IMSS field
-2024-12,asg,imss_industry_level_2_code,"Identificador de sector económico a 2 posiciones (grupo, catálogo IMSS)",sector_economico_2,,,,IMSS field
-layout-2026-07-21,asg,imss_industry_level_2_code,"Identificador de sector económico a 2 posiciones (grupo, catálogo IMSS)",sector_economico_2,,,,IMSS field
-2024-12,asg,imss_industry_level_4_code,"Identificador de sector económico a 4 posiciones (fracción, catálogo IMSS)",sector_economico_4,,,,IMSS field
-layout-2026-07-21,asg,imss_industry_level_4_code,"Identificador de sector económico a 4 posiciones (fracción, catálogo IMSS)",sector_economico_4,,,,IMSS field
-2024-12,asg,sex_code,1: hombre 2: mujer,sexo,,,,IMSS field
-layout-2026-07-21,asg,sex_code,1: hombre 2: mujer,sexo,,,,IMSS field
-2024-12,asg,registered_jobs,Puestos de trabajo afiliados al IMSS (empleos asegurados o asegurados asociados a un empleo),ta,,,,IMSS field
-layout-2026-07-21,asg,registered_jobs,Puestos de trabajo afiliados al IMSS (empleos asegurados o asegurados asociados a un empleo),ta,,,,IMSS field
-2024-12,asg,jobs_with_contribution_wage,Puestos de trabajo afiliados con un salario asociado,ta_sal,,,,IMSS field
-layout-2026-07-21,asg,jobs_with_contribution_wage,Puestos de trabajo afiliados con un salario asociado,ta_sal,,,,IMSS field
-2024-12,asg,temporary_rural_jobs,Puestos de trabajo eventuales del campo,tec,,,,IMSS field
-layout-2026-07-21,asg,temporary_rural_jobs,Puestos de trabajo eventuales del campo,tec,,,,IMSS field
-2024-12,asg,temporary_urban_jobs,Puestos de trabajo eventuales urbanos,teu,,,,IMSS field
-layout-2026-07-21,asg,temporary_urban_jobs,Puestos de trabajo eventuales urbanos,teu,,,,IMSS field
-2024-12,asg,permanent_rural_jobs,Puestos de trabajo permanentes del campo,tpc,,,,IMSS field
-layout-2026-07-21,asg,permanent_rural_jobs,Puestos de trabajo permanentes del campo,tpc,,,,IMSS field
-2024-12,asg,permanent_urban_jobs,Puestos de trabajo permanentes urbanos,tpu,,,,IMSS field
-layout-2026-07-21,asg,permanent_urban_jobs,Puestos de trabajo permanentes urbanos,tpu,,,,IMSS field
+release,table,variable,definition,source_codes,measure,comparability,descriptor,kind,short_name
+2024-12,asg,insured_total,Número de asegurados,asegurados,,,,IMSS field,insured_total
+layout-2026-07-21,asg,insured_total,Número de asegurados,asegurados,,,,IMSS field,insured_total
+2024-12,asg,imss_delegation_code,Identificador de la delegación de adscripción al IMSS,cve_delegacion,,,,IMSS field,imss_delegation_code
+layout-2026-07-21,asg,imss_delegation_code,Identificador de la delegación de adscripción al IMSS,cve_delegacion,,,,IMSS field,imss_delegation_code
+2024-12,asg,imss_state_code,Identificador de la entidad federativa (catálogo IMSS),cve_entidad,,,,IMSS field,imss_state_code
+layout-2026-07-21,asg,imss_state_code,Identificador de la entidad federativa (catálogo IMSS),cve_entidad,,,,IMSS field,imss_state_code
+2024-12,asg,imss_municipality_code,Identificador del municipio (catálogo IMSS),cve_municipio,,,,IMSS field,imss_municipality_code
+layout-2026-07-21,asg,imss_municipality_code,Identificador del municipio (catálogo IMSS),cve_municipio,,,,IMSS field,imss_municipality_code
+2024-12,asg,imss_subdelegation_code,Identificador de la subdelegación de adscripción al IMSS,cve_subdelegacion,,,,IMSS field,imss_subdelegation_code
+layout-2026-07-21,asg,imss_subdelegation_code,Identificador de la subdelegación de adscripción al IMSS,cve_subdelegacion,,,,IMSS field,imss_subdelegation_code
+2024-12,asg,daily_contribution_wage_bill_mxn,Masa salarial asociada a puestos de trabajo afiliados,masa_sal_ta,,,,IMSS field,daily_contrib_wage_bill_mxn
+layout-2026-07-21,asg,daily_contribution_wage_bill_mxn,Masa salarial asociada a puestos de trabajo afiliados,masa_sal_ta,,,,IMSS field,daily_contrib_wage_bill_mxn
+2024-12,asg,age_band_code,Identificador de rango de edad,rango_edad,,,,IMSS field,age_band_code
+layout-2026-07-21,asg,age_band_code,Identificador de rango de edad,rango_edad,,,,IMSS field,age_band_code
+2024-12,asg,imss_industry_level_1_code,"Identificador de sector económico a 1 posición (división, catálogo IMSS)",sector_economico_1,,,,IMSS field,imss_industry_level_1_code
+layout-2026-07-21,asg,imss_industry_level_1_code,"Identificador de sector económico a 1 posición (división, catálogo IMSS)",sector_economico_1,,,,IMSS field,imss_industry_level_1_code
+2024-12,asg,imss_industry_level_2_code,"Identificador de sector económico a 2 posiciones (grupo, catálogo IMSS)",sector_economico_2,,,,IMSS field,imss_industry_level_2_code
+layout-2026-07-21,asg,imss_industry_level_2_code,"Identificador de sector económico a 2 posiciones (grupo, catálogo IMSS)",sector_economico_2,,,,IMSS field,imss_industry_level_2_code
+2024-12,asg,imss_industry_level_4_code,"Identificador de sector económico a 4 posiciones (fracción, catálogo IMSS)",sector_economico_4,,,,IMSS field,imss_industry_level_4_code
+layout-2026-07-21,asg,imss_industry_level_4_code,"Identificador de sector económico a 4 posiciones (fracción, catálogo IMSS)",sector_economico_4,,,,IMSS field,imss_industry_level_4_code
+2024-12,asg,sex_code,1: hombre 2: mujer,sexo,,,,IMSS field,sex_code
+layout-2026-07-21,asg,sex_code,1: hombre 2: mujer,sexo,,,,IMSS field,sex_code
+2024-12,asg,registered_jobs,Puestos de trabajo afiliados al IMSS (empleos asegurados o asegurados asociados a un empleo),ta,,,,IMSS field,registered_jobs
+layout-2026-07-21,asg,registered_jobs,Puestos de trabajo afiliados al IMSS (empleos asegurados o asegurados asociados a un empleo),ta,,,,IMSS field,registered_jobs
+2024-12,asg,jobs_with_contribution_wage,Puestos de trabajo afiliados con un salario asociado,ta_sal,,,,IMSS field,jobs_with_contrib_wage
+layout-2026-07-21,asg,jobs_with_contribution_wage,Puestos de trabajo afiliados con un salario asociado,ta_sal,,,,IMSS field,jobs_with_contrib_wage
+2024-12,asg,temporary_rural_jobs,Puestos de trabajo eventuales del campo,tec,,,,IMSS field,temporary_rural_jobs
+layout-2026-07-21,asg,temporary_rural_jobs,Puestos de trabajo eventuales del campo,tec,,,,IMSS field,temporary_rural_jobs
+2024-12,asg,temporary_urban_jobs,Puestos de trabajo eventuales urbanos,teu,,,,IMSS field,temporary_urban_jobs
+layout-2026-07-21,asg,temporary_urban_jobs,Puestos de trabajo eventuales urbanos,teu,,,,IMSS field,temporary_urban_jobs
+2024-12,asg,permanent_rural_jobs,Puestos de trabajo permanentes del campo,tpc,,,,IMSS field,permanent_rural_jobs
+layout-2026-07-21,asg,permanent_rural_jobs,Puestos de trabajo permanentes del campo,tpc,,,,IMSS field,permanent_rural_jobs
+2024-12,asg,permanent_urban_jobs,Puestos de trabajo permanentes urbanos,tpu,,,,IMSS field,permanent_urban_jobs
+layout-2026-07-21,asg,permanent_urban_jobs,Puestos de trabajo permanentes urbanos,tpu,,,,IMSS field,permanent_urban_jobs

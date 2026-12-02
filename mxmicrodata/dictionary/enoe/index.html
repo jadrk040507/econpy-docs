@@ -315,6 +315,21 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../../../international/">
+          Browse international data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Indicators and panels</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
         <a class="docs-nav__link" href="../../../wdipy/">
           World Development Indicators
         </a>
@@ -333,6 +348,28 @@
       <li>
         <a class="docs-nav__link" href="../../../oecdpy/">
           OECD Data Explorer
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/pwt-variables/">
+          PWT variable dictionary
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/microdata/">
+          Survey microdata
         </a>
       </li>
     
@@ -598,8 +635,8 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../MICRODATA/#enoe-employment-and-occupation">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open the edition list under a module to see which periods its ranges include. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the Python names and their source inputs. See the harmonized CSV for units and comparability notes by edition.</p>
-<p>Under <strong>Original variables</strong>, a <code>source_…</code> name in <strong>Python column</strong> means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. The harmonized CSV lists both <code>short_name</code> and the default <code>variable</code> used by the reader, plus units and comparability notes by edition.</p>
+<p>Under <strong>Original variables</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <p><code>2026Q3</code> means July–September 2026. For example, <code>state_code</code> is available across the documented quarters: the original code is <code>ent</code> through <code>2025Q2</code> and <code>cve_ent</code> from <code>2025Q3</code>.</p>
 <h2 id="coe1"><code>coe1</code><a class="headerlink" href="#coe1" title="Permanent link">&para;</a></h2>
 <details class="docs-edition-list">
@@ -615,7 +652,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -2838,10 +2875,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -2928,7 +2965,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -4279,10 +4316,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -4369,7 +4406,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -4728,10 +4765,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -4818,7 +4855,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -5785,10 +5822,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -5823,7 +5860,7 @@
 <td>All (15)</td>
 </tr>
 <tr>
-<td><code>hours_worked_last_week</code></td>
+<td><code>hours_last_week</code></td>
 <td><code>hrsocup</code>, <code>dur9c</code>, <code>r_def</code>, <code>c_res</code>, <code>eda</code>, <code>clase2</code></td>
 <td>Hours worked in the reference week by an eligible employed person.</td>
 <td>All (15)</td>
@@ -5941,7 +5978,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -6196,10 +6233,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>

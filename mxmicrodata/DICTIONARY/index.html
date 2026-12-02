@@ -244,6 +244,8 @@
           
             <li><a class="docs-nav__link" href="#how-to-read-a-dictionary">How to read a dictionary</a></li>
           
+            <li><a class="docs-nav__link" href="#short-harmonized-names">Short harmonized names</a></li>
+          
             <li><a class="docs-nav__link" href="#use-the-same-name-across-editions">Use the same name across editions</a></li>
           
             <li><a class="docs-nav__link" href="#look-up-a-field-in-python">Look up a field in Python</a></li>
@@ -321,6 +323,21 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../../international/">
+          Browse international data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Indicators and panels</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
         <a class="docs-nav__link" href="../../wdipy/">
           World Development Indicators
         </a>
@@ -339,6 +356,28 @@
       <li>
         <a class="docs-nav__link" href="../../oecdpy/">
           OECD Data Explorer
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../international/pwt-variables/">
+          PWT variable dictionary
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../international/microdata/">
+          Survey microdata
         </a>
       </li>
     
@@ -573,6 +612,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#short-harmonized-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Short harmonized names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#use-the-same-name-across-editions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -655,7 +705,8 @@ to the CSV downloads for its documented releases.</p>
   <code>input_to</code> gives outputs that also use other fields, for example labor
   measures that apply eligibility checks. The <strong>harmonized fields CSV</strong>
   gives a definition, all required <code>source_codes</code>, units or population
-  universe, and comparability notes for each reviewed destination.</li>
+  universe, and comparability notes for each reviewed destination. <code>variable</code>
+  is the default reader name; <code>short_name</code> is the concise alias shown on the web.</li>
 <li><code>retained_as</code> is the text column name the default harmonized survey or
   population census output uses for a field that it does not replace.
   <code>columns=</code> on a raw reader still uses original names. <code>variables=</code> on
@@ -667,16 +718,36 @@ to the CSV downloads for its documented releases.</p>
   questionnaire wording, and imputations. The dictionary does not fill
   missing definitions from a different release.</li>
 </ul>
+<h2 id="short-harmonized-names">Short harmonized names<a class="headerlink" href="#short-harmonized-names" title="Permanent link">&para;</a></h2>
+<p>Apply <code>short_names()</code> after selecting and reading your harmonized data.
+For example, it changes <code>quarterly_current_income_mxn</code> to
+<code>qtr_current_income_mxn</code>. Existing reader arguments and default outputs use
+the default harmonized names.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">short_names</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">income</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"concentradohogar"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"municipality_id"</span><span class="p">,</span> <span class="s2">"quarterly_current_income_mxn"</span><span class="p">],</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">income</span> <span class="o">=</span> <span class="n">short_names</span><span class="p">(</span><span class="n">income</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">income</span><span class="p">[[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"municipality_id"</span><span class="p">,</span> <span class="s2">"qtr_current_income_mxn"</span><span class="p">]])</span>
+</code></pre></div>
+<p>Common abbreviations are <code>qtr</code> for quarter, <code>hh</code> for household, <code>pop</code> for
+population, and <code>mxn_mn</code> for millions of Mexican pesos. In census names,
+<code>f</code> and <code>m</code> refer to female and male counts; <code>age_15plus</code> means age 15
+or older, and <code>occ_priv</code> refers to occupied private dwellings.
+<code>income.attrs["metadata"]["column_aliases"]</code> maps each renamed column back
+to its default name for provenance. No values or units change.</p>
 <h2 id="use-the-same-name-across-editions">Use the same name across editions<a class="headerlink" href="#use-the-same-name-across-editions" title="Permanent link">&para;</a></h2>
 <p>For example, the ENOE SDem geography field was <code>ent</code> through <code>2025Q2</code>
 and became <code>cve_ent</code> in <code>2025Q3</code>. Both map to <code>state_code</code>. Select
 <code>release="all"</code> to use the same reviewed names in all supported quarters:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">people</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"enoe"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"state_code"</span><span class="p">,</span> <span class="s2">"age_years"</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">],</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">people</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="s2">"enoe"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"state_code"</span><span class="p">,</span> <span class="s2">"age_years"</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">],</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
 </code></pre></div>
 <p>Original variables can be added to the harmonized schema after checking
 that their definitions, populations, units, and codes are compatible.
@@ -684,20 +755,20 @@ Reused source names alone do not establish that they measure the same thing.</p>
 <h2 id="look-up-a-field-in-python">Look up a field in Python<a class="headerlink" href="#look-up-a-field-in-python" title="Permanent link">&para;</a></h2>
 <p>Use strings for codes, releases, and response labels. For example, after
 downloading the ENOE original and harmonized CSVs:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">base</span> <span class="o">=</span> <span class="s2">"https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enoe/"</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">original</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">base</span> <span class="o">+</span> <span class="s2">"original.csv"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">harmonized</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">base</span> <span class="o">+</span> <span class="s2">"harmonized.csv"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">quarter</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">original</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"2026Q2"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">original</span><span class="p">[</span><span class="s2">"table"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"sdem"</span><span class="p">)]</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">quarter</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">quarter</span><span class="p">[</span><span class="s2">"source_code"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"fac_tri"</span><span class="p">),</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>                  <span class="p">[</span><span class="s2">"source_code"</span><span class="p">,</span> <span class="s2">"official_label"</span><span class="p">,</span> <span class="s2">"harmonized_names"</span><span class="p">]])</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">harmonized</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">harmonized</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"2026Q2"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">harmonized</span><span class="p">[</span><span class="s2">"table"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"sdem"</span><span class="p">)</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="o">&amp;</span> <span class="n">harmonized</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"informal_main_job"</span><span class="p">),</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="p">[</span><span class="s2">"definition"</span><span class="p">,</span> <span class="s2">"source_codes"</span><span class="p">,</span> <span class="s2">"measure"</span><span class="p">,</span> <span class="s2">"comparability"</span><span class="p">],</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">base</span> <span class="o">=</span> <span class="s2">"https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enoe/"</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">original</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">base</span> <span class="o">+</span> <span class="s2">"original.csv"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">harmonized</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">base</span> <span class="o">+</span> <span class="s2">"harmonized.csv"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">quarter</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">original</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"2026Q2"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">original</span><span class="p">[</span><span class="s2">"table"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"sdem"</span><span class="p">)]</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">quarter</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">quarter</span><span class="p">[</span><span class="s2">"source_code"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"fac_tri"</span><span class="p">),</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>                  <span class="p">[</span><span class="s2">"source_code"</span><span class="p">,</span> <span class="s2">"official_label"</span><span class="p">,</span> <span class="s2">"harmonized_names"</span><span class="p">]])</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">harmonized</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">harmonized</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"2026Q2"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">harmonized</span><span class="p">[</span><span class="s2">"table"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"sdem"</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="o">&amp;</span> <span class="n">harmonized</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"informal_main_job"</span><span class="p">),</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="p">[</span><span class="s2">"definition"</span><span class="p">,</span> <span class="s2">"source_codes"</span><span class="p">,</span> <span class="s2">"measure"</span><span class="p">,</span> <span class="s2">"comparability"</span><span class="p">],</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="p">])</span>
 </code></pre></div>
 <p>See the <a href="../catalog/">release catalogue</a> for exact survey modules and their
 download locations, and the <a href="../REFERENCE/">API reference</a> for the reader

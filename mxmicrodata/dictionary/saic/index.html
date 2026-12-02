@@ -307,6 +307,21 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../../../international/">
+          Browse international data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Indicators and panels</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
         <a class="docs-nav__link" href="../../../wdipy/">
           World Development Indicators
         </a>
@@ -325,6 +340,28 @@
       <li>
         <a class="docs-nav__link" href="../../../oecdpy/">
           OECD Data Explorer
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/pwt-variables/">
+          PWT variable dictionary
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/microdata/">
+          Survey microdata
         </a>
       </li>
     
@@ -546,8 +583,8 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../SAIC/">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open the edition list under a module to see which periods its ranges include. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the Python names and their source inputs. See the harmonized CSV for units and comparability notes by edition.</p>
-<p>Under <strong>Original variables</strong>, a <code>source_…</code> name in <strong>Python column</strong> means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. The harmonized CSV lists both <code>short_name</code> and the default <code>variable</code> used by the reader, plus units and comparability notes by edition.</p>
+<p>Under <strong>Original variables</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <p>Years are economic reference years. The original dictionary comes from the national archive for each census edition.</p>
 <h2 id="economico"><code>economico</code><a class="headerlink" href="#economico" title="Permanent link">&para;</a></h2>
 <details class="docs-edition-list">
@@ -563,7 +600,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -1434,10 +1471,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -1964,7 +2001,7 @@
 <td>All (5)</td>
 </tr>
 <tr>
-<td><code>directly_dependent_personnel</code></td>
+<td><code>direct_personnel</code></td>
 <td><code>H000A</code></td>
 <td>Personal dependiente de la razón social total: Comprende al personal contratado directamente por esta razón social, de planta y eventual y no remunerado, sea o no sindicalizado, que trabajó durante el periodo de referencia para la unidad económica, sujeto a su dirección y control, cubriendo como mínimo una tercera parte de la jornada laboral de la misma. Incluye: al personal que trabajó fuera de la unidad económica bajo su control laboral y legal; a las y los trabajadores a destajo y en huelga; personas con licencia por enfermedad, vacaciones o permiso temporal. Excluye: personas pensionadas y jubiladas; personal con licencia ilimitada y personal que trabajó exclusivamente por honorarios o comisiones sin recibir un sueldo o salario fijo; así como el personal de la empresa contratada para proporcionar un servicio, como limpieza, jardinería o vigilancia, entre otros.</td>
 <td>All (5)</td>
@@ -1982,19 +2019,19 @@
 <td>All (5)</td>
 </tr>
 <tr>
-<td><code>gross_census_value_added_million_mxn</code></td>
+<td><code>gross_census_va_mxn_mn</code></td>
 <td><code>A131A</code></td>
 <td>Valor agregado censal bruto (millones de pesos): Es el valor de la producción que se añade durante el proceso de trabajo por la actividad creadora y de transformación del personal ocupado, el capital y la organización (factores de la producción), ejercida sobre los materiales que se consumen en la realización de la actividad económica. Aritméticamente, el Valor Agregado Censal Bruto (VACB) resulta de restar a la Producción Bruta Total el Consumo Intermedio. Se le llama bruto porque no se le ha deducido el consumo de capital fijo.</td>
 <td>All (5)</td>
 </tr>
 <tr>
-<td><code>gross_fixed_capital_formation_million_mxn</code></td>
+<td><code>gross_fixed_cap_form_mxn_mn</code></td>
 <td><code>A221A</code></td>
 <td>Formación bruta de capital fijo (millones de pesos): Es el valor de los activos fijos comprados y adquiridos por la unidad económica (hayan sido nacionales o importados, nuevos o usados), menos el valor de las ventas de activos fijos realizadas. Incluye: como parte de las compras de activos fijos, el valor de las renovaciones, mejoras y reformas mayores realizadas a los activos fijos que prolongaron su vida útil en más de un año o aumentaron su productividad y los activos fijos producidos por la unidad económica para uso propio.</td>
 <td>All (5)</td>
 </tr>
 <tr>
-<td><code>gross_output_million_mxn</code></td>
+<td><code>gross_output_mxn_mn</code></td>
 <td><code>A111A</code></td>
 <td>Producción bruta total (millones de pesos): Es el valor de todos los bienes y servicios producidos o comercializados por la unidad económica como resultado del ejercicio de sus actividades, comprendiendo el valor de los productos elaborados; el margen bruto de comercialización; las obras ejecutadas; los ingresos por la prestación de servicios, así como el alquiler de maquinaria y equipo, y otros bienes muebles e inmuebles; el valor de los activos fijos producidos para uso propio, entre otros. Incluye: la variación de existencias de productos en proceso. Los bienes y servicios se valoran a precios productor.</td>
 <td>All (5)</td>
@@ -2018,7 +2055,7 @@
 <td>All (5)</td>
 </tr>
 <tr>
-<td><code>intermediate_consumption_million_mxn</code></td>
+<td><code>intermed_consumption_mxn_mn</code></td>
 <td><code>A121A</code></td>
 <td>Consumo intermedio (millones de pesos): Es el importe de los bienes y servicios consumidos por la unidad económica para el desarrollo de sus actividades, tanto los materiales que se integraron físicamente a los productos obtenidos (bienes y servicios), como todos aquellos que proporcionaron las condiciones propicias para llevar a cabo la producción. Incluye: los gastos por contratación de servicios de vigilancia, intendencia, jardinería; pagos a terceros por servicios de reparación y mantenimiento corriente; los gastos por la reparación de activos fijos para uso propio, y aquéllos para mejorar las condiciones de trabajo. Excluye: las mercancías compradas para su reventa. Los bienes y servicios se valoran a precios comprador.</td>
 <td>All (5)</td>
@@ -2030,7 +2067,7 @@
 <td>All (5)</td>
 </tr>
 <tr>
-<td><code>remuneration_million_mxn</code></td>
+<td><code>remuneration_mxn_mn</code></td>
 <td><code>J000A</code></td>
 <td>Total de remuneraciones (millones de pesos): Son todos los pagos y aportaciones normales y extraordinarias, en dinero y especie, antes de cualquier deducción, para retribuir el trabajo del personal dependiente de la razón social, en forma de salarios y sueldos, prestaciones sociales y utilidades repartidas al personal, ya sea que este pago se calcule sobre la base de una jornada de trabajo o por la cantidad de trabajo desarrollado (destajo), o mediante un salario base que se complementa con comisiones por ventas u otras actividades. Incluye: las contribuciones patronales a regímenes de seguridad social, el pago realizado al personal con licencia y permiso temporal. Excluye: los pagos por liquidaciones o indemnizaciones, pagos a terceros por el suministro de personal ocupado; pagos exclusivamente de comisiones para aquel personal que no recibió un sueldo o salario fijo; pagos de honorarios por servicios profesionales contratados de manera infrecuente.</td>
 <td>All (5)</td>
@@ -2066,21 +2103,21 @@
 <td>All (5)</td>
 </tr>
 <tr>
-<td><code>total_expenditure_million_mxn</code></td>
-<td><code>A700A</code></td>
-<td>Total de gastos (millones de pesos): Es el monto total que la unidad económica destinó al consumo de bienes, servicios y otras erogaciones financieras, fiscales y donaciones sin contrapartida a personas físicas y morales.</td>
-<td>All (5)</td>
-</tr>
-<tr>
-<td><code>total_income_million_mxn</code></td>
+<td><code>total_income_mxn_mn</code></td>
 <td><code>A800A</code></td>
 <td>Total de ingresos (millones de pesos): Es el monto total que la unidad económica obtuvo por la venta de bienes, servicios, intereses, otros ingresos financieros y las donaciones recibidas sin contrapartida.</td>
 <td>All (5)</td>
 </tr>
 <tr>
-<td><code>total_investment_million_mxn</code></td>
+<td><code>total_investment_mxn_mn</code></td>
 <td><code>A211A</code></td>
 <td>Inversión total (millones de pesos): Es el incremento en activos, insumos y productos que experimentaron las unidades económicas durante el año de referencia. Se obtiene sumando a la Formación Bruta de Capital Fijo la Variación de Existencias.</td>
+<td>All (5)</td>
+</tr>
+<tr>
+<td><code>total_spending_mxn_mn</code></td>
+<td><code>A700A</code></td>
+<td>Total de gastos (millones de pesos): Es el monto total que la unidad económica destinó al consumo de bienes, servicios y otras erogaciones financieras, fiscales y donaciones sin contrapartida a personas físicas y morales.</td>
 <td>All (5)</td>
 </tr>
 </tbody>

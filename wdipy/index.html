@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/wdipy/">
       
       
-        <link rel="prev" href="../fredpy/">
+        <link rel="prev" href="../international/">
       
       
         <link rel="next" href="../pwtpy/">
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#wdipy" class="md-skip">
+        <a href="#world-development-indicators" class="md-skip">
           Skip to content
         </a>
       
@@ -236,13 +236,13 @@
         <summary>On this page</summary>
         <ul class="md-nav__list">
           
-            <li><a class="docs-nav__link" href="#install-from-github">Install from GitHub</a></li>
-          
             <li><a class="docs-nav__link" href="#find-indicators-and-countries">Find indicators and countries</a></li>
           
             <li><a class="docs-nav__link" href="#fetch-an-indicator">Fetch an indicator</a></li>
           
             <li><a class="docs-nav__link" href="#check-coverage-metadata-and-query-options">Check coverage, metadata, and query options</a></li>
+          
+            <li><a class="docs-nav__link" href="#install-from-github">Install from GitHub</a></li>
           
         </ul>
       </details>
@@ -317,6 +317,21 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../international/">
+          Browse international data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup" open>
+            <summary class="docs-nav__label">Indicators and panels</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
         <a class="docs-nav__link" href="./" aria-current="page">
           World Development Indicators
         </a>
@@ -335,6 +350,28 @@
       <li>
         <a class="docs-nav__link" href="../oecdpy/">
           OECD Data Explorer
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../international/pwt-variables/">
+          PWT variable dictionary
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../international/microdata/">
+          Survey microdata
         </a>
       </li>
     
@@ -525,34 +562,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install-from-github" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Install from GitHub
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Install from GitHub">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#with-uv" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        With uv
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#find-indicators-and-countries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -585,6 +594,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#install-from-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install from GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Install from GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With uv
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -602,26 +639,12 @@
 
 
 
-<h1 id="wdipy">wdipy<a class="headerlink" href="#wdipy" title="Permanent link">&para;</a></h1>
-<p>Fetch annual <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators (WDI)</a>
-from the World Bank Indicators API v2 (source <code>2</code>). No API key is required.</p>
-<h2 id="install-from-github">Install from GitHub<a class="headerlink" href="#install-from-github" title="Permanent link">&para;</a></h2>
-<p>Requires Python 3.11+ and access to this private repository.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/jadrk040507/econpy.git
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>econpy/wdipy
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>.<span class="w"> </span>.venv/bin/activate
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>python<span class="w"> </span>example.py
-</code></pre></div>
-<p>Or, with Git credentials that can access the repository:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'git+https://github.com/jadrk040507/econpy.git#subdirectory=wdipy'</span>
-</code></pre></div>
-<h3 id="with-uv">With uv<a class="headerlink" href="#with-uv" title="Permanent link">&para;</a></h3>
-<p>Run this from your own project directory with Git credentials that can access
-the private repository:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'wdipy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=wdipy'</span>
-</code></pre></div>
+<h1 id="world-development-indicators">World Development Indicators<a class="headerlink" href="#world-development-indicators" title="Permanent link">&para;</a></h1>
+<p><code>wdipy</code> reads annual <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a>
+from the World Bank Indicators API v2 (source <code>2</code>). One row identifies
+an indicator, an economy or aggregate, and a year. No API key is required.</p>
+<p><a href="#install-from-github">Install <code>wdipy</code></a> ·
+<a href="https://jadrk040507.github.io/econpy-docs/international/microdata/#world-bank-households-and-establishments">Find World Bank survey microdata</a></p>
 <h2 id="find-indicators-and-countries">Find indicators and countries<a class="headerlink" href="#find-indicators-and-countries" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://databank.worldbank.org/source/world-development-indicators">WDI DataBank</a>
 lists indicators by name and topic. The <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD">indicator page for real GDP</a>,
@@ -638,34 +661,42 @@ includes individual economies and aggregates. <code>wdipy</code> is limited to W
 </thead>
 <tbody>
 <tr>
-<td>GDP in constant US dollars</td>
-<td><code>"NY.GDP.MKTP.KD"</code></td>
+<td>GDP in constant 2015 US dollars</td>
+<td><a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD"><code>NY.GDP.MKTP.KD</code></a></td>
+</tr>
+<tr>
+<td>GDP growth, annual percent</td>
+<td><a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"><code>NY.GDP.MKTP.KD.ZG</code></a></td>
 </tr>
 <tr>
 <td>Total population</td>
-<td><code>"SP.POP.TOTL"</code></td>
+<td><a href="https://data.worldbank.org/indicator/SP.POP.TOTL"><code>SP.POP.TOTL</code></a></td>
 </tr>
 <tr>
 <td>Consumer-price inflation, annual percent</td>
-<td><code>"FP.CPI.TOTL.ZG"</code></td>
+<td><a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"><code>FP.CPI.TOTL.ZG</code></a></td>
 </tr>
 <tr>
-<td>GDP per capita at PPP, constant international dollars</td>
-<td><code>"NY.GDP.PCAP.PP.KD"</code></td>
+<td>GDP per capita at PPP, constant 2021 international dollars</td>
+<td><a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"><code>NY.GDP.PCAP.PP.KD</code></a></td>
 </tr>
 </tbody>
 </table>
+<p>For the full current catalogue, use <a href="https://databank.worldbank.org/source/world-development-indicators">WDI DataBank</a>.
+For source notes without fetching any observations, use the World Bank's
+<a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries">indicator API</a>;
+for example, <a href="https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.KD?source=2&amp;format=json">the GDP indicator record scoped to source <code>2</code></a>.</p>
 <h2 id="fetch-an-indicator">Fetch an indicator<a class="headerlink" href="#fetch-an-indicator" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">wdipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">df</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span><span class="o">.</span><span class="n">series</span><span class="p">(</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="s2">"NY.GDP.MKTP.KD"</span><span class="p">,</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">country</span><span class="o">=</span><span class="p">[</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="s2">"USA"</span><span class="p">],</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2000-01-01"</span><span class="p">,</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-12-31"</span><span class="p">,</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">tail</span><span class="p">())</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"raw"</span><span class="p">][</span><span class="s2">"name"</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">wdipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">df</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span><span class="o">.</span><span class="n">series</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"NY.GDP.MKTP.KD"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">country</span><span class="o">=</span><span class="p">[</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="s2">"USA"</span><span class="p">],</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2000-01-01"</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-12-31"</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">tail</span><span class="p">())</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"raw"</span><span class="p">][</span><span class="s2">"name"</span><span class="p">])</span>
 </code></pre></div>
 <p>Pass a single code such as <code>"MEX"</code>, a list of codes, or <code>"all"</code>. The World Bank
 includes regional and income aggregates in <code>"all"</code>; <code>"WLD"</code> explicitly requests
@@ -678,28 +709,37 @@ not fill, aggregate, or rescale observations. Metadata includes the indicator
 record, source, update date, and unit when explicitly reported. When <code>unit</code>
 is absent, check <code>raw["name"]</code> and <code>raw["sourceNote"]</code>.</p>
 <h2 id="check-coverage-metadata-and-query-options">Check coverage, metadata, and query options<a class="headerlink" href="#check-coverage-metadata-and-query-options" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"country_code"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">first_returned</span><span class="o">=</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">last_returned</span><span class="o">=</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">returned_rows</span><span class="o">=</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">years_with_values</span><span class="o">=</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">))</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">metadata</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">]</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"last_updated"</span><span class="p">],</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"raw"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sourceNote"</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"country_code"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">first_returned</span><span class="o">=</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">last_returned</span><span class="o">=</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">returned_rows</span><span class="o">=</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">years_with_values</span><span class="o">=</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">))</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">metadata</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">]</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"last_updated"</span><span class="p">],</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"raw"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sourceNote"</span><span class="p">))</span>
 </code></pre></div>
 <p>The query key is <code>series_id</code>, <code>country_code</code>, and <code>date</code>. For an annual
 series, use <code>start="2020-01-01"</code> to include 2020; <code>start="2020-02-01"</code>
 excludes that row. A country and period may be returned with an empty
 value. With <code>country="all"</code>, choose your analytical sample before
 aggregating; countries, regions, and income groups can overlap.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Client()
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Client.series(series_id, *, country, start=None, end=None)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Client()
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Client.series(series_id, *, country, start=None, end=None)
 </code></pre></div>
 <p>The client follows API pagination automatically. It reads the current
 WDI source; <code>last_updated</code> is the update date reported for the response,
 not a historical vintage or a per-observation release date. Invalid
 arguments raise <code>ValueError</code>; service errors or inconsistent responses
 raise <code>wdipy.APIError</code>.</p>
+<h2 id="install-from-github">Install from GitHub<a class="headerlink" href="#install-from-github" title="Permanent link">&para;</a></h2>
+<p>Requires Python 3.11+ and Git credentials with access to this private repository.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'git+https://github.com/jadrk040507/econpy.git#subdirectory=wdipy'</span>
+</code></pre></div>
+<h3 id="with-uv">With uv<a class="headerlink" href="#with-uv" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s1">'wdipy @ git+https://github.com/jadrk040507/econpy.git@main#subdirectory=wdipy'</span>
+</code></pre></div>
+<p>From a local clone, run <code>python -m pip install -e ./wdipy</code>, then
+<code>python wdipy/example.py</code> from the repository root.</p>
 <p>The code is <a href="../license/">MIT licensed</a>. Indicator data remains subject to the
 <a href="https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets">World Bank dataset terms</a>.</p>
 
@@ -737,7 +777,7 @@ raise <code>wdipy.APIError</code>.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../fredpy/" class="md-footer__link md-footer__link--prev" aria-label="Previous: FRED and ALFRED">
+          <a href="../international/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Browse international data">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -747,7 +787,7 @@ raise <code>wdipy.APIError</code>.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                FRED and ALFRED
+                Browse international data
               </div>
             </div>
           </a>

@@ -311,6 +311,21 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../../../international/">
+          Browse international data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Indicators and panels</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
         <a class="docs-nav__link" href="../../../wdipy/">
           World Development Indicators
         </a>
@@ -329,6 +344,28 @@
       <li>
         <a class="docs-nav__link" href="../../../oecdpy/">
           OECD Data Explorer
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/pwt-variables/">
+          PWT variable dictionary
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/microdata/">
+          Survey microdata
         </a>
       </li>
     
@@ -572,8 +609,8 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../ENCO/">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open the edition list under a module to see which periods its ranges include. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the Python names and their source inputs. See the harmonized CSV for units and comparability notes by edition.</p>
-<p>Under <strong>Original variables</strong>, a <code>source_…</code> name in <strong>Python column</strong> means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. The harmonized CSV lists both <code>short_name</code> and the default <code>variable</code> used by the reader, plus units and comparability notes by edition.</p>
+<p>Under <strong>Original variables</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <h2 id="cb"><code>cb</code><a class="headerlink" href="#cb" title="Permanent link">&para;</a></h2>
 <details class="docs-edition-list">
 <summary>9 documented editions · 2021-04 to 2021-12</summary>
@@ -588,7 +625,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -859,10 +896,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -879,19 +916,19 @@
 <td>All (9)</td>
 </tr>
 <tr>
-<td><code>durable_purchase_possibilities_code</code></td>
+<td><code>durable_purchase_code</code></td>
 <td><code>p8</code></td>
 <td>Pregunta 8. Comparando la situación económica actual con la de hace un año, ¿cómo considera en el momento actual las posibilidades de que usted o alguno de los integrantes de este hogar realice compras tales como muebles, televisor, lavadora, otros aparatos electrodomésticos, etc...?</td>
 <td>All (9)</td>
 </tr>
 <tr>
-<td><code>household_economy_expected_code</code></td>
+<td><code>hh_econ_expect_code</code></td>
 <td><code>p4</code></td>
 <td>Pregunta 4. ¿Cómo considera usted que será la situación económica de los miembros de este hogar dentro de 12 meses, respecto a la actual?</td>
 <td>All (9)</td>
 </tr>
 <tr>
-<td><code>household_economy_now_code</code></td>
+<td><code>hh_econ_now_code</code></td>
 <td><code>p3</code></td>
 <td>Pregunta 3. Comparada con la situación económica que los miembros de este hogar tenían hace 12 meses, ¿Cómo cree que que es su situación en este momento?</td>
 <td>All (9)</td>
@@ -915,13 +952,13 @@
 <td>All (9)</td>
 </tr>
 <tr>
-<td><code>national_economy_expected_code</code></td>
+<td><code>nat_econ_expect_code</code></td>
 <td><code>p6</code></td>
 <td>Pregunta 6. ¿Cómo considera usted que será la condición económica del país dentro de 12 meses respecto de la actual situación?</td>
 <td>All (9)</td>
 </tr>
 <tr>
-<td><code>national_economy_now_code</code></td>
+<td><code>nat_econ_now_code</code></td>
 <td><code>p5</code></td>
 <td>Pregunta 5. ¿Cómo considera usted la situación económica del país hoy en día comparada con la de hace 12 meses?</td>
 <td>All (9)</td>
@@ -979,7 +1016,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -1290,10 +1327,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -1380,7 +1417,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -1691,10 +1728,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>

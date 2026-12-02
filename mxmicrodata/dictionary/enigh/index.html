@@ -339,6 +339,21 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../../../international/">
+          Browse international data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        
+          <details class="docs-nav__subgroup">
+            <summary class="docs-nav__label">Indicators and panels</summary>
+            <ul class="md-nav__list">
+  
+    
+      <li>
         <a class="docs-nav__link" href="../../../wdipy/">
           World Development Indicators
         </a>
@@ -357,6 +372,28 @@
       <li>
         <a class="docs-nav__link" href="../../../oecdpy/">
           OECD Data Explorer
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/pwt-variables/">
+          PWT variable dictionary
+        </a>
+      </li>
+    
+  
+</ul>
+          </details>
+        
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../../international/microdata/">
+          Survey microdata
         </a>
       </li>
     
@@ -754,8 +791,8 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../MICRODATA/#enigh-household-income-and-expenditure-new-series">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open the edition list under a module to see which periods its ranges include. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the Python names and their source inputs. See the harmonized CSV for units and comparability notes by edition.</p>
-<p>Under <strong>Original variables</strong>, a <code>source_…</code> name in <strong>Python column</strong> means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. The harmonized CSV lists both <code>short_name</code> and the default <code>variable</code> used by the reader, plus units and comparability notes by edition.</p>
+<p>Under <strong>Original variables</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <p>INEGI codebooks: <a href="https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/889463910626.pdf">2022</a> and <a href="https://www.inegi.org.mx/contenidos/programas/enigh/nc/2024/microdatos/889463924494.pdf">2024</a>.</p>
 <h2 id="agro"><code>agro</code><a class="headerlink" href="#agro" title="Permanent link">&para;</a></h2>
 <details class="docs-edition-list">
@@ -771,7 +808,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -1498,10 +1535,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -1530,7 +1567,7 @@
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_income_mxn</code></td>
+<td><code>qtr_income_mxn</code></td>
 <td><code>ing_tri</code></td>
 <td>Ingreso trimestral normalizado dependiendo de Nú la decena de levantamiento. (2022)<br>Ingreso trimestral normalizado dependiendo de la decena de levantamiento. (2024)</td>
 <td>All (2)</td>
@@ -1552,7 +1589,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -1703,10 +1740,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -1751,7 +1788,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -1830,10 +1867,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -1878,7 +1915,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -2133,10 +2170,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -2181,7 +2218,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -3892,10 +3929,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -3942,61 +3979,61 @@
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_current_income_mxn</code></td>
+<td><code>qtr_current_income_mxn</code></td>
 <td><code>ing_cor</code></td>
 <td>C Suma de los ingresos por trabajo, los provenientes de rentas, de transferencias, de estimación del alquiler y de otros ingresos. (2022)<br>Co Suma de los ingresos por trabajo, los provenientes de rentas, de transferencias, de estimación del alquiler y de otros ingresos. (2024)</td>
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_imputed_rent_mxn</code></td>
-<td><code>estim_alqu</code></td>
-<td>El valor estimado del alquiler que el hogar habría de pagar en el mercado por contar con Constr un alojamiento del mismo tamaño, calidad y ubicación. Esta estimación la realiza el propio informante con base en su apreciación del valor de mercado de la renta de su vivienda.</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>quarterly_independent_work_income_mxn</code></td>
-<td><code>negocio</code></td>
-<td>Los ingresos por trabajo independiente son todas aquellas entradas en efectivo o en Const especie que los integrantes del hogar reciben regularmente por su desempeño como trabajadores independientes en su trabajo principal o, si es el caso, en su trabajo secundario. (2022)<br>Los ingresos por trabajo independiente son todas aquellas entradas en efectivo o en Con especie que los integrantes del hogar reciben regularmente por su desempeño como trabajadores independientes en su trabajo principal o, si es el caso, en su trabajo secundario. (2024)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>quarterly_labor_income_mxn</code></td>
-<td><code>ingtrab</code></td>
-<td>C Suma del ingreso obtenido por trabajo, como subordinado, como independiente y de otros trabajos. (2022)<br>Co Suma del ingreso obtenido por trabajo, como subordinado, como independiente y de otros trabajos. (2024)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>quarterly_monetary_expenditure_mxn</code></td>
-<td><code>gasto_mon</code></td>
-<td>Es la suma de los gastos regulares que directamente hacen los hogares en bienes y servicios para su consumo.</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>quarterly_pension_income_mxn</code></td>
-<td><code>jubilacion</code></td>
-<td>Jubilaciones y pensiones. (2022)<br>Co Jubilaciones y pensiones.1/ (2024)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>quarterly_property_income_mxn</code></td>
-<td><code>rentas</code></td>
-<td>La renta de la propiedad agrupa todos los Con ingresos que reciben los integrantes del hogar derivados de la posesión de activos financieros o tangibles que han puesto a disposición de otras unidades institucionales.</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>quarterly_remittances_mxn</code></td>
-<td><code>remesas</code></td>
-<td>Ingresos provenientes de otros países. (2022)<br>Co Ingresos provenientes de otros países. (2024)</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>quarterly_subordinate_work_income_mxn</code></td>
+<td><code>qtr_employee_income_mxn</code></td>
 <td><code>trabajo</code></td>
 <td>Son las remuneraciones por trabajo Cons subordinado. Está compuesta por los sueldos, las comisiones, aguinaldo, indemnizaciones del trabajo y remuneraciones en especie.</td>
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_transfers_mxn</code></td>
+<td><code>qtr_imputed_rent_mxn</code></td>
+<td><code>estim_alqu</code></td>
+<td>El valor estimado del alquiler que el hogar habría de pagar en el mercado por contar con Constr un alojamiento del mismo tamaño, calidad y ubicación. Esta estimación la realiza el propio informante con base en su apreciación del valor de mercado de la renta de su vivienda.</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>qtr_labor_income_mxn</code></td>
+<td><code>ingtrab</code></td>
+<td>C Suma del ingreso obtenido por trabajo, como subordinado, como independiente y de otros trabajos. (2022)<br>Co Suma del ingreso obtenido por trabajo, como subordinado, como independiente y de otros trabajos. (2024)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>qtr_monetary_spend_mxn</code></td>
+<td><code>gasto_mon</code></td>
+<td>Es la suma de los gastos regulares que directamente hacen los hogares en bienes y servicios para su consumo.</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>qtr_pension_income_mxn</code></td>
+<td><code>jubilacion</code></td>
+<td>Jubilaciones y pensiones. (2022)<br>Co Jubilaciones y pensiones.1/ (2024)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>qtr_property_income_mxn</code></td>
+<td><code>rentas</code></td>
+<td>La renta de la propiedad agrupa todos los Con ingresos que reciben los integrantes del hogar derivados de la posesión de activos financieros o tangibles que han puesto a disposición de otras unidades institucionales.</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>qtr_remittances_mxn</code></td>
+<td><code>remesas</code></td>
+<td>Ingresos provenientes de otros países. (2022)<br>Co Ingresos provenientes de otros países. (2024)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>qtr_self_emp_income_mxn</code></td>
+<td><code>negocio</code></td>
+<td>Los ingresos por trabajo independiente son todas aquellas entradas en efectivo o en Const especie que los integrantes del hogar reciben regularmente por su desempeño como trabajadores independientes en su trabajo principal o, si es el caso, en su trabajo secundario. (2022)<br>Los ingresos por trabajo independiente son todas aquellas entradas en efectivo o en Con especie que los integrantes del hogar reciben regularmente por su desempeño como trabajadores independientes en su trabajo principal o, si es el caso, en su trabajo secundario. (2024)</td>
+<td>All (2)</td>
+</tr>
+<tr>
+<td><code>qtr_transfers_mxn</code></td>
 <td><code>transfer</code></td>
 <td>Las transferencias son las entradas en efectivo Con o en especie recibidas por los integrantes del hogar y por las cuales el proveedor o donante no demanda retribución de ninguna naturaleza.</td>
 <td>All (2)</td>
@@ -4024,7 +4061,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -4207,10 +4244,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -4227,7 +4264,7 @@
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_capital_and_financial_outlay_mxn</code></td>
+<td><code>qtr_cap_fin_outlay_mxn</code></td>
 <td><code>ero_tri</code></td>
 <td>Erogaciones financieras y de capital trimestra normalizadas de acuerdo con la decena de levantamiento, solo se trimestralizaron las erogaciones realizadas en el periodo de referencia. (2022)<br>Erogaciones financieras y de capital trimestrales normalizadas de acuerdo con la decena de levantamiento, solo se trimestralizaron las erogaciones realizadas en el periodo de referencia. (2024)</td>
 <td>All (2)</td>
@@ -4249,7 +4286,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -4584,10 +4621,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -4616,7 +4653,7 @@
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_monetary_expenditure_mxn</code></td>
+<td><code>qtr_monetary_spend_mxn</code></td>
 <td><code>gasto_tri</code></td>
 <td>Gasto trimestral normalizado de acuerdo a la decena de levantamiento, solo se trimestralizaron los gastos realizados en el periodo de referencia. (2022)<br>Gasto trimestral normalizado de acuerdo a la decena de levantamiento. (2024)</td>
 <td>All (2)</td>
@@ -4644,7 +4681,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -4931,10 +4968,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -4969,7 +5006,7 @@
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_monetary_expenditure_mxn</code></td>
+<td><code>qtr_monetary_spend_mxn</code></td>
 <td><code>gasto_tri</code></td>
 <td>Gasto trimestral normalizado de acuerdo a la decena de levantamiento.</td>
 <td>All (2)</td>
@@ -4997,7 +5034,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -5068,10 +5105,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -5088,7 +5125,7 @@
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_monetary_expenditure_mxn</code></td>
+<td><code>qtr_monetary_spend_mxn</code></td>
 <td><code>gasto_tri</code></td>
 <td>Gasto en tarjetas trimestral normalizado de acuerdo a la decena de levantamiento.</td>
 <td>All (2)</td>
@@ -5110,7 +5147,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -6741,10 +6778,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -6795,7 +6832,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -7018,10 +7055,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -7062,7 +7099,7 @@
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_income_mxn</code></td>
+<td><code>qtr_income_mxn</code></td>
 <td><code>ing_tri</code></td>
 <td>Ingreso trimestral normalizado de acuerdo con la decena de levantamiento.</td>
 <td>All (2)</td>
@@ -7090,7 +7127,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -7265,10 +7302,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -7297,7 +7334,7 @@
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_income_mxn</code></td>
+<td><code>qtr_income_mxn</code></td>
 <td><code>ing_tri</code></td>
 <td>Ingreso trimestral</td>
 <td>All (2)</td>
@@ -7319,7 +7356,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -8702,10 +8739,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -8734,7 +8771,7 @@
 <td>All (2)</td>
 </tr>
 <tr>
-<td><code>quarterly_income_mxn</code></td>
+<td><code>qtr_income_mxn</code></td>
 <td><code>ing_tri</code></td>
 <td>Ingresos trimestrales normalizados generados por el negocio.</td>
 <td>All (2)</td>
@@ -8756,7 +8793,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -8979,10 +9016,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -9027,7 +9064,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -11506,10 +11543,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -11578,7 +11615,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -12281,10 +12318,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -12313,6 +12350,12 @@
 <td>All (2)</td>
 </tr>
 <tr>
+<td><code>job_weekly_hours_prev_month</code></td>
+<td><code>htrab</code></td>
+<td>Número de horas que trabajó a la semana.</td>
+<td>All (2)</td>
+</tr>
+<tr>
 <td><code>person_line</code></td>
 <td><code>numren</code></td>
 <td>Número consecutivo en el registro de personas integrantes del hogar.</td>
@@ -12328,12 +12371,6 @@
 <td><code>survey_weight</code></td>
 <td><code>factor</code></td>
 <td>Factor de expansión.</td>
-<td>All (2)</td>
-</tr>
-<tr>
-<td><code>weekly_hours_in_job_last_month</code></td>
-<td><code>htrab</code></td>
-<td>Número de horas que trabajó a la semana.</td>
 <td>All (2)</td>
 </tr>
 </tbody>
@@ -12353,7 +12390,7 @@
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
-<th>Python column</th>
+<th>Returned as</th>
 <th>Input to</th>
 <th>Editions</th>
 </tr>
@@ -13192,10 +13229,10 @@
 <table>
 <thead>
 <tr>
-<th>Python column</th>
+<th>Harmonized name</th>
 <th>Original inputs</th>
 <th>Definition</th>
-<th>Available in</th>
+<th>Editions</th>
 </tr>
 </thead>
 <tbody>
