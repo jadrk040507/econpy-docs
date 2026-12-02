@@ -345,16 +345,87 @@
   border-top: 1px solid var(--docs-rail);
 }
 
+.md-typeset .docs-harmonized-table table:not([class]) {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.docs-harmonized-table thead th:nth-child(1) { width: 22%; }
+.docs-harmonized-table thead th:nth-child(2) { width: 24%; }
+.docs-harmonized-table thead th:nth-child(3) { width: 40%; }
+.docs-harmonized-table thead th:nth-child(4) { width: 14%; }
+
+.docs-harmonized-table :is(th, td) {
+  overflow-wrap: anywhere;
+}
+
 .docs-harmonized-table .docs-var-label {
   display: none;
 }
 
+.docs-var-coverage,
+.docs-var-variant > small {
+  display: block;
+  color: var(--md-default-fg-color--light);
+  font-weight: 700;
+}
+
+.docs-var-variant + .docs-var-variant {
+  margin-top: .5rem;
+}
+
+.md-typeset .docs-harmonized-table .docs-value-codes,
+.md-typeset .docs-harmonized-table .docs-value-codes > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .md-typeset :is(.docs-edition-list, .docs-variable-list) {
-  margin-block: .75rem 1rem;
-  border-color: var(--docs-rail);
+  margin-block: .25rem .5rem;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
 }
 
 .md-typeset :is(.docs-edition-list, .docs-variable-list) > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: .45rem .25rem .45rem .85rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.md-typeset :is(.docs-edition-list, .docs-variable-list) > summary::before,
+.md-typeset :is(.docs-edition-list, .docs-variable-list) > summary::after {
+  display: none;
+}
+
+.md-typeset .docs-edition-list > summary {
+  padding-block: .3rem;
+  color: var(--md-default-fg-color--light);
+  font-weight: 500;
+}
+
+.md-typeset .docs-variable-list > summary {
+  color: var(--docs-accent);
+}
+
+.md-typeset .docs-variable-list > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.md-typeset .docs-value-list {
+  margin-block: .3rem .1rem;
+  border-color: var(--docs-rail);
+}
+
+.md-typeset .docs-value-list > summary {
   padding-inline-start: .75rem;
   border-color: var(--docs-rail);
   background: var(--docs-surface);
@@ -363,12 +434,16 @@
   font-weight: 740;
 }
 
-.md-typeset :is(.docs-edition-list, .docs-variable-list) > summary::before {
+.md-typeset .docs-value-list > summary::before {
   display: none;
 }
 
-.md-typeset :is(.docs-edition-list, .docs-variable-list) > summary::after {
+.md-typeset .docs-value-list > summary::after {
   background-color: currentColor;
+}
+
+.md-typeset .docs-value-list :is(.docs-value-codes, .docs-var-variant) {
+  margin-block: .35rem;
 }
 
 .md-typeset mark[data-md-highlight] {
@@ -499,7 +574,7 @@
   }
 
   .md-typeset .docs-harmonized-table table:not([class]) {
-    width: 100%;
+    display: block;
   }
 
   .docs-harmonized-table thead {
@@ -518,12 +593,8 @@
 
   .docs-harmonized-table tbody tr {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "name name"
-      "definition definition"
-      "inputs editions";
-    gap: .2rem .75rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
     padding: .6rem .75rem;
   }
 
@@ -540,13 +611,8 @@
   }
 
   .docs-harmonized-table tbody th {
-    grid-area: name;
     font-size: .85rem;
   }
-
-  .docs-harmonized-table tbody td:nth-child(2) { grid-area: inputs; }
-  .docs-harmonized-table tbody td:nth-child(3) { grid-area: definition; }
-  .docs-harmonized-table tbody td:nth-child(4) { grid-area: editions; }
 
   .docs-harmonized-table .docs-var-label {
     display: inline;
@@ -554,6 +620,11 @@
     color: var(--md-default-fg-color--light);
     font-size: .68rem;
     font-weight: 750;
+  }
+
+  .md-typeset :is(.docs-variable-list, .docs-edition-list, .docs-value-list) > summary {
+    min-block-size: 44px;
+    align-content: center;
   }
 
   .md-typeset pre > code {

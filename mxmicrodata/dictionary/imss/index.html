@@ -582,27 +582,27 @@
 <h1 id="imss-asg-employment-variable-dictionary">IMSS · ASG employment variable dictionary<a class="headerlink" href="#imss-asg-employment-variable-dictionary" title="Permanent link">&para;</a></h1>
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../IMSS/">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
-<p>Each module below covers <strong>all documented editions</strong>. Open the edition list under a module to see which periods its ranges include. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. The harmonized CSV lists both <code>short_name</code> and the default <code>variable</code> used by the reader, plus units and comparability notes by edition.</p>
-<p>Under <strong>Original variables</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
+<p>Each module below covers <strong>all documented editions</strong>. Open <strong>Coverage</strong> under a module to see the exact list of periods. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
+<p>Under <strong>Original fields</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <p>The <a href="https://datos.imss.gob.mx/dataset/diccionario-de-datos-puestos-de-trabajo-afiliados-y-asegurados-sin-un-empleo-asociado">official IMSS workbook</a> has the original definitions and dimension codes. <code>layout-2026-07-21</code> is the workbook's update, not a data month. <code>2024-12</code> is a checked monthly header with definitions from that workbook. Check later or earlier actual headers before assuming the same columns.</p>
 <h2 id="asg"><code>asg</code><a class="headerlink" href="#asg" title="Permanent link">&para;</a></h2>
 <details class="docs-edition-list">
-<summary>2 documented editions · 2024-12 to layout-2026-07-21</summary>
+<summary>Coverage: 2024-12–layout-2026-07-21 <small>(2 editions)</small></summary>
 <p>2024-12, layout-2026-07-21</p>
 </details>
 
 <details class="docs-variable-list">
-<summary>Original variables (30 source names)</summary>
+<summary>Original fields <small>(30)</small></summary>
 <table>
 <thead>
 <tr>
 <th>Original code</th>
 <th>Official label</th>
 <th>Definition</th>
+<th>Published values</th>
 <th>Returned as</th>
 <th>Input to</th>
-<th>Editions</th>
 </tr>
 </thead>
 <tbody>
@@ -610,241 +610,281 @@
 <td><code>asegurados</code></td>
 <td></td>
 <td>Número de asegurados</td>
+<td></td>
 <td><code>insured_total</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>cve_delegacion</code></td>
 <td></td>
 <td>Identificador de la delegación de adscripción al IMSS</td>
+<td></td>
 <td><code>imss_delegation_code</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>cve_entidad</code></td>
 <td></td>
 <td>Identificador de la entidad federativa (catálogo IMSS)</td>
+<td></td>
 <td><code>imss_state_code</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>cve_municipio</code></td>
 <td></td>
 <td>Identificador del municipio (catálogo IMSS)</td>
+<td></td>
 <td><code>imss_municipality_code</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>cve_subdelegacion</code></td>
 <td></td>
 <td>Identificador de la subdelegación de adscripción al IMSS</td>
+<td></td>
 <td><code>imss_subdelegation_code</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>masa_sal_ta</code></td>
 <td></td>
 <td>Masa salarial asociada a puestos de trabajo afiliados</td>
+<td></td>
 <td><code>daily_contribution_wage_bill_mxn</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>masa_sal_tec</code></td>
 <td></td>
 <td>Masa salarial asociada a puestos de trabajo eventuales del campo</td>
+<td></td>
 <td><code>source__masa_sal_tec</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>masa_sal_teu</code></td>
 <td></td>
 <td>Masa salarial asociada a puestos de trabajo eventuales urbanos</td>
+<td></td>
 <td><code>source__masa_sal_teu</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>masa_sal_tpc</code></td>
 <td></td>
 <td>Masa salarial asociada a puestos de trabajo permanentes del campo</td>
+<td></td>
 <td><code>source__masa_sal_tpc</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>masa_sal_tpu</code></td>
 <td></td>
 <td>Masa salarial asociada a puestos de trabajo permanentes urbanos</td>
+<td></td>
 <td><code>source__masa_sal_tpu</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>no_trabajadores</code></td>
 <td></td>
 <td>Asegurados sin un empleo asociado</td>
+<td></td>
 <td><code>source__no_trabajadores</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
-<td><code>ptpd</code></td>
+<td><code>ptpd</code><small class="docs-var-coverage">layout-2026-07-21</small></td>
 <td></td>
 <td>Identificador de trabajador de plataforma digital 1: Es trabajador de plataforma 0: No es trabajador de plataforma</td>
+<td><code>0</code> — No es trabajador de plataforma digital<br><code>1</code> — Es trabajador de plataforma digital</td>
 <td><code>source__ptpd</code></td>
 <td>—</td>
-<td>layout-2026-07-21</td>
 </tr>
 <tr>
-<td><code>rango_edad</code></td>
+<td><code>rango_edad</code><small class="docs-var-coverage">2024-12</small></td>
 <td></td>
 <td>Identificador de rango de edad</td>
+<td></td>
 <td><code>age_band_code</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
-<td><code>rango_salarial</code></td>
+<td><code>rango_edad</code><small class="docs-var-coverage">layout-2026-07-21</small></td>
+<td></td>
+<td>Identificador de rango de edad</td>
+<td><a href="../provider-value-labels.csv">15 code labels (CSV)</a></td>
+<td><code>age_band_code</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rango_salarial</code><small class="docs-var-coverage">2024-12</small></td>
 <td></td>
 <td>Identificador de rango salarial</td>
+<td></td>
 <td><code>source__rango_salarial</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
-<td><code>rango_uma</code></td>
+<td><code>rango_salarial</code><small class="docs-var-coverage">layout-2026-07-21</small></td>
+<td></td>
+<td>Identificador de rango salarial</td>
+<td><a href="../provider-value-labels.csv">26 code labels (CSV)</a></td>
+<td><code>source__rango_salarial</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rango_uma</code><small class="docs-var-coverage">2024-12</small></td>
 <td></td>
 <td>identificador del rango de la unidad de medida de actualización (UMA). A partir de febrero de 2017</td>
+<td></td>
 <td><code>source__rango_uma</code></td>
 <td>—</td>
-<td>All (2)</td>
+</tr>
+<tr>
+<td><code>rango_uma</code><small class="docs-var-coverage">layout-2026-07-21</small></td>
+<td></td>
+<td>identificador del rango de la unidad de medida de actualización (UMA). A partir de febrero de 2017</td>
+<td><a href="../provider-value-labels.csv">26 code labels (CSV)</a></td>
+<td><code>source__rango_uma</code></td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>sector_economico_1</code></td>
 <td></td>
 <td>Identificador de sector económico a 1 posición (división, catálogo IMSS)</td>
+<td></td>
 <td><code>imss_industry_level_1_code</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>sector_economico_2</code></td>
 <td></td>
 <td>Identificador de sector económico a 2 posiciones (grupo, catálogo IMSS)</td>
+<td></td>
 <td><code>imss_industry_level_2_code</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>sector_economico_4</code></td>
 <td></td>
 <td>Identificador de sector económico a 4 posiciones (fracción, catálogo IMSS)</td>
+<td></td>
 <td><code>imss_industry_level_4_code</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
-<td><code>sexo</code></td>
+<td><code>sexo</code><small class="docs-var-coverage">2024-12</small></td>
 <td></td>
 <td>1: hombre 2: mujer</td>
+<td></td>
 <td><code>sex_code</code></td>
 <td>—</td>
-<td>All (2)</td>
+</tr>
+<tr>
+<td><code>sexo</code><small class="docs-var-coverage">layout-2026-07-21</small></td>
+<td></td>
+<td>1: hombre 2: mujer</td>
+<td><code>1</code> — Hombre<br><code>2</code> — Mujer<br><code>3</code> — No binario</td>
+<td><code>sex_code</code></td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>ta</code></td>
 <td></td>
 <td>Puestos de trabajo afiliados al IMSS (empleos asegurados o asegurados asociados a un empleo)</td>
+<td></td>
 <td><code>registered_jobs</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>ta_sal</code></td>
 <td></td>
 <td>Puestos de trabajo afiliados con un salario asociado</td>
+<td></td>
 <td><code>jobs_with_contribution_wage</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
-<td><code>tamaño_patron</code></td>
+<td><code>tamaño_patron</code><small class="docs-var-coverage">2024-12</small></td>
 <td></td>
 <td>Identificador del rango de tamaño del registro patronal</td>
+<td></td>
 <td><code>source__tamaño_patron</code></td>
 <td>—</td>
-<td>All (2)</td>
+</tr>
+<tr>
+<td><code>tamaño_patron</code><small class="docs-var-coverage">layout-2026-07-21</small></td>
+<td></td>
+<td>Identificador del rango de tamaño del registro patronal</td>
+<td><a href="../provider-value-labels.csv">8 code labels (CSV)</a></td>
+<td><code>source__tamaño_patron</code></td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>tec</code></td>
 <td></td>
 <td>Puestos de trabajo eventuales del campo</td>
+<td></td>
 <td><code>temporary_rural_jobs</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>tec_sal</code></td>
 <td></td>
 <td>Puestos de trabajo eventuales del campo con un salario asociado</td>
+<td></td>
 <td><code>source__tec_sal</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>teu</code></td>
 <td></td>
 <td>Puestos de trabajo eventuales urbanos</td>
+<td></td>
 <td><code>temporary_urban_jobs</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>teu_sal</code></td>
 <td></td>
 <td>Puestos de trabajo eventuales urbanos con un salario asociado</td>
+<td></td>
 <td><code>source__teu_sal</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>tpc</code></td>
 <td></td>
 <td>Puestos de trabajo permanentes del campo</td>
+<td></td>
 <td><code>permanent_rural_jobs</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>tpc_sal</code></td>
 <td></td>
 <td>Puestos de trabajo permanentes del campo con un salario asociado</td>
+<td></td>
 <td><code>source__tpc_sal</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>tpu</code></td>
 <td></td>
 <td>Puestos de trabajo permanentes urbanos</td>
+<td></td>
 <td><code>permanent_urban_jobs</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 <tr>
 <td><code>tpu_sal</code></td>
 <td></td>
 <td>Puestos de trabajo permanentes urbanos con un salario asociado</td>
+<td></td>
 <td><code>source__tpu_sal</code></td>
 <td>—</td>
-<td>All (2)</td>
 </tr>
 </tbody>
 </table>
@@ -855,112 +895,112 @@
 <table role="table" aria-label="Harmonized variables">
 <thead role="rowgroup"><tr role="row">
 <th scope="col" role="columnheader">Harmonized name</th>
-<th scope="col" role="columnheader">Original inputs</th>
 <th scope="col" role="columnheader">Definition</th>
-<th scope="col" role="columnheader">Editions</th>
+<th scope="col" role="columnheader">Values</th>
+<th scope="col" role="columnheader">Original inputs</th>
 </tr></thead>
 <tbody role="rowgroup">
 <tr role="row">
 <th scope="row" role="rowheader"><code>age_<wbr>band_<wbr>code</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>rango_edad</code></td>
 <td role="cell">Identificador de rango de edad</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <details class="docs-value-list"><summary>Values by edition</summary><div class="docs-var-variant"><small>2024-12</small><span class="docs-var-coverage">Not documented</span></div><div class="docs-var-variant"><small>layout-2026-07-21</small><details class="docs-value-list"><summary>15 codes and meanings</summary><ul class="docs-value-codes"><li><code>E1</code> — Menores de 15 años de edad</li><li><code>E2</code> — Mayor o igual a 15 y menor a 20 años de edad</li><li><code>E3</code> — Mayor o igual a 20 y menor a 25 años de edad</li><li><code>E4</code> — Mayor o igual a 25 y menor a 30 años de edad</li><li><code>E5</code> — Mayor o igual a 30 y menor a 35 años de edad</li><li><code>E6</code> — Mayor o igual a 35 y menor a 40 años de edad</li><li><code>E7</code> — Mayor o igual a 40 y menor a 45 años de edad</li><li><code>E8</code> — Mayor o igual a 45 y menor a 50 años de edad</li><li><code>E9</code> — Mayor o igual a 50 y menor a 55 años de edad</li><li><code>E10</code> — Mayor o igual a 55 y menor a 60 años de edad</li><li><code>E11</code> — Mayor o igual a 60 y menor a 65 años de edad</li><li><code>E12</code> — Mayor o igual a 65 y menor a 70 años de edad</li><li><code>E13</code> — Mayor o igual a 70 y menor a 75 años de edad</li><li><code>E14</code> — 75 o más años de edad</li><li><code>NA</code> — Edad no disponible</li></ul></details></div></details></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>rango_<wbr>edad</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>daily_<wbr>contrib_<wbr>wage_<wbr>bill_<wbr>mxn</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>masa_sal_ta</code></td>
 <td role="cell">Masa salarial asociada a puestos de trabajo afiliados</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Nominal Mexican pesos per day</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>masa_<wbr>sal_<wbr>ta</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>imss_<wbr>delegation_<wbr>code</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_delegacion</code></td>
 <td role="cell">Identificador de la delegación de adscripción al IMSS</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_<wbr>delegacion</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>imss_<wbr>industry_<wbr>level_<wbr>1_<wbr>code</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sector_economico_1</code></td>
 <td role="cell">Identificador de sector económico a 1 posición (división, catálogo IMSS)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sector_<wbr>economico_<wbr>1</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>imss_<wbr>industry_<wbr>level_<wbr>2_<wbr>code</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sector_economico_2</code></td>
 <td role="cell">Identificador de sector económico a 2 posiciones (grupo, catálogo IMSS)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sector_<wbr>economico_<wbr>2</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>imss_<wbr>industry_<wbr>level_<wbr>4_<wbr>code</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sector_economico_4</code></td>
 <td role="cell">Identificador de sector económico a 4 posiciones (fracción, catálogo IMSS)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sector_<wbr>economico_<wbr>4</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>imss_<wbr>municipality_<wbr>code</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_municipio</code></td>
 <td role="cell">Identificador del municipio (catálogo IMSS)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_<wbr>municipio</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>imss_<wbr>state_<wbr>code</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_entidad</code></td>
 <td role="cell">Identificador de la entidad federativa (catálogo IMSS)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_<wbr>entidad</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>imss_<wbr>subdelegation_<wbr>code</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_subdelegacion</code></td>
 <td role="cell">Identificador de la subdelegación de adscripción al IMSS</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_<wbr>subdelegacion</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>insured_<wbr>total</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>asegurados</code></td>
 <td role="cell">Número de asegurados</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Integer count</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>asegurados</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>jobs_<wbr>with_<wbr>contrib_<wbr>wage</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>ta_sal</code></td>
 <td role="cell">Puestos de trabajo afiliados con un salario asociado</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Integer count</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>ta_<wbr>sal</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>permanent_<wbr>rural_<wbr>jobs</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>tpc</code></td>
 <td role="cell">Puestos de trabajo permanentes del campo</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Integer count</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>tpc</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>permanent_<wbr>urban_<wbr>jobs</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>tpu</code></td>
 <td role="cell">Puestos de trabajo permanentes urbanos</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Integer count</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>tpu</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>registered_<wbr>jobs</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>ta</code></td>
 <td role="cell">Puestos de trabajo afiliados al IMSS (empleos asegurados o asegurados asociados a un empleo)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Integer count</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>ta</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>sex_<wbr>code</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sexo</code></td>
 <td role="cell">1: hombre 2: mujer</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2024-12</small><span class="docs-var-coverage">Not documented</span></div><div class="docs-var-variant"><small>layout-2026-07-21</small><ul class="docs-value-codes"><li><code>1</code> — Hombre</li><li><code>2</code> — Mujer</li><li><code>3</code> — No binario</li></ul></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sexo</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>temporary_<wbr>rural_<wbr>jobs</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>tec</code></td>
 <td role="cell">Puestos de trabajo eventuales del campo</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Integer count</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>tec</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>temporary_<wbr>urban_<wbr>jobs</code></th>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>teu</code></td>
 <td role="cell">Puestos de trabajo eventuales urbanos</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Editions</span> All (2)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Integer count</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>teu</code></td>
 </tr>
 </tbody></table></div>
 

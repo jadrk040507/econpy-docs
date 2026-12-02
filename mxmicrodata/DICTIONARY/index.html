@@ -690,8 +690,10 @@ to the CSV downloads for its documented releases.</p>
 <h2 id="how-to-read-a-dictionary">How to read a dictionary<a class="headerlink" href="#how-to-read-a-dictionary" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The web tables cover every documented edition of each module. Start with
-  <strong>Harmonized variables</strong> for Python names, original inputs, and the
-  editions that use each mapping. <strong>Original variables</strong> lists the source
+  <strong>Harmonized variables</strong> for Python names, definitions, values, and
+  original inputs. The edition is shown when a variable is only available
+  in some editions, or when its inputs, definition, or values change.
+  <strong>Original fields</strong> lists the source
   fields, including those without a reviewed mapping. In the CSVs, filter
   <code>release</code> and <code>table</code>: an original code can mean something different in
   another module or edition.</li>
@@ -707,6 +709,12 @@ to the CSV downloads for its documented releases.</p>
   gives a definition, all required <code>source_codes</code>, units or population
   universe, and comparability notes for each reviewed destination. <code>variable</code>
   is the default reader name; <code>short_name</code> is the concise alias shown on the web.</li>
+<li><strong>Values</strong> shows the unit, published range, or the code-to-label mapping.
+  For a recoded field, it describes the returned values. For example, ENOE
+  <code>sex</code> returns <code>male</code> and <code>female</code>, while the original codes are <code>1</code> and <code>2</code>.
+  A published range is a codebook entry, not an observed minimum or maximum.
+  In the harmonized CSV, <code>value_summary</code> holds the text and <code>value_labels</code>
+  holds a JSON object of values and meanings when available.</li>
 <li><code>retained_as</code> is the text column name the default harmonized survey or
   population census output uses for a field that it does not replace.
   <code>columns=</code> on a raw reader still uses original names. <code>variables=</code> on
@@ -718,6 +726,8 @@ to the CSV downloads for its documented releases.</p>
   questionnaire wording, and imputations. The dictionary does not fill
   missing definitions from a different release.</li>
 </ul>
+<p><a href="../dictionary/provider-value-labels.csv">Original value labels: selected INEGI, ENIM, and IMSS catalogues (CSV)</a> ·
+<a href="../dictionary/ensanut-value-labels.csv">Original ENSANUT value labels (CSV)</a></p>
 <h2 id="short-harmonized-names">Short harmonized names<a class="headerlink" href="#short-harmonized-names" title="Permanent link">&para;</a></h2>
 <p>Apply <code>short_names()</code> after selecting and reading your harmonized data.
 For example, it changes <code>quarterly_current_income_mxn</code> to
