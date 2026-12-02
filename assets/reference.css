@@ -340,6 +340,15 @@
   white-space: nowrap;
 }
 
+.md-typeset .docs-harmonized-table tbody th {
+  background: transparent;
+  border-top: 1px solid var(--docs-rail);
+}
+
+.docs-harmonized-table .docs-var-label {
+  display: none;
+}
+
 .md-typeset :is(.docs-edition-list, .docs-variable-list) {
   margin-block: .75rem 1rem;
   border-color: var(--docs-rail);
@@ -490,25 +499,62 @@
   }
 
   .md-typeset .docs-harmonized-table table:not([class]) {
-    display: table;
     width: 100%;
-    table-layout: fixed;
+  }
+
+  .docs-harmonized-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .docs-harmonized-table tbody {
+    display: block;
+  }
+
+  .docs-harmonized-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "name name"
+      "definition definition"
+      "inputs editions";
+    gap: .2rem .75rem;
+    padding: .6rem .75rem;
+  }
+
+  .docs-harmonized-table tbody tr + tr {
+    border-top: 1px solid var(--docs-rail);
   }
 
   .md-typeset .docs-harmonized-table table:not([class]) :is(th, td) {
     min-width: 0;
-    padding: .55rem .35rem;
+    border: 0;
+    padding: 0;
+    white-space: normal;
     overflow-wrap: anywhere;
   }
 
-  .md-typeset .docs-harmonized-table table:not([class]) td:first-child {
-    white-space: normal;
+  .docs-harmonized-table tbody th {
+    grid-area: name;
+    font-size: .85rem;
   }
 
-  .md-typeset .docs-harmonized-table th:nth-child(1) { width: 25%; }
-  .md-typeset .docs-harmonized-table th:nth-child(2) { width: 20%; }
-  .md-typeset .docs-harmonized-table th:nth-child(3) { width: 39%; }
-  .md-typeset .docs-harmonized-table th:nth-child(4) { width: 16%; }
+  .docs-harmonized-table tbody td:nth-child(2) { grid-area: inputs; }
+  .docs-harmonized-table tbody td:nth-child(3) { grid-area: definition; }
+  .docs-harmonized-table tbody td:nth-child(4) { grid-area: editions; }
+
+  .docs-harmonized-table .docs-var-label {
+    display: inline;
+    margin-inline-end: .32em;
+    color: var(--md-default-fg-color--light);
+    font-size: .68rem;
+    font-weight: 750;
+  }
 
   .md-typeset pre > code {
     padding-right: 2.25rem;
