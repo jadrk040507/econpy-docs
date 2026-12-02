@@ -702,7 +702,9 @@ to the CSV downloads for its documented releases.</p>
   available in the checked codebook. <code>source_type</code>, <code>length</code>, <code>valid_codes</code>,
   and <code>value_catalog</code> describe the original file, not the pandas output.
   The source file or companion descriptor is listed in <code>source_reference</code>,
-  and <code>source_url</code> points to the public archive, form, or provider document.</li>
+  and <code>source_url</code> points to the public archive, form, or provider document.
+  <code>field_origin</code> identifies reviewed provider-constructed fields, such as
+  the precoded variables in ENOE's <code>sdem</code>.</li>
 <li><code>harmonized_names</code> gives reviewed outputs from one source field.
   <code>input_to</code> gives outputs that also use other fields, for example labor
   measures that apply eligibility checks. The <strong>harmonized fields CSV</strong>
@@ -718,7 +720,8 @@ to the CSV downloads for its documented releases.</p>
 <li><code>retained_as</code> is the text column name the default harmonized survey or
   population census output uses for a field that it does not replace.
   <code>columns=</code> on a raw reader still uses original names. <code>variables=</code> on
-  a harmonized reader selects reviewed names and omits extra source fields.</li>
+  a harmonized reader selects reviewed names. For surveys, add
+  <code>source_columns=</code> to keep specified original fields alongside them.</li>
 <li>A blank definition or label means the checked material did not provide
   a usable entry for that field. This matters especially for legacy ENCO
   DBFs, whose field lists come from the files but whose descriptors do
@@ -770,6 +773,10 @@ and became <code>cve_ent</code> in <code>2025Q3</code>. Both map to <code>state_
 that their definitions, populations, units, and codes are compatible.
 Reused source names alone do not establish that they measure the same thing.</p>
 <h2 id="look-up-a-field-in-python">Look up a field in Python<a class="headerlink" href="#look-up-a-field-in-python" title="Permanent link">&para;</a></h2>
+<p>Use the <a href="../dictionary/enoe/#sdem">dictionary picker</a> to choose an
+edition and copy a Python call. In a notebook, <code>crosswalk()</code> lists the
+harmonized selections and required inputs without reading survey records.
+See <a href="../MICRODATA/#choose-fields-from-the-metadata">choosing fields from metadata</a>.</p>
 <p>Use strings for codes, releases, and response labels. For example, after
 downloading the ENOE original and harmonized CSVs:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -886,6 +893,8 @@ that returns each output.</p>
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../../assets/navigation.js"></script>
+      
+        <script src="../../assets/variable-picker.js"></script>
       
     
   </body>

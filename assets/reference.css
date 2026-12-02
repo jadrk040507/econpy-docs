@@ -643,3 +643,67 @@
     transition-duration: .01ms !important;
   }
 }
+.md-typeset .docs-field-picker[hidden],
+.md-typeset .docs-field-picker [hidden],
+.md-typeset .docs-field-check[hidden],
+.md-typeset tr[hidden] {
+  display: none !important;
+}
+
+.md-typeset .docs-field-picker {
+  margin: 0.65rem 0 0.85rem;
+  padding: 0.6rem 0;
+  border-block: 1px solid var(--docs-rail);
+  font-size: 0.72rem;
+}
+
+.docs-picker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.8rem;
+}
+
+.docs-field-picker label {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.docs-field-picker select,
+.docs-field-picker input,
+.docs-field-picker textarea,
+.docs-field-picker button {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 1.8rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--docs-rail);
+  border-radius: 0.16rem;
+  background: var(--docs-surface);
+  color: var(--md-default-fg-color);
+}
+
+.docs-field-picker textarea {
+  width: 100%;
+  font-family: var(--md-code-font-family);
+  resize: vertical;
+}
+
+.docs-field-picker button {
+  margin-block-start: 0.35rem;
+  cursor: pointer;
+}
+
+.docs-field-picker button:hover {
+  border-color: var(--docs-accent);
+}
+
+.docs-field-picker [data-copy-status] {
+  margin-inline-start: 0.4rem;
+}
+
+.docs-field-check {
+  margin-inline-end: 0.25rem;
+  vertical-align: middle;
+  accent-color: var(--docs-accent);
+}

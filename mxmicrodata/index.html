@@ -827,9 +827,9 @@ and limitations on linking records. Use the raw metadata fields <code>source_url
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Client(*, download_dir=None, progress=False)
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Client.table(survey, *, release, name, columns=None, path=None)
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Client.raw(survey, *, release, name, columns=None, path=None)
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Client.harmonized(survey, *, release, name, variables=None, path=None)
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Client.harmonized(survey, *, release, name, variables=None, path=None, source_columns=())
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>crosswalk(survey, *, name, release="all")
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>harmonize(frame, *, survey, release, name, variables=None)
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>harmonize(frame, *, survey, release, name, variables=None, source_columns=())
 </code></pre></div>
 <p>Survey release codes are strings: <code>2026Q2</code> for ENOE, <code>2026-10</code> for ENCO,
 and <code>2024</code> for ENIGH or ENSANUT. <code>path=</code> expects an original ZIP for one
@@ -1006,6 +1006,8 @@ the original providers' access, attribution, and use terms.</p>
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../assets/navigation.js"></script>
+      
+        <script src="../assets/variable-picker.js"></script>
       
     
   </body>

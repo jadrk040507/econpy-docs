@@ -814,16 +814,16 @@ for supported editions and provider archives.</p>
 <td>One raw survey table. <code>raw()</code> is an alias with the same arguments. <code>columns</code> selects original column names; <code>path</code> points to a local original ZIP.</td>
 </tr>
 <tr>
-<td><code>Client.harmonized(survey, *, release, name, variables=None, path=None)</code></td>
-<td>A DataFrame with a <code>release</code> column and reviewed fields. <code>release</code> accepts one code, a list, or <code>"all"</code> for the requested module; <code>path</code> applies only to a single release. Use <code>variables</code> to select harmonized names.</td>
+<td><code>Client.harmonized(survey, *, release, name, variables=None, path=None, source_columns=())</code></td>
+<td>A DataFrame with a <code>release</code> column and reviewed fields. <code>release</code> accepts one code, a list, or <code>"all"</code> for the requested module; <code>path</code> applies only to a single release. Use <code>variables</code> to select harmonized names and <code>source_columns</code> to keep original fields as text.</td>
 </tr>
 <tr>
 <td><code>crosswalk(survey, *, name, release="all")</code></td>
 <td>Reviewed output names, input fields, measures, comparability notes, and source documentation, without downloading observations.</td>
 </tr>
 <tr>
-<td><code>harmonize(frame, *, survey, release, name, variables=None)</code></td>
-<td>Apply the same reviewed mappings to a supplied raw DataFrame for one release. Include all inputs for each selected variable.</td>
+<td><code>harmonize(frame, *, survey, release, name, variables=None, source_columns=())</code></td>
+<td>Apply the same reviewed mappings to a supplied raw DataFrame for one release. Include all inputs for each selected variable and the requested original fields.</td>
 </tr>
 </tbody>
 </table>
@@ -1297,6 +1297,8 @@ prices, and official index levels.</p>
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../../assets/navigation.js"></script>
+      
+        <script src="../../assets/variable-picker.js"></script>
       
     
   </body>
