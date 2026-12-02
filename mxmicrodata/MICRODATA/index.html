@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/MICRODATA/">
       
       
-        <link rel="prev" href="../EXERCISES/">
+        <link rel="prev" href="../">
       
       
         <link rel="next" href="../ENCO/">
@@ -398,14 +398,6 @@
     
   
     
-      <li>
-        <a class="docs-nav__link" href="../EXERCISES/">
-          Microdata exercises
-        </a>
-      </li>
-    
-  
-    
       <li class="docs-nav__group">
         
           <details class="docs-nav__subgroup" open>
@@ -580,6 +572,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Choose raw fields, harmonized fields, or a join">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stack-two-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stack two releases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#join-tables-within-one-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Join tables within one release
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -665,9 +685,7 @@
 check weights and keys. See <a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/catalog/">release files and CSVs</a>
 for supported periods and archive names.</p>
 <p>For consumer confidence, see <a href="../ENCO/">ENCO and ENCO Ampliada</a>.
-For follow-up records, see <a href="../PANELS/">ENOE, ENASEM, and ENNViH panels</a>.
-Try the <a href="../EXERCISES/">offline exercises</a> to practice stacking releases
-and tracing linked records.</p>
+For follow-up records, see <a href="../PANELS/">ENOE, ENASEM, and ENNViH panels</a>.</p>
 <h2 id="choose-raw-fields-harmonized-fields-or-a-join">Choose raw fields, harmonized fields, or a join<a class="headerlink" href="#choose-raw-fields-harmonized-fields-or-a-join" title="Permanent link">&para;</a></h2>
 <p><code>Client.raw()</code> and <code>Client.table()</code> return the original codes as strings,
 including identifiers, blanks, and survey-specific special codes.
@@ -680,30 +698,106 @@ raw tables for a join. Use tables from the same release, check each
 key's uniqueness and the expected cardinality, then inspect unmatched
 rows. Keep instrument-specific missing and skip codes separate from
 recorded zeros.</p>
-<p>For example, attach the <code>upm</code> from the ENOE 2026 Q2 dwelling table to
-person roster rows. This adds a published dwelling attribute and keeps
-one row per roster record. If INEGI's endpoint is unavailable, download
-the official quarter archive through the program page and pass its path
-to both <code>raw()</code> calls.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">release</span> <span class="o">=</span> <span class="s2">"2026Q2"</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">dwelling_key</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cve_ent"</span><span class="p">,</span> <span class="s2">"con"</span><span class="p">,</span> <span class="s2">"v_sel"</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">,</span> <span class="s2">"mes_cal"</span><span class="p">]</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">person_key</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="s2">"n_hog"</span><span class="p">,</span> <span class="s2">"h_mud"</span><span class="p">,</span> <span class="s2">"n_ren"</span><span class="p">]</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">dwelling</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="n">release</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"viv"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="s2">"upm"</span><span class="p">])</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">roster</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="n">release</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">person_key</span><span class="p">)</span>
+<h3 id="stack-two-releases">Stack two releases<a class="headerlink" href="#stack-two-releases" title="Permanent link">&para;</a></h3>
+<p>ENOE uses <code>ent</code> for the state in 2025 Q2 and <code>cve_ent</code> in 2025 Q3. You can
+request <code>state_code</code> in both releases. The records below are invented
+so you can run the example without downloading a survey.</p>
+<!-- offline-example -->
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">harmonize</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">raw_quarters</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"2025Q2"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ent"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"02"</span><span class="p">],</span> <span class="s2">"mes_cal"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"06"</span><span class="p">,</span> <span class="s2">"06"</span><span class="p">]}),</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"2025Q3"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"cve_ent"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"02"</span><span class="p">],</span> <span class="s2">"mes_cal"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"07"</span><span class="p">,</span> <span class="s2">"07"</span><span class="p">]}),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"state_code"</span><span class="p">,</span> <span class="s2">"cal_month"</span><span class="p">]</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">if</span> <span class="n">dwelling</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">dwelling_key</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="n">roster</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">person_key</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Check the published keys before joining."</span><span class="p">)</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">joined</span> <span class="o">=</span> <span class="n">roster</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">dwelling</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">,</span> <span class="n">indicator</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">)</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">joined</span><span class="p">[</span><span class="s2">"_merge"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Request the same output names even though the source state field changed.</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">tables</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">for</span> <span class="n">quarter</span><span class="p">,</span> <span class="n">raw</span> <span class="ow">in</span> <span class="n">raw_quarters</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">table</span> <span class="o">=</span> <span class="n">harmonize</span><span class="p">(</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="n">raw</span><span class="p">,</span> <span class="n">survey</span><span class="o">=</span><span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="n">quarter</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">fields</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="p">)</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">tables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1"># Append the rows. The release column tells you where each row came from.</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">stack</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">tables</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">stack</span><span class="p">[[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"state_code"</span><span class="p">,</span> <span class="s2">"cal_month"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Output</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>release state_code cal_month
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a> 2025Q2         01        06
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a> 2025Q2         02        06
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a> 2025Q3         01        07
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a> 2025Q3         02        07
+</code></pre></div>
+<p>Both releases use <code>state_code</code>, and the state and month codes keep their
+leading zeros. These rows are stacked by quarter. To follow respondents
+over time, see <a href="../PANELS/#enoe-rotating-dwelling-sample">ENOE candidate links</a>.
+With official files, <code>client.harmonized("enoe", release=["2025Q2", "2025Q3"],
+name="sdem", variables=fields)</code> reads and stacks both releases in one call.</p>
+<h3 id="join-tables-within-one-release">Join tables within one release<a class="headerlink" href="#join-tables-within-one-release" title="Permanent link">&para;</a></h3>
+<p>ENOE's dwelling table (<code>viv</code>) records the primary sampling unit (<code>upm</code>).
+Attach it to the person roster (<code>sdem</code>) by the dwelling key. The example
+uses invented rows with the key names from 2026 Q2.</p>
+<!-- offline-example -->
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># The dwelling fields together identify one selected dwelling.</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">dwelling_key</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cve_ent"</span><span class="p">,</span> <span class="s2">"con"</span><span class="p">,</span> <span class="s2">"v_sel"</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">,</span> <span class="s2">"mes_cal"</span><span class="p">]</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">dwelling</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="p">[[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"00110"</span><span class="p">,</span> <span class="s2">"01"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"06"</span><span class="p">,</span> <span class="s2">"0000100"</span><span class="p">]],</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="s2">"upm"</span><span class="p">],</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">roster</span> <span class="o">=</span> <span class="n">dwelling</span><span class="p">[</span><span class="n">dwelling_key</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">n_hog</span><span class="o">=</span><span class="s2">"1"</span><span class="p">,</span> <span class="n">h_mud</span><span class="o">=</span><span class="s2">"0"</span><span class="p">,</span> <span class="n">n_ren</span><span class="o">=</span><span class="p">[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"02"</span><span class="p">,</span> <span class="s2">"03"</span><span class="p">],</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1"># Keep every person. Reject duplicate dwelling keys that would add rows.</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">joined</span> <span class="o">=</span> <span class="n">roster</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">dwelling</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">,</span> <span class="n">indicator</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="p">)</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">joined</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">roster</span><span class="p">)</span> <span class="ow">and</span> <span class="n">joined</span><span class="p">[</span><span class="s2">"_merge"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"both"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">joined</span><span class="p">[[</span><span class="s2">"n_ren"</span><span class="p">,</span> <span class="s2">"upm"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Output</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>n_ren     upm
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>   01 0000100
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>   02 0000100
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>   03 0000100
+</code></pre></div>
+<p>Each of the three roster lines (<code>n_ren</code>) gets the same <code>upm</code>. With
+official files, read <code>viv</code> and <code>sdem</code> from the same release and check
+that each full key is unique before joining:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">release</span> <span class="o">=</span> <span class="s2">"2026Q2"</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">dwelling_key</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cve_ent"</span><span class="p">,</span> <span class="s2">"con"</span><span class="p">,</span> <span class="s2">"v_sel"</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">,</span> <span class="s2">"mes_cal"</span><span class="p">]</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">person_key</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="s2">"n_hog"</span><span class="p">,</span> <span class="s2">"h_mud"</span><span class="p">,</span> <span class="s2">"n_ren"</span><span class="p">]</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">dwelling</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="n">release</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"viv"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="s2">"upm"</span><span class="p">],</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">roster</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="n">release</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">person_key</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="c1"># Check that the sources have one row per dwelling and person, respectively.</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">if</span> <span class="n">dwelling</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">dwelling_key</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="n">roster</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">person_key</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Check the published keys before joining."</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">joined</span> <span class="o">=</span> <span class="n">roster</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="n">dwelling</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">,</span> <span class="n">indicator</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="p">)</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="c1"># "left_only" counts roster rows that did not match a dwelling.</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">joined</span><span class="p">[</span><span class="s2">"_merge"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
 </code></pre></div>
 <p>Check the key against the relationship diagram for the release you use.
 Inspect blanks or unmatched keys before applying an estimation filter.
-For stacks with multiple releases, include the release code in the key.</p>
+For stacks with multiple releases, include the release code in the key.
+If you already have the official quarter ZIP, pass its <code>path=</code> to both
+<code>raw()</code> calls.</p>
 <h2 id="enoe-employment-and-occupation">ENOE · Employment and occupation<a class="headerlink" href="#enoe-employment-and-occupation" title="Permanent link">&para;</a></h2>
 <p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enoe/">Original and harmonized ENOE variables</a></p>
 <table>
@@ -784,14 +878,14 @@ For stacks with multiple releases, include the release code in the key.</p>
   for candidate links between consecutive quarters.</li>
 </ul>
 <h3 id="reproduce-a-quarterly-employment-count">Reproduce a quarterly employment count<a class="headerlink" href="#reproduce-a-quarterly-employment-count" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"2026Q2"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">,</span> <span class="s2">"informal_main_job"</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">],</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">employed</span> <span class="o">=</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"employed"</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">informal</span> <span class="o">=</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"informal_main_job"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">labor</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">employed</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>             <span class="c1"># 60,040,094</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">labor</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">employed</span> <span class="o">&amp;</span> <span class="n">informal</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>  <span class="c1"># 33,083,675</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"2026Q2"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">,</span> <span class="s2">"informal_main_job"</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">],</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">employed</span> <span class="o">=</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"employed"</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">informal</span> <span class="o">=</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"informal_main_job"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">labor</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">employed</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>             <span class="c1"># 60,040,094</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">labor</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">employed</span> <span class="o">&amp;</span> <span class="n">informal</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>  <span class="c1"># 33,083,675</span>
 </code></pre></div>
 <p>These are expansion-weighted point totals. Use the appropriate design
 strata and PSUs to estimate standard errors.</p>
@@ -849,18 +943,18 @@ and 77,864 in the original <a href="https://www.inegi.org.mx/contenidos/saladepr
 These are not a real-income growth comparison.</p>
 <p>To reproduce those household-weighted means, compute a separate
 denominator for each release after excluding missing incomes or weights:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">households</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">)</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2022"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"concentradohogar"</span><span class="p">,</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">],</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">)</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">complete</span> <span class="o">=</span> <span class="n">households</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">])</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">weighted</span> <span class="o">=</span> <span class="n">complete</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">weighted_income</span><span class="o">=</span><span class="n">complete</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">]</span> <span class="o">*</span> <span class="n">complete</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">],</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">totals</span> <span class="o">=</span> <span class="n">weighted</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)[[</span><span class="s2">"weighted_income"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nb">print</span><span class="p">((</span><span class="n">totals</span><span class="p">[</span><span class="s2">"weighted_income"</span><span class="p">]</span> <span class="o">/</span> <span class="n">totals</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">households</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">)</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2022"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"concentradohogar"</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">],</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">complete</span> <span class="o">=</span> <span class="n">households</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">])</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">weighted</span> <span class="o">=</span> <span class="n">complete</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">weighted_income</span><span class="o">=</span><span class="n">complete</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">]</span> <span class="o">*</span> <span class="n">complete</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">],</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="n">totals</span> <span class="o">=</span> <span class="n">weighted</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)[[</span><span class="s2">"weighted_income"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="nb">print</span><span class="p">((</span><span class="n">totals</span><span class="p">[</span><span class="s2">"weighted_income"</span><span class="p">]</span> <span class="o">/</span> <span class="n">totals</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">())</span>
 </code></pre></div>
 <p>This estimates means, not sampling variances. Use the official survey
 design information for standard errors.</p>
@@ -929,11 +1023,11 @@ the <a href="https://mics.unicef.org/surveys">global UNICEF MICS catalog</a> has
 own access terms and is not automated.</p>
 <p>To inspect a module's harmonized identifiers and weight before pulling
 questionnaire items, use its crosswalk:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">crosswalk</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">rules</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="s2">"enim"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"cd"</span><span class="p">)</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">rules</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rules</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"person_line"</span><span class="p">,</span> <span class="s2">"module_weight"</span><span class="p">]),</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>                <span class="p">[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"source_codes"</span><span class="p">,</span> <span class="s2">"comparability"</span><span class="p">]])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">crosswalk</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">rules</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="s2">"enim"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"cd"</span><span class="p">)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">rules</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rules</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"person_line"</span><span class="p">,</span> <span class="s2">"module_weight"</span><span class="p">]),</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>                <span class="p">[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"source_codes"</span><span class="p">,</span> <span class="s2">"comparability"</span><span class="p">]])</span>
 </code></pre></div>
 <h2 id="ensanut-continua-health-and-nutrition">ENSANUT Continua · Health and nutrition<a class="headerlink" href="#ensanut-continua-health-and-nutrition" title="Permanent link">&para;</a></h2>
 <p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/ensanut/">Original and harmonized ENSANUT variables and response codes</a></p>
@@ -990,11 +1084,11 @@ standardizes the first weight and height measures and their missing codes;
 <code>published_bmi</code> is the source BMI, without recalculation or implausibility
 screening. Additional INSP modules such as biomarkers or food-frequency
 files are not currently included.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">adults</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="s2">"ensanut"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2023"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"adultos"</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"reported_diabetes"</span><span class="p">,</span> <span class="s2">"reported_hypertension"</span><span class="p">,</span> <span class="s2">"module_weight"</span><span class="p">],</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">adults</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)[</span><span class="s2">"reported_diabetes"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">adults</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="s2">"ensanut"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2023"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"adultos"</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"reported_diabetes"</span><span class="p">,</span> <span class="s2">"reported_hypertension"</span><span class="p">,</span> <span class="s2">"module_weight"</span><span class="p">],</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">adults</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)[</span><span class="s2">"reported_diabetes"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 </code></pre></div>
 <p>The count shows code coverage and missingness, not weighted prevalence.
 Keep the pregnancy-only category separate when defining a numerator and
@@ -1034,7 +1128,7 @@ apply the module's eligibility and weighting rules.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../EXERCISES/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Microdata exercises">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Browse Mexican data">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1044,7 +1138,7 @@ apply the module's eligibility and weighting rules.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Microdata exercises
+                Browse Mexican data
               </div>
             </div>
           </a>

@@ -242,6 +242,8 @@
           
             <li><a class="docs-nav__link" href="#ennvih-mexican-family-life-survey">ENNViH / Mexican Family Life Survey</a></li>
           
+            <li><a class="docs-nav__link" href="#save-and-reopen-a-panel">Save and reopen a panel</a></li>
+          
         </ul>
       </details>
     
@@ -389,14 +391,6 @@
       <li>
         <a class="docs-nav__link" href="../">
           Browse Mexican data
-        </a>
-      </li>
-    
-  
-    
-      <li>
-        <a class="docs-nav__link" href="../EXERCISES/">
-          Microdata exercises
         </a>
       </li>
     
@@ -576,6 +570,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="ENOE: rotating dwelling sample">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#count-employment-transitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Count employment transitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-one-segment-into-a-third-quarter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow one segment into a third quarter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -587,6 +609,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="ENASEM / Mexican Health and Aging Study">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#join-interviews-to-tracking-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Join interviews to tracking records
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -594,6 +633,34 @@
     <span class="md-ellipsis">
       
         ENNViH / Mexican Family Life Survey
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ENNViH / Mexican Family Life Survey">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#follow-a-person-across-households" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow a person across households
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-and-reopen-a-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save and reopen a panel
       
     </span>
   </a>
@@ -618,8 +685,12 @@
 
 
 <h1 id="longitudinal-surveys-enoe-enasem-and-ennvih">Longitudinal surveys: ENOE, ENASEM, and ENNViH<a class="headerlink" href="#longitudinal-surveys-enoe-enasem-and-ennvih" title="Permanent link">&para;</a></h1>
-<p>Start with the <a href="../EXERCISES/">offline panel exercises</a> for examples of
-following a person, checking links, and saving the result.</p>
+<p>The examples below show how to link records, follow an ID across
+waves, and save a panel. The examples with invented records run
+without survey downloads. IDs are specific to each study. Keep the
+<code>release</code> or <code>year</code> column to identify a particular observation.</p>
+<p><a download="microdata-examples.py" href="../microdata-examples.py">Download the Python examples from both guides</a>
+to run them together with <code>python microdata-examples.py</code>.</p>
 <table>
 <thead>
 <tr>
@@ -648,16 +719,23 @@ following a person, checking links, and saving the result.</p>
 </table>
 <h2 id="enoe-rotating-dwelling-sample">ENOE: rotating dwelling sample<a class="headerlink" href="#enoe-rotating-dwelling-sample" title="Permanent link">&para;</a></h2>
 <p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enoe/">ENOE variable dictionary</a> · <a href="../MICRODATA/#enoe-employment-and-occupation">Survey guide</a></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">enoe</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">enoe</span><span class="o">.</span><span class="n">panel</span><span class="p">(</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">releases</span><span class="o">=</span><span class="p">[</span><span class="s2">"2025Q2"</span><span class="p">,</span> <span class="s2">"2025Q3"</span><span class="p">],</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">,</span> <span class="s2">"informal_main_job"</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">],</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">labor</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"link_diagnostics"</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">enoe</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Read consecutive quarters together so their candidate IDs are comparable.</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">earlier</span><span class="p">,</span> <span class="n">later</span> <span class="o">=</span> <span class="s2">"2025Q2"</span><span class="p">,</span> <span class="s2">"2025Q3"</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">enoe</span><span class="o">.</span><span class="n">panel</span><span class="p">(</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">releases</span><span class="o">=</span><span class="p">[</span><span class="n">earlier</span><span class="p">,</span> <span class="n">later</span><span class="p">],</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">,</span> <span class="s2">"informal_main_job"</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">],</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SDem rows: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">labor</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<p>The client reads the official SDem roster, with reviewed harmonized fields
+<p><strong>Output for ENOE 2025 Q2 and Q3</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>SDem rows: 846,050
+</code></pre></div>
+<p>The count includes linked and unmatched rows from both quarters. The
+client reads the official SDem roster, with reviewed harmonized fields
 from <a href="../MICRODATA/">the survey crosswalk</a>. The supported range is 2023 Q1
 through 2026 Q3. For a local analysis, pass one official ZIP per quarter
 in <code>paths={"2025Q2": "...", "2025Q3": "..."}</code> or pass a mapping from
@@ -680,8 +758,9 @@ ENOE questionnaire within a quarter, request <code>cal_month</code> if needed an
 use the complete key documented for that release in the
 <a href="../MICRODATA/#enoe-employment-and-occupation">survey guide</a>.</p>
 <p>Use <code>labor.groupby(["release", "link_status"]).size()</code> to see which rows
-linked, started a new segment, or failed a linkage check. A nonmissing
-<code>panel_id</code> alone does not imply a link to any other quarter.</p>
+linked, started a new segment, or failed a linkage check.
+<code>labor.attrs["metadata"]["link_diagnostics"]</code> reports counts by quarter.
+A nonmissing <code>panel_id</code> alone does not imply a link to any other quarter.</p>
 <table>
 <thead>
 <tr>
@@ -716,13 +795,94 @@ linked, started a new segment, or failed a linkage check. A nonmissing
 and <a href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/seguimiento_enoe-etoe-enoen.pdf">follow-up note</a>.
 The 2020 interruption and telephone-sample transition are outside the
 supported range.</p>
+<h3 id="count-employment-transitions">Count employment transitions<a class="headerlink" href="#count-employment-transitions" title="Permanent link">&para;</a></h3>
+<p>Use the accepted outgoing and incoming links to build pairs. A
+<code>panel_id</code> by itself can also identify an isolated record. This example
+uses three invented roster lines per quarter.</p>
+<!-- offline-example -->
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">enoe</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Set up three roster lines in one household at its second visit.</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">earlier</span><span class="p">,</span> <span class="n">later</span> <span class="o">=</span> <span class="s2">"2025Q2"</span><span class="p">,</span> <span class="s2">"2025Q3"</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">before</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="s2">"ent"</span><span class="p">:</span> <span class="s2">"01"</span><span class="p">,</span> <span class="s2">"cd_a"</span><span class="p">:</span> <span class="s2">"01"</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"con"</span><span class="p">:</span> <span class="s2">"00110"</span><span class="p">,</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="s2">"v_sel"</span><span class="p">:</span> <span class="s2">"01"</span><span class="p">,</span> <span class="s2">"n_hog"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"h_mud"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"n_ent"</span><span class="p">:</span> <span class="s2">"2"</span><span class="p">,</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="s2">"r_def"</span><span class="p">:</span> <span class="s2">"00"</span><span class="p">,</span> <span class="s2">"c_res"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="s2">"n_ren"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"02"</span><span class="p">,</span> <span class="s2">"03"</span><span class="p">],</span> <span class="s2">"sex"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">],</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="s2">"eda"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"43"</span><span class="p">,</span> <span class="s2">"29"</span><span class="p">,</span> <span class="s2">"54"</span><span class="p">],</span> <span class="s2">"clase2"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">],</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="p">})</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">after</span> <span class="o">=</span> <span class="n">before</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"ent"</span><span class="p">:</span> <span class="s2">"cve_ent"</span><span class="p">})</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">n_ent</span><span class="o">=</span><span class="s2">"3"</span><span class="p">,</span> <span class="n">sex</span><span class="o">=</span><span class="p">[</span><span class="s2">"2"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">],</span> <span class="n">eda</span><span class="o">=</span><span class="p">[</span><span class="s2">"43"</span><span class="p">,</span> <span class="s2">"29"</span><span class="p">,</span> <span class="s2">"55"</span><span class="p">],</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">clase2</span><span class="o">=</span><span class="p">[</span><span class="s2">"2"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">],</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">raw_frames</span> <span class="o">=</span> <span class="p">{</span><span class="n">earlier</span><span class="p">:</span> <span class="n">before</span><span class="p">,</span> <span class="n">later</span><span class="p">:</span> <span class="n">after</span><span class="p">}</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">enoe</span><span class="o">.</span><span class="n">link_panel</span><span class="p">(</span><span class="n">raw_frames</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">])</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="c1"># Only pair rows with an accepted link and a known employment status.</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="n">starts</span> <span class="o">=</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">earlier</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"linked_to_next"</span><span class="p">]</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">ends</span> <span class="o">=</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">later</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"link_status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"linked_from_previous"</span><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"panel_id"</span><span class="p">,</span> <span class="s2">"employment_status"</span><span class="p">]</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="n">start</span> <span class="o">=</span> <span class="n">labor</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">starts</span><span class="p">,</span> <span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="n">end</span> <span class="o">=</span> <span class="n">labor</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ends</span><span class="p">,</span> <span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="c1"># Put both statuses on one row. Reject repeated IDs on either side.</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="n">paired</span> <span class="o">=</span> <span class="n">start</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="n">end</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"panel_id"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"one_to_one"</span><span class="p">,</span> <span class="n">suffixes</span><span class="o">=</span><span class="p">(</span><span class="s2">"_before"</span><span class="p">,</span> <span class="s2">"_after"</span><span class="p">),</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="p">)</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="n">transitions</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    <span class="n">paired</span><span class="p">[</span><span class="s2">"employment_status_before"</span><span class="p">],</span> <span class="n">paired</span><span class="p">[</span><span class="s2">"employment_status_after"</span><span class="p">],</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="n">rownames</span><span class="o">=</span><span class="p">[</span><span class="s2">"Before / after"</span><span class="p">],</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="p">)</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="nb">print</span><span class="p">(</span><span class="n">transitions</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Output</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Before / after  employed  unemployed
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>      employed         1           1
+</code></pre></div>
+<p>Of the two linked records that started employed, one stayed employed
+and one was unemployed the next quarter. The second roster line in the
+input has a conflicting sex code and was excluded from the pairs. This
+table counts records; it does not use survey weights.</p>
+<p>With official files, use <code>labor</code> from <code>enoe.panel()</code> above and start at
+<code>starts = ...</code> to build the transition table.</p>
+<h3 id="follow-one-segment-into-a-third-quarter">Follow one segment into a third quarter<a class="headerlink" href="#follow-one-segment-into-a-third-quarter" title="Permanent link">&para;</a></h3>
+<p>Continue with <code>raw_frames</code> from the preceding example. Include the next
+quarter in the same call and select the ID from the new result.</p>
+<!-- offline-example -->
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Add a fourth visit and build the links with all three quarters.</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">q4</span> <span class="o">=</span> <span class="n">after</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">n_ent</span><span class="o">=</span><span class="s2">"4"</span><span class="p">,</span> <span class="n">clase2</span><span class="o">=</span><span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">])</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">full</span> <span class="o">=</span> <span class="n">enoe</span><span class="o">.</span><span class="n">link_panel</span><span class="p">(</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="p">{</span><span class="o">**</span><span class="n">raw_frames</span><span class="p">,</span> <span class="s2">"2025Q4"</span><span class="p">:</span> <span class="n">q4</span><span class="p">},</span> <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">],</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Get the segment ID from the first roster line in the starting quarter.</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">first</span> <span class="o">=</span> <span class="n">full</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">earlier</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">full</span><span class="p">[</span><span class="s2">"person_line"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"01"</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">segment</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">first</span><span class="p">,</span> <span class="s2">"panel_id"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"employment_status"</span><span class="p">,</span> <span class="s2">"link_status"</span><span class="p">]</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">chain</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">full</span><span class="p">[</span><span class="s2">"panel_id"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">segment</span><span class="p">),</span> <span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"panel_id: </span><span class="si">{</span><span class="n">segment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Output</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>panel_id: 2025Q2:1:01:01:00110:01:1:0:01
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>release employment_status          link_status
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a> 2025Q2          employed        segment_start
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a> 2025Q3        unemployed linked_from_previous
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a> 2025Q4          employed linked_from_previous
+</code></pre></div>
+<p>One <code>panel_id</code> connects all three rows in this result. The two
+<code>linked_from_previous</code> rows show where the reader accepted candidate
+links to the preceding quarters.</p>
 <h2 id="enasem-mexican-health-and-aging-study">ENASEM / Mexican Health and Aging Study<a class="headerlink" href="#enasem-mexican-health-and-aging-study" title="Permanent link">&para;</a></h2>
 <p><a href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/dictionary/enasem/">ENASEM variable dictionary</a> · <a href="../OUTPUT_FIELDS/#enasem">Core and tracking fields</a></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.enasem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">aging</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/enasem"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">interviews</span> <span class="o">=</span> <span class="n">aging</span><span class="o">.</span><span class="n">panel</span><span class="p">(</span><span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">2021</span><span class="p">,</span> <span class="mi">2024</span><span class="p">])</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">status_history</span> <span class="o">=</span> <span class="n">aging</span><span class="o">.</span><span class="n">tracking</span><span class="p">()</span>  <span class="c1"># seven waves, from the 2024 master file</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.enasem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">aging</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/enasem"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">interviews</span> <span class="o">=</span> <span class="n">aging</span><span class="o">.</span><span class="n">panel</span><span class="p">(</span><span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">2021</span><span class="p">,</span> <span class="mi">2024</span><span class="p">])</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">status_history</span> <span class="o">=</span> <span class="n">aging</span><span class="o">.</span><span class="n">tracking</span><span class="p">()</span>  <span class="c1"># seven waves, from the 2024 master file</span>
 </code></pre></div>
 <p>The core table pools no weights. It contains person-level interview
 type, age, sex, selected self-reported health and work measures, and each
@@ -745,25 +905,85 @@ published tables in the 2018, 2021 and 2024 archives. <code>harmonize()</code> a
 <code>harmonize_tracking()</code> also work on local DataFrames.
 They accept fixed-width identifiers stored as text or exact integral
 numbers. Malformed identifiers cannot produce a person match.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tables</span> <span class="o">=</span> <span class="n">aging</span><span class="o">.</span><span class="n">members</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="mi">2024</span><span class="p">)</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Published CSV tables:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tables</span><span class="p">),</span> <span class="n">tables</span><span class="p">)</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">interviews</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)[</span><span class="s2">"tracker_matched"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">]))</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">status_history</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">tables</span> <span class="o">=</span> <span class="n">aging</span><span class="o">.</span><span class="n">members</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="mi">2024</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Published CSV tables:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tables</span><span class="p">),</span> <span class="n">tables</span><span class="p">)</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">interviews</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)[</span><span class="s2">"tracker_matched"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">]))</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">status_history</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
 </code></pre></div>
 <p>The first count refers to CSV members, the second to core rows and
 successful tracker matches, and the third to master-file records.</p>
+<h3 id="join-interviews-to-tracking-records">Join interviews to tracking records<a class="headerlink" href="#join-interviews-to-tracking-records" title="Permanent link">&para;</a></h3>
+<p>The master file's published <code>UNHHIDNP</code> becomes <code>person_id</code>. Use the same
+master file for every core wave. Join on both <code>person_id</code> and <code>year</code> so
+each interview gets the tracking status for its own wave.</p>
+<!-- offline-example -->
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">enasem</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># One invented master-file record maps the household and person numbers to an ID.</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">master</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="s2">"CUNICAH"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">],</span> <span class="s2">"NP"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"3"</span><span class="p">],</span> <span class="s2">"UNHHIDNP"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"00012003"</span><span class="p">],</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="s2">"TIPENT_21"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">],</span> <span class="s2">"TIPENT_24"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">],</span> <span class="s2">"FALLECIDO_21"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"0"</span><span class="p">],</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="s2">"FALLECIDO_24"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"0"</span><span class="p">],</span> <span class="s2">"AGE_21"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"61"</span><span class="p">],</span> <span class="s2">"AGE_24"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"64"</span><span class="p">],</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="s2">"FACTORI_21"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"120"</span><span class="p">],</span> <span class="s2">"FACTORI_24"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"125"</span><span class="p">],</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="p">})</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="c1"># Raw interview columns end in 21 or 24. Resolve both with the same master file.</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="n">cores</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="k">for</span> <span class="n">year</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">diabetes</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">2021</span><span class="p">,</span> <span class="s2">"61"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">),</span> <span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="s2">"64"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">)]:</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="n">suffix</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">year</span><span class="p">)[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    <span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>        <span class="s2">"CUNICAH"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"00001"</span><span class="p">],</span> <span class="s2">"NP"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"003"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"AGE_</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="n">age</span><span class="p">],</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>        <span class="sa">f</span><span class="s2">"SEX_</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"TIPENT_</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">],</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>        <span class="sa">f</span><span class="s2">"FACTORI_</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"120"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"FACTORH_</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"95"</span><span class="p">],</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>        <span class="sa">f</span><span class="s2">"C4_</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"C6_</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="n">diabetes</span><span class="p">],</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>        <span class="sa">f</span><span class="s2">"I2_</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"C1_</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"3"</span><span class="p">],</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>    <span class="p">})</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>    <span class="n">cores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">enasem</span><span class="o">.</span><span class="n">harmonize</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="n">year</span><span class="p">,</span> <span class="n">tracker</span><span class="o">=</span><span class="n">master</span><span class="p">))</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="n">interviews</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">cores</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="n">status</span> <span class="o">=</span> <span class="n">enasem</span><span class="o">.</span><span class="n">harmonize_tracking</span><span class="p">(</span><span class="n">master</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">2021</span><span class="p">,</span> <span class="mi">2024</span><span class="p">])</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>
+<a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="c1"># Drop missing IDs so pandas cannot match two blanks. Require unique keys.</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a><span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"person_id"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">]</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="n">tracking</span> <span class="o">=</span> <span class="n">status</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="n">keys</span><span class="p">)[[</span><span class="s2">"person_id"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"death_status_code"</span><span class="p">]]</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="n">history</span> <span class="o">=</span> <span class="n">interviews</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="n">keys</span><span class="p">)</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+<a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a>    <span class="n">tracking</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">keys</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"one_to_one"</span><span class="p">,</span> <span class="n">indicator</span><span class="o">=</span><span class="s2">"status_match"</span><span class="p">,</span>
+<a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="p">)</span>
+<a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a>
+<a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a><span class="c1"># Filter by the same person ID and check both interviews found tracking rows.</span>
+<a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a><span class="n">person</span> <span class="o">=</span> <span class="n">history</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">history</span><span class="p">[</span><span class="s2">"person_id"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"00012003"</span><span class="p">)]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span>
+<a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a><span class="k">assert</span> <span class="n">person</span><span class="p">[</span><span class="s2">"status_match"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"both"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"person_id"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"age_years"</span><span class="p">,</span> <span class="s2">"reported_diabetes"</span><span class="p">,</span> <span class="s2">"status_match"</span><span class="p">]</span>
+<a id="__codelineno-8-38" name="__codelineno-8-38" href="#__codelineno-8-38"></a><span class="nb">print</span><span class="p">(</span><span class="n">person</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Output</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>person_id  year  age_years  reported_diabetes status_match
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a> 00012003  2021         61              False         both
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a> 00012003  2024         64               True         both
+</code></pre></div>
+<p>Both interviews have the same <code>person_id</code>. <code>both</code> means each interview
+found a tracking row. The respondent reported diabetes in 2024; the
+interviews do not establish the date of diagnosis.</p>
+<p>With official data, call <code>aging.panel(years=[2021, 2024])</code> and
+<code>aging.tracking(years=[2021, 2024])</code> to obtain <code>interviews</code> and <code>status</code>
+from the same 2024 master file. Start the join at <code>keys = ...</code>. Count
+unmatched and flagged records before restricting the sample. To find people
+with interviews in both waves, keep IDs with two years in
+<code>history.groupby("person_id")["year"].nunique()</code>. For attrition, define the
+cohort from baseline interviews and join follow-up records to that cohort.</p>
 <h2 id="ennvih-mexican-family-life-survey">ENNViH / Mexican Family Life Survey<a class="headerlink" href="#ennvih-mexican-family-life-survey" title="Permanent link">&para;</a></h2>
 <p><a href="../OUTPUT_FIELDS/#ennvih">Book C fields and Stata labels</a></p>
 <p>Register and download the original <strong>Book C</strong> Stata archives from the
 <a href="https://www.ennvih-mxfls.org/english/">study website</a>. The package does not
 automate registration or distribute those files.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ennvih</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">family</span> <span class="o">=</span> <span class="n">ennvih</span><span class="o">.</span><span class="n">panel</span><span class="p">({</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="s2">"2002"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/hh02dta_bc.zip"</span><span class="p">,</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="s2">"2005-2006"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/hh05dta_bc.zip"</span><span class="p">,</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="s2">"2009-2012"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/round3/c_ls.dta"</span><span class="p">,</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">})</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ennvih</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">family</span> <span class="o">=</span> <span class="n">ennvih</span><span class="o">.</span><span class="n">panel</span><span class="p">({</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="s2">"2002"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/hh02dta_bc.zip"</span><span class="p">,</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="s2">"2005-2006"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/hh05dta_bc.zip"</span><span class="p">,</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="s2">"2009-2012"</span><span class="p">:</span> <span class="s2">"downloads/mxfls/round3/c_ls.dta"</span><span class="p">,</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="p">})</span>
 </code></pre></div>
 <p><code>raw()</code> accepts original Stata files or their ZIPs. <code>panel()</code> harmonizes
 Book C roster IDs, age, sex, and residency. It constructs the baseline
@@ -781,6 +1001,94 @@ consult the provider's separate weight files for the target population.</p>
 <p><code>family.attrs["metadata"]["link_diagnostics"]</code> reports original roster
 rows, uniquely linkable rows, and ambiguous rows per release, before the
 <code>current_only</code> output filter.</p>
+<h3 id="follow-a-person-across-households">Follow a person across households<a class="headerlink" href="#follow-a-person-across-households" title="Permanent link">&para;</a></h3>
+<p>A mover can appear in both the origin and destination rosters in one
+wave. Use <code>person_id</code> to follow the person and <code>household_id</code> to see their
+household in each wave. This example uses invented Book C records.</p>
+<!-- offline-example -->
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ennvih</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c1"># Make one roster per wave. The second wave shows departure and arrival.</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="n">wave1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="s2">"folio"</span><span class="p">:</span> <span class="p">[</span><span class="mi">12345000</span><span class="p">],</span> <span class="s2">"ls"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="s2">"ls09"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"ls04"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="s2">"ls02_1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"ls02_2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">20</span><span class="p">],</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="p">})</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="n">wave2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="s2">"folio"</span><span class="p">:</span> <span class="p">[</span><span class="mi">12345000</span><span class="p">,</span> <span class="mi">12345003</span><span class="p">],</span> <span class="s2">"ls"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"pid_link"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1234500003</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>    <span class="s2">"ls01a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="s2">"ls04"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"ls02_1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"ls02_2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">23</span><span class="p">,</span> <span class="mi">23</span><span class="p">],</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="p">})</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="n">wave3</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>    <span class="s2">"folio"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"123450BP03"</span><span class="p">],</span> <span class="s2">"ls"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"pid_link"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"123450 AP 00 03"</span><span class="p">],</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>    <span class="s2">"ls01a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"ls04"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="s2">"ls02_1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"ls02_2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">27</span><span class="p">],</span>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="p">})</span>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="c1"># Write temporary Stata files so the example uses the Book C reader.</span>
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a>    <span class="n">paths</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a>    <span class="k">for</span> <span class="n">wave</span><span class="p">,</span> <span class="n">raw</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ennvih</span><span class="o">.</span><span class="n">ROUNDS</span><span class="p">,</span> <span class="p">(</span><span class="n">wave1</span><span class="p">,</span> <span class="n">wave2</span><span class="p">,</span> <span class="n">wave3</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a>        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wave</span><span class="si">}</span><span class="s2">.dta"</span>
+<a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a>        <span class="n">raw</span><span class="o">.</span><span class="n">to_stata</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">write_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a>        <span class="n">paths</span><span class="p">[</span><span class="n">wave</span><span class="p">]</span> <span class="o">=</span> <span class="n">path</span>
+<a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a>    <span class="n">family</span> <span class="o">=</span> <span class="n">ennvih</span><span class="o">.</span><span class="n">panel</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+<a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a>
+<a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a><span class="c1"># Filter by person ID because a household can change between waves.</span>
+<a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a><span class="n">person</span> <span class="o">=</span> <span class="n">family</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">family</span><span class="p">[</span><span class="s2">"person_id"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"123450AP0003"</span><span class="p">)]</span>
+<a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a><span class="k">assert</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">duplicated</span><span class="p">([</span><span class="s2">"person_id"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+<a id="__codelineno-11-33" name="__codelineno-11-33" href="#__codelineno-11-33"></a><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"person_id"</span><span class="p">,</span> <span class="s2">"household_id"</span><span class="p">,</span> <span class="s2">"age_years"</span><span class="p">]</span>
+<a id="__codelineno-11-34" name="__codelineno-11-34" href="#__codelineno-11-34"></a><span class="nb">print</span><span class="p">(</span><span class="n">person</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Output</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>  release    person_id household_id  age_years
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>     2002 123450AP0003     12345000         20
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>2005-2006 123450AP0003     12345003         23
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>2009-2012 123450AP0003   123450BP03         27
+</code></pre></div>
+<p>The reader keeps one current roster row for this person in each wave.
+Use <code>current_only=False</code> to inspect the wave-two departure row. Household
+key formats can also change between waves, so use roster status and
+published linkage fields to establish a move. With official files, use
+the same filter with a <code>person_id</code> from your <code>family</code> table.</p>
+<h2 id="save-and-reopen-a-panel">Save and reopen a panel<a class="headerlink" href="#save-and-reopen-a-panel" title="Permanent link">&para;</a></h2>
+<p>Keep IDs as text when you reopen a CSV. For ENOE, use <code>panel_id</code> only
+within the result you saved. A different set of quarters can produce
+different segment IDs. The example below saves the <code>history</code> table
+from <a href="#join-interviews-to-tracking-records">the ENASEM join</a>.</p>
+<!-- offline-example -->
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"enasem-history.csv"</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="n">history</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="c1"># CSV does not store DataFrame metadata. Keep it in a separate file.</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    <span class="n">target</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".metadata.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"survey"</span><span class="p">:</span> <span class="s2">"enasem"</span><span class="p">,</span> <span class="s2">"waves"</span><span class="p">:</span> <span class="p">[</span><span class="mi">2021</span><span class="p">,</span> <span class="mi">2024</span><span class="p">],</span> <span class="s2">"synthetic"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}),</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>        <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    <span class="p">)</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    <span class="c1"># Keep IDs and status codes as text to preserve leading zeros.</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>    <span class="n">restored</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>        <span class="n">target</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s2">"person_id"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span> <span class="s2">"death_status_code"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">},</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>    <span class="p">)</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="p">[[</span><span class="s2">"person_id"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Output</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>person_id  year
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a> 00012003  2021
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a> 00012003  2024
+</code></pre></div>
+<p>Both IDs still start with <code>000</code>. For an official extraction, save the
+reader's <code>attrs["metadata"]</code>, input file names, and package version.</p>
 <p><span id="imss-published-monthly-asg-cells"></span>
 <span id="imss-grouping-fields-and-measures"></span></p>
 <p>Looking for administrative employment records? See <a href="../IMSS/">IMSS monthly jobs and wages</a>.</p>
