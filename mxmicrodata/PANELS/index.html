@@ -394,6 +394,14 @@
     
   
     
+      <li>
+        <a class="docs-nav__link" href="../EXERCISES/">
+          Microdata exercises
+        </a>
+      </li>
+    
+  
+    
       <li class="docs-nav__group">
         
           <details class="docs-nav__subgroup" open>
@@ -610,6 +618,8 @@
 
 
 <h1 id="longitudinal-surveys-enoe-enasem-and-ennvih">Longitudinal surveys: ENOE, ENASEM, and ENNViH<a class="headerlink" href="#longitudinal-surveys-enoe-enasem-and-ennvih" title="Permanent link">&para;</a></h1>
+<p>Start with the <a href="../EXERCISES/">offline panel exercises</a> for examples of
+following a person, checking links, and saving the result.</p>
 <table>
 <thead>
 <tr>
@@ -665,6 +675,10 @@ person identifier, does not identify movers, and can change if the
 requested quarters change. No longitudinal weights are constructed.
 Do not report paired transition estimates as nationally representative
 without addressing sampling, attrition, and weights.</p>
+<p>The panel's candidate key is for linking across quarters. To join an
+ENOE questionnaire within a quarter, request <code>cal_month</code> if needed and
+use the complete key documented for that release in the
+<a href="../MICRODATA/#enoe-employment-and-occupation">survey guide</a>.</p>
 <p>Use <code>labor.groupby(["release", "link_status"]).size()</code> to see which rows
 linked, started a new segment, or failed a linkage check. A nonmissing
 <code>panel_id</code> alone does not imply a link to any other quarter.</p>
@@ -728,7 +742,9 @@ type and wave when comparing direct and proxy responses. INEGI's
 <a href="https://www.inegi.org.mx/programas/enasem/2024/">2024 study page</a> links to
 methods and instruments. Use <code>members()</code> and <code>raw()</code> for the full set of
 published tables in the 2018, 2021 and 2024 archives. <code>harmonize()</code> and
-<code>harmonize_tracking()</code> also work on local DataFrames.</p>
+<code>harmonize_tracking()</code> also work on local DataFrames.
+They accept fixed-width identifiers stored as text or exact integral
+numbers. Malformed identifiers cannot produce a person match.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tables</span> <span class="o">=</span> <span class="n">aging</span><span class="o">.</span><span class="n">members</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="mi">2024</span><span class="p">)</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Published CSV tables:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tables</span><span class="p">),</span> <span class="n">tables</span><span class="p">)</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">interviews</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)[</span><span class="s2">"tracker_matched"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">]))</span>

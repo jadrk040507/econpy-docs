@@ -400,6 +400,14 @@
     
   
     
+      <li>
+        <a class="docs-nav__link" href="../EXERCISES/">
+          Microdata exercises
+        </a>
+      </li>
+    
+  
+    
       <li class="docs-nav__group">
         
           <details class="docs-nav__subgroup">
@@ -796,8 +804,8 @@ for supported editions and provider archives.</p>
   identifiers as text when reopening extracts. Invalid selections generally
   raise <code>ValueError</code>; unreadable sources or inconsistent data can raise
   <code>mxmicrodata.DataError</code>.</li>
-<li><a href="../DICTIONARY/#short-harmonized-names"><code>short_names(frame)</code></a> returns a
-  harmonized table with concise aliases for selected columns. Survey,
+<li><a href="../DICTIONARY/#short-harmonized-names"><code>short_names(frame, style="concise")</code></a>
+  renames a harmonized table using the current dictionary. Survey,
   population census, and SAIC readers also accept short names in <code>variables=</code>.</li>
 </ul>
 <h2 id="surveys-mxmicrodata">Surveys: <code>mxmicrodata</code><a class="headerlink" href="#surveys-mxmicrodata" title="Permanent link">&para;</a></h2>

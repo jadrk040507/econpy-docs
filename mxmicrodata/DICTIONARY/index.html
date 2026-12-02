@@ -402,6 +402,14 @@
     
   
     
+      <li>
+        <a class="docs-nav__link" href="../EXERCISES/">
+          Microdata exercises
+        </a>
+      </li>
+    
+  
+    
       <li class="docs-nav__group">
         
           <details class="docs-nav__subgroup">
@@ -729,9 +737,10 @@ to the CSV downloads for its documented releases.</p>
 <p><a href="../dictionary/provider-value-labels.csv">Original value labels: selected INEGI, ENIM, and IMSS catalogues (CSV)</a> ·
 <a href="../dictionary/ensanut-value-labels.csv">Original ENSANUT value labels (CSV)</a></p>
 <h2 id="short-harmonized-names">Short harmonized names<a class="headerlink" href="#short-harmonized-names" title="Permanent link">&para;</a></h2>
-<p>For harmonized survey, population census, or SAIC tables, pass the short
-name shown in the dictionary to <code>variables=</code>. The returned column uses
-the name you requested:</p>
+<p>For harmonized survey fields and census or SAIC measures, pass the short
+name shown in the dictionary to <code>variables=</code>. Census and SAIC include
+geographic keys automatically. The selected column uses the name you
+requested:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
@@ -742,9 +751,10 @@ the name you requested:</p>
 </code></pre></div>
 <p><code>cal_month</code> is the calendar month code. The older <code>month_code</code> selector
 and the default <code>calendar_month_code</code> still work.
-For an existing harmonized DataFrame, use <code>from mxmicrodata import short_names</code>
-and call <code>short_names(frame)</code>. This also works with census and other readers.
-Without a selection, readers keep their existing default column names.</p>
+For an existing harmonized DataFrame, import <code>short_names</code> and call
+<code>short_names(frame, style="concise")</code> to use the names in the current
+dictionary. <code>short_names(frame)</code> keeps the earlier alias scheme for
+existing scripts. Without a selection, readers keep their default columns.</p>
 <p>Common abbreviations are <code>qtr</code> for quarter, <code>hh</code> for household, <code>pop</code> for
 population, <code>gfcf</code> for gross fixed capital formation, and <code>mxn_mn</code> for
 millions of Mexican pesos. In census names, <code>f</code> and <code>m</code> refer to female
