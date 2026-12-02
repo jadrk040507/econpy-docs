@@ -729,27 +729,30 @@ to the CSV downloads for its documented releases.</p>
 <p><a href="../dictionary/provider-value-labels.csv">Original value labels: selected INEGI, ENIM, and IMSS catalogues (CSV)</a> ·
 <a href="../dictionary/ensanut-value-labels.csv">Original ENSANUT value labels (CSV)</a></p>
 <h2 id="short-harmonized-names">Short harmonized names<a class="headerlink" href="#short-harmonized-names" title="Permanent link">&para;</a></h2>
-<p>Apply <code>short_names()</code> after selecting and reading your harmonized data.
-For example, it changes <code>quarterly_current_income_mxn</code> to
-<code>qtr_current_income_mxn</code>. Existing reader arguments and default outputs use
-the default harmonized names.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">short_names</span>
+<p>For harmonized survey, population census, or SAIC tables, pass the short
+name shown in the dictionary to <code>variables=</code>. The returned column uses
+the name you requested:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">income</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"concentradohogar"</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"municipality_id"</span><span class="p">,</span> <span class="s2">"quarterly_current_income_mxn"</span><span class="p">],</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"2026Q3"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"cal_month"</span><span class="p">,</span> <span class="s2">"qtr_weight"</span><span class="p">],</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">income</span> <span class="o">=</span> <span class="n">short_names</span><span class="p">(</span><span class="n">income</span><span class="p">)</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">income</span><span class="p">[[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"municipality_id"</span><span class="p">,</span> <span class="s2">"qtr_current_income_mxn"</span><span class="p">]])</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">labor</span><span class="p">[[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"cal_month"</span><span class="p">,</span> <span class="s2">"qtr_weight"</span><span class="p">]])</span>
 </code></pre></div>
+<p><code>cal_month</code> is the calendar month code. The older <code>month_code</code> selector
+and the default <code>calendar_month_code</code> still work.
+For an existing harmonized DataFrame, use <code>from mxmicrodata import short_names</code>
+and call <code>short_names(frame)</code>. This also works with census and other readers.
+Without a selection, readers keep their existing default column names.</p>
 <p>Common abbreviations are <code>qtr</code> for quarter, <code>hh</code> for household, <code>pop</code> for
-population, and <code>mxn_mn</code> for millions of Mexican pesos. In census names,
-<code>f</code> and <code>m</code> refer to female and male counts; <code>age_15plus</code> means age 15
-or older, and <code>occ_priv</code> refers to occupied private dwellings.
-For example, the ENOE quarterly expansion weight appears as <code>qtr_weight</code>
-after shortening and as <code>quarter_weight</code> in the default result.
-<code>income.attrs["metadata"]["column_aliases"]</code> maps each renamed column back
-to its default name for provenance. No values or units change.</p>
+population, <code>gfcf</code> for gross fixed capital formation, and <code>mxn_mn</code> for
+millions of Mexican pesos. In census names, <code>f</code> and <code>m</code> refer to female
+and male counts; <code>15plus</code> means age 15 or older, <code>no_span</code> means not
+speaking Spanish, and <code>occ_priv</code> refers to occupied private dwellings.
+For the result of <code>short_names()</code>, <code>attrs["metadata"]["column_aliases"]</code>
+maps each renamed column back to its default name. Values and units stay
+the same.</p>
 <h2 id="use-the-same-name-across-editions">Use the same name across editions<a class="headerlink" href="#use-the-same-name-across-editions" title="Permanent link">&para;</a></h2>
 <p>For example, the ENOE SDem geography field was <code>ent</code> through <code>2025Q2</code>
 and became <code>cve_ent</code> in <code>2025Q3</code>. Both map to <code>state_code</code>. Select

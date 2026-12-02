@@ -661,7 +661,7 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../MICRODATA/#ensanut-continua-health-and-nutrition">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open <strong>Coverage</strong> under a module to see the exact list of periods. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. Survey, population census, and SAIC readers also accept these names in <code>variables=</code>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
 <p>Under <strong>Original fields</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <p><a href="../ensanut-value-labels.csv">Download the original INSP value labels (CSV)</a>.</p>
 <h2 id="adolescentes"><code>adolescentes</code><a class="headerlink" href="#adolescentes" title="Permanent link">&para;</a></h2>
@@ -4971,7 +4971,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>household_<wbr>id</code></th>
 <td role="cell">Folio</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>I</code></td>
 </tr>
 <tr role="row">
@@ -4983,19 +4983,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>id</code></th>
 <td role="cell">Folio de integrante (2023)<br>Folio integrante (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 16)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>INT</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Unidad Primaria de Muestreo (2023)<br>Unidad primaria de muestreo (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>selection_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Estrato de seleccion</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>sel</code></td>
 </tr>
 <tr role="row">
@@ -5005,7 +5005,7 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sexo</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum</code></th>
 <td role="cell">Estrato urbanidad/ruralidad</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <ul class="docs-value-codes"><li><code>1</code> — Rural  ( &lt;2500 Hab )</li><li><code>2</code> — Urbano ( 2500-99,999 Hab)</li><li><code>3</code> — Metropolitano (100mil y + Hab)</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>estrato</code></td>
@@ -12671,7 +12671,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>household_<wbr>id</code></th>
 <td role="cell">Folio</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>I</code></td>
 </tr>
 <tr role="row">
@@ -12683,13 +12683,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>id</code></th>
 <td role="cell">Folio de integrante (2023)<br>Folio integrante (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 16)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>INT</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Unidad Primaria de Muestreo (2023)<br>Unidad primaria de muestreo (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
@@ -12707,7 +12707,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>selection_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Estrato de seleccion</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>sel</code></td>
 </tr>
 <tr role="row">
@@ -12717,7 +12717,7 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sexo</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum</code></th>
 <td role="cell">Estrato urbanidad/ruralidad</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <ul class="docs-value-codes"><li><code>1</code> — Rural  ( &lt;2500 Hab )</li><li><code>2</code> — Urbano ( 2500-99,999 Hab)</li><li><code>3</code> — Metropolitano (100mil y + Hab)</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>estrato</code></td>
@@ -13661,21 +13661,15 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>h0303</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>first_<wbr>measured_<wbr>height_<wbr>cm</code></th>
+<th scope="row" role="rowheader"><code>height_<wbr>1_<wbr>cm</code></th>
 <td role="cell">4. LONGITUD / TALLA AHORA VOY A MEDIR LA ESTATURA DE (NOMBRE) (PRIMERA MEDICIÓN) (2023)<br>4. AHORA VOY A MEDIR LA ESTATURA DE (NOMBRE) (PRIMERA MEDICIÓN) (2024)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Centimeters; 222.2 is recoded to missing (not measured).</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>an04_<wbr>1</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>first_<wbr>measured_<wbr>weight_<wbr>kg</code></th>
-<td role="cell">1. PESO AHORA VOY A PESAR A (NOMBRE) (PRIMERA MEDICIÓN) (2023)<br>1. AHORA VOY A PESAR A (NOMBRE) (PRIMERA MEDICIÓN) (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Kilograms; 222.22 is recoded to missing (not measured).</div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>an01_<wbr>1</code></td>
-</tr>
-<tr role="row">
 <th scope="row" role="rowheader"><code>household_<wbr>id</code></th>
 <td role="cell">Folio</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>I</code></td>
 </tr>
 <tr role="row">
@@ -13687,13 +13681,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>id</code></th>
 <td role="cell">Folio integrante</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 16)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>INT</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Unidad Primaria de Muestreo (2023)<br>Unidad primaria de muestreo (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
@@ -13705,7 +13699,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>selection_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Estrato de seleccion</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>sel</code></td>
 </tr>
 <tr role="row">
@@ -13715,10 +13709,16 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>h0302</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum</code></th>
 <td role="cell">Estrato urbanidad/ruralidad</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <ul class="docs-value-codes"><li><code>1</code> — Rural  ( &lt;2500 Hab )</li><li><code>2</code> — Urbano ( 2500-99,999 Hab)</li><li><code>3</code> — Metropolitano (100mil y + Hab)</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>estrato</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>weight_<wbr>1_<wbr>kg</code></th>
+<td role="cell">1. PESO AHORA VOY A PESAR A (NOMBRE) (PRIMERA MEDICIÓN) (2023)<br>1. AHORA VOY A PESAR A (NOMBRE) (PRIMERA MEDICIÓN) (2024)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Kilograms; 222.22 is recoded to missing (not measured).</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>an01_<wbr>1</code></td>
 </tr>
 </tbody></table></div>
 
@@ -15455,7 +15455,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>household_<wbr>id</code></th>
 <td role="cell">Folio</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>I</code></td>
 </tr>
 <tr role="row">
@@ -15473,17 +15473,17 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Unidad Primaria de Muestreo (2023)<br>Unidad primaria de muestreo (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>selection_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Estrato de seleccion</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>sel</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum</code></th>
 <td role="cell">Estrato urbanidad/ruralidad</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <ul class="docs-value-codes"><li><code>1</code> — Rural  ( &lt;2500 Hab )</li><li><code>2</code> — Urbano ( 2500-99,999 Hab)</li><li><code>3</code> — Metropolitano (100mil y + Hab)</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>estrato</code></td>
@@ -18629,7 +18629,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>household_<wbr>id</code></th>
 <td role="cell">Folio</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>I</code></td>
 </tr>
 <tr role="row">
@@ -18641,19 +18641,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>id</code></th>
 <td role="cell">Folio de integrante (2023)<br>Folio integrante (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 16)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>INT</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Unidad Primaria de Muestreo (2023)<br>Unidad primaria de muestreo (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>selection_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Estrato de seleccion</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>sel</code></td>
 </tr>
 <tr role="row">
@@ -18663,7 +18663,7 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>h0302</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum</code></th>
 <td role="cell">Estrato urbanidad/ruralidad</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <ul class="docs-value-codes"><li><code>1</code> — Rural  ( &lt;2500 Hab )</li><li><code>2</code> — Urbano ( 2500-99,999 Hab)</li><li><code>3</code> — Metropolitano (100mil y + Hab)</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>estrato</code></td>
@@ -22649,7 +22649,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>household_<wbr>id</code></th>
 <td role="cell">Folio</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>I</code></td>
 </tr>
 <tr role="row">
@@ -22661,19 +22661,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>id</code></th>
 <td role="cell">Folio de integrante (2023)<br>Folio integrante (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 16)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>INT</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Unidad Primaria de Muestreo (2023)<br>Unidad primaria de muestreo (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>selection_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Estrato de seleccion</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>sel</code></td>
 </tr>
 <tr role="row">
@@ -22683,7 +22683,7 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sexo</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum</code></th>
 <td role="cell">Estrato urbanidad/ruralidad</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <ul class="docs-value-codes"><li><code>1</code> — Rural  ( &lt;2500 Hab )</li><li><code>2</code> — Urbano ( 2500-99,999 Hab)</li><li><code>3</code> — Metropolitano (100mil y + Hab)</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>estrato</code></td>
@@ -24085,7 +24085,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>household_<wbr>id</code></th>
 <td role="cell">Folio</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>I</code></td>
 </tr>
 <tr role="row">
@@ -24097,19 +24097,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>id</code></th>
 <td role="cell">Folio de integrante (2023)<br>Folio integrante (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 16)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>FOLIO_<wbr>INT</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Unidad Primaria de Muestreo (2023)<br>Unidad primaria de muestreo (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text identifier (published length: 13)</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>selection_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Estrato de seleccion</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>sel</code></td>
 </tr>
 <tr role="row">
@@ -24119,7 +24119,7 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sexo</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>urban_<wbr>rural_<wbr>stratum</code></th>
 <td role="cell">Estrato urbanidad/ruralidad</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <ul class="docs-value-codes"><li><code>1</code> — Rural  ( &lt;2500 Hab )</li><li><code>2</code> — Urbano ( 2500-99,999 Hab)</li><li><code>3</code> — Metropolitano (100mil y + Hab)</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>estrato</code></td>

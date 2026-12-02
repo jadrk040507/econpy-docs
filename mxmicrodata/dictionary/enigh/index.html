@@ -791,7 +791,7 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../MICRODATA/#enigh-household-income-and-expenditure-new-series">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open <strong>Coverage</strong> under a module to see the exact list of periods. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. Survey, population census, and SAIC readers also accept these names in <code>variables=</code>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
 <p>Under <strong>Original fields</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <p>INEGI codebooks: <a href="https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/889463910626.pdf">2022</a> and <a href="https://www.inegi.org.mx/contenidos/programas/enigh/nc/2024/microdatos/889463924494.pdf">2024</a>.</p>
 <h2 id="agro"><code>agro</code><a class="headerlink" href="#agro" title="Permanent link">&para;</a></h2>
@@ -1631,13 +1631,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -1649,7 +1649,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 <tr role="row">
@@ -1857,13 +1857,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -1875,7 +1875,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 </tbody></table></div>
@@ -1997,13 +1997,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -2015,7 +2015,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 </tbody></table></div>
@@ -2401,13 +2401,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -2419,7 +2419,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 </tbody></table></div>
@@ -4181,17 +4181,17 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Son los estratos seleccionados en la segunda Constr etapa del muestreo y corresponden a grupos de upms de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2022)<br>Son los estratos seleccionados en la segunda Cons etapa del muestreo y corresponden a grupos de UPM de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Three-character sampling stratum code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>dis</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada. (2022)<br>Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, Co uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>employed_<wbr>household_<wbr>members</code></th>
+<th scope="row" role="rowheader"><code>hh_<wbr>members_<wbr>employed</code></th>
 <td role="cell">Co Número de personas que tienen trabajo y 14 o más años de edad. (2022)<br>C Número de personas que tienen trabajo y 14 o más años de edad. (2024)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Count of employed household members</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>ocupados</code></td>
@@ -4199,7 +4199,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -4211,13 +4211,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>municipality_<wbr>id</code></th>
 <td role="cell">Contiene la ubicación geográfica de la vivienda. Los dos primeros dígitos representan la clave Co de la entidad y los siguientes tres la clave del municipio. Estas corresponden al Catálogo de claves de entidades federativas, municipios y localidades, que está disponible en el sitio del</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Five digits: state code (2) followed by municipality code (3).</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>ubica_<wbr>geo</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Las unidades primarias de muestreo están constituidas por agrupaciones de viviendas con características diferenciadas dependiendo del Cons ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2022)<br>Las unidades primarias de muestreo están constituidas por agrupaciones de viviendas con características diferenciadas dependiendo del ámbito al que pertenecen. Estas unidades son Constr seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Seven-character primary sampling unit code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
@@ -4549,13 +4549,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -4995,25 +4995,25 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos d upms de acuerdo con su estrato geográfico Pr (entidad-ámbito-zona). (2022)<br>Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos de UPM de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Three-character sampling stratum code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>dis</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas c características diferenciadas dependiendo de ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestr y corresponden a áreas geográficas con límit identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende P del tamaño de las localidades. (2022)<br>Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas con características diferenciadas dependiendo del ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Seven-character primary sampling unit code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
@@ -5371,31 +5371,31 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos d upms de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2022)<br>Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos de UPM de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Three-character sampling stratum code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>dis</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 al N 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas c características diferenciadas dependiendo de ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestr y corresponden a áreas geográficas con límit identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2022)<br>Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas con características diferenciadas dependiendo del ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Seven-character primary sampling unit code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
@@ -5505,13 +5505,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -7551,25 +7551,25 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos de upms de acuerdo con su estrato geográfico Pre (entidad-ámbito-zona). (2022)<br>Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos de UPM de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Three-character sampling stratum code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>dis</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas co características diferenciadas dependiendo del ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestre y corresponden a áreas geográficas con límite identificables en el terreno que agrupan un P conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2022)<br>Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas c características diferenciadas dependiendo de ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Seven-character primary sampling unit code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
@@ -7873,19 +7873,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos d upms de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2022)<br>Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos de UPM de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Three-character sampling stratum code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>dis</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos Número d dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada. (2022)<br>Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -7897,13 +7897,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas c características diferenciadas dependiendo de ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestr y corresponden a áreas geográficas con límit identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2022)<br>Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas con características diferenciadas dependiendo del Nú ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Seven-character primary sampling unit code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
@@ -8165,13 +8165,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -8183,7 +8183,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 <tr role="row">
@@ -9759,13 +9759,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -9777,7 +9777,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 <tr role="row">
@@ -10073,13 +10073,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
@@ -10091,7 +10091,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 </tbody></table></div>
@@ -12915,31 +12915,31 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos d upms de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2022)<br>Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos de UPM de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Three-character sampling stratum code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>dis</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas c características diferenciadas dependiendo de ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestr y corresponden a áreas geográficas con límit identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende P del tamaño de las localidades. (2022)<br>Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas con características diferenciadas dependiendo del Nú ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Seven-character primary sampling unit code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
@@ -13817,20 +13817,26 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos de upms de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2022)<br>Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos de UPM de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Three-character sampling stratum code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>dis</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">El código 1 identifica al hogar principal y del 2 a 5 los hogares adicionales. (2022)<br>El código 1 identifica al hogar principal y del 2 al 5 los hogares adicionales. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Text code within a dwelling.</div><ul class="docs-value-codes"><li><code>1</code> — Main household</li><li><code>2</code> — First additional household</li><li><code>3</code> — Second additional household</li><li><code>4</code> — Third additional household</li><li><code>5</code> — Fourth additional household</li></ul></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>foliohog</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>job_<wbr>hrs_<wbr>wk_<wbr>prev_<wbr>mo</code></th>
+<td role="cell">Número de horas que trabajó a la semana.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Hours per week</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>htrab</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>job_<wbr>number</code></th>
@@ -13839,21 +13845,15 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>id_<wbr>trabajo</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>job_<wbr>weekly_<wbr>hours_<wbr>prev_<wbr>month</code></th>
-<td role="cell">Número de horas que trabajó a la semana.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Hours per week</div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>htrab</code></td>
-</tr>
-<tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número consecutivo en el registro de personas integrantes del hogar.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Two-digit sequential person number within the household.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>numren</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas con características diferenciadas dependiendo del ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Seven-character primary sampling unit code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">
@@ -14941,25 +14941,25 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">Son los estratos seleccionados en la segunda N etapa del muestreo y corresponden a grupos de upms de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2022)<br>Son los estratos seleccionados en la segunda etapa del muestreo y corresponden a grupos de UPM de acuerdo con su estrato geográfico (entidad-ámbito-zona). (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Three-character sampling stratum code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>dis</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>dwelling_<wbr>id</code></th>
 <td role="cell">Identificador de la vivienda compuesto por dos dígitos con la clave de la entidad federativa, uno con el ámbito (urbano, código diferente a 6; rural, código 6), cuatro dígitos del número consecutivo de la UPM, un dígito de la decena de levantamiento y dos dígitos con un número consecutivo para la vivienda seleccionada.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>10 digits: state (2), urban/rural domain (1), PSU sequence (4), fieldwork period (1), and dwelling sequence (2). Domain 6 is rural.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>folioviv</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>municipality_<wbr>id</code></th>
 <td role="cell">Contiene la ubicación geográfica de la vivienda. Los dos primeros dígitos representan la clave de la entidad y los siguientes tres la clave del municipio. Estas corresponden al Catálogo de claves de entidades federativas, municipios y localidades, que está disponible en el sitio del</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Five digits: state code (2) followed by municipality code (3).</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>ubica_<wbr>geo</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas con características diferenciadas dependiendo del ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende Pre del tamaño de las localidades. (2022)<br>Las Unidades Primarias de Muestreo están constituidas por agrupaciones de viviendas con características diferenciadas dependiendo del ámbito al que pertenecen. Estas unidades son seleccionadas en la primera etapa del muestreo y corresponden a áreas geográficas con límites identificables en el terreno que agrupan un conjunto de viviendas, cuyo número depende del tamaño de las localidades. (2024)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Seven-character primary sampling unit code.</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 <tr role="row">

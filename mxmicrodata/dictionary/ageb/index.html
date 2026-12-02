@@ -583,7 +583,7 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../CENSUS/">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open <strong>Coverage</strong> under a module to see the exact list of periods. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. Survey, population census, and SAIC readers also accept these names in <code>variables=</code>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
 <p>Under <strong>Original fields</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <h2 id="ageb"><code>ageb</code><a class="headerlink" href="#ageb" title="Permanent link">&para;</a></h2>
 <details class="docs-edition-list">
@@ -4034,18 +4034,6 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>AGEB</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>attending_<wbr>school_<wbr>age_<wbr>15_<wbr>17</code></th>
-<td role="cell">Personas de 15 a 17 años de edad que van a la escuela.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15A17A</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>attending_<wbr>school_<wbr>age_<wbr>18_<wbr>24</code></th>
-<td role="cell">Personas de 18 a 24 años de edad que van a la escuela.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P18A24A</code></td>
-</tr>
-<tr role="row">
 <th scope="row" role="rowheader"><code>block_<wbr>code</code></th>
 <td role="cell">Clave que identifica a la manzana, al interior de una AGEB, de acuerdo a la desagregación del Marco Geoestadístico Nacional. (2010)<br>Clave que identifica a la manzana, al interior de una AGEB, de acuerdo a la desagregación del Marco Geoestadístico. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 001,...,.999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 001...999</div></div></td>
@@ -4058,7 +4046,7 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PNACENT</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>born_<wbr>in_<wbr>other_<wbr>mexican_<wbr>state</code></th>
+<th scope="row" role="rowheader"><code>born_<wbr>other_<wbr>mx_<wbr>state</code></th>
 <td role="cell">Personas nacidas en otra entidad federativa.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published values: 0…999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PNACOE</code></td>
@@ -4124,6 +4112,18 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P8A14AN_<wbr>M</code></td>
 </tr>
 <tr role="row">
+<th scope="row" role="rowheader"><code>in_<wbr>school_<wbr>age_<wbr>15_<wbr>17</code></th>
+<td role="cell">Personas de 15 a 17 años de edad que van a la escuela.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15A17A</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>in_<wbr>school_<wbr>age_<wbr>18_<wbr>24</code></th>
+<td role="cell">Personas de 18 a 24 años de edad que van a la escuela.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P18A24A</code></td>
+</tr>
+<tr role="row">
 <th scope="row" role="rowheader"><code>in_<wbr>school_<wbr>f_<wbr>age_<wbr>15_<wbr>17</code></th>
 <td role="cell">Mujeres de 15 a 17 años de edad que van a la escuela.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
@@ -4148,6 +4148,18 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P18A24A_<wbr>M</code></td>
 </tr>
 <tr role="row">
+<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>5plus_<wbr>no_<wbr>span</code></th>
+<td role="cell">Personas de 5 años y más que hablan alguna lengua indígena y no hablan español. (2010)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y además no hablan español. (2020)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P5_<wbr>HLI_<wbr>NHE</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>5plus_<wbr>span</code></th>
+<td role="cell">Personas de 5 años y más que hablan alguna lengua indígena y que hablan español. (2010)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y además hablan español. (2020)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P5_<wbr>HLI_<wbr>HE</code></td>
+</tr>
+<tr role="row">
 <th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>age_<wbr>3plus</code></th>
 <td role="cell">Personas de 3 a 130 años de edad que hablan alguna lengua indígena.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
@@ -4158,18 +4170,6 @@
 <td role="cell">Personas de 5 años y más que hablan alguna lengua indígena. (2010)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P5_<wbr>HLI</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>age_<wbr>5plus_<wbr>no_<wbr>spanish</code></th>
-<td role="cell">Personas de 5 años y más que hablan alguna lengua indígena y no hablan español. (2010)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y además no hablan español. (2020)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P5_<wbr>HLI_<wbr>NHE</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>age_<wbr>5plus_<wbr>with_<wbr>spanish</code></th>
-<td role="cell">Personas de 5 años y más que hablan alguna lengua indígena y que hablan español. (2010)<br>Personas de 5 a 130 años de edad que hablan alguna lengua indígena y además hablan español. (2020)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P5_<wbr>HLI_<wbr>HE</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>f_<wbr>age_<wbr>3plus</code></th>
@@ -4184,55 +4184,55 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P3YM_<wbr>HLI_<wbr>M</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>no_<wbr>spanish_<wbr>age_<wbr>3plus</code></th>
+<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>no_<wbr>span_<wbr>3plus</code></th>
 <td role="cell">Personas de 3 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P3HLINHE</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>no_<wbr>spanish_<wbr>f_<wbr>age_<wbr>3plus</code></th>
+<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>no_<wbr>span_<wbr>f_<wbr>3plus</code></th>
 <td role="cell">Mujeres de 3 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P3HLINHE_<wbr>F</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>no_<wbr>spanish_<wbr>m_<wbr>age_<wbr>3plus</code></th>
+<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>no_<wbr>span_<wbr>m_<wbr>3plus</code></th>
 <td role="cell">Hombres de 3 a 130 años de edad que hablan alguna lengua indígena y además no hablan español.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P3HLINHE_<wbr>M</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>with_<wbr>spanish_<wbr>age_<wbr>3plus</code></th>
+<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>span_<wbr>3plus</code></th>
 <td role="cell">Personas de 3 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P3HLI_<wbr>HE</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>with_<wbr>spanish_<wbr>f_<wbr>age_<wbr>3plus</code></th>
+<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>span_<wbr>f_<wbr>3plus</code></th>
 <td role="cell">Mujeres de 3 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P3HLI_<wbr>HE_<wbr>F</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>with_<wbr>spanish_<wbr>m_<wbr>age_<wbr>3plus</code></th>
+<th scope="row" role="rowheader"><code>indig_<wbr>lang_<wbr>span_<wbr>m_<wbr>3plus</code></th>
 <td role="cell">Hombres de 3 a 130 años de edad que hablan alguna lengua indígena y además hablan español.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P3HLI_<wbr>HE_<wbr>M</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>labor_<wbr>force_<wbr>age_<wbr>12_<wbr>plus</code></th>
+<th scope="row" role="rowheader"><code>labor_<wbr>force_<wbr>age_<wbr>12plus</code></th>
 <td role="cell">Personas de 12 años y más que trabajaron; tenían trabajo pero no trabajaron o; buscaron trabajo en la semana de referencia. (2010)<br>Personas de 12 a 130 años de edad que trabajaron, tenían trabajo pero no trabajaron o buscaron trabajo en la semana de referencia. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0..999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PEA</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>labor_<wbr>force_<wbr>f_<wbr>age_<wbr>12plus</code></th>
+<th scope="row" role="rowheader"><code>labor_<wbr>force_<wbr>f_<wbr>12plus</code></th>
 <td role="cell">Mujeres de 12 años y más que trabajaron; tenían trabajo pero no trabajaron o; buscaron trabajo en la semana de referencia. (2010)<br>Mujeres de 12 a 130 años de edad que trabajaron, tenían trabajo pero no trabajaron o buscaron trabajo en la semana de referencia. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PEA_<wbr>F</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>labor_<wbr>force_<wbr>m_<wbr>age_<wbr>12plus</code></th>
+<th scope="row" role="rowheader"><code>labor_<wbr>force_<wbr>m_<wbr>12plus</code></th>
 <td role="cell">Hombres de 12 años y más que trabajaron; tenían trabajo pero no trabajaron o; buscaron trabajo en la semana de referencia. (2010)<br>Hombres de 12 a 130 años de edad que trabajaron, tenían trabajo pero no trabajaron o buscaron trabajo en la semana de referencia. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PEA_<wbr>M</code></td>
@@ -4250,55 +4250,55 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>NOM_<wbr>LOC</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>complete_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>done_<wbr>15plus</code></th>
 <td role="cell">Personas de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15SEC_<wbr>CO</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>complete_<wbr>f_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>done_<wbr>f_<wbr>15plus</code></th>
 <td role="cell">Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15SEC_<wbr>COF</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>complete_<wbr>m_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>done_<wbr>m_<wbr>15plus</code></th>
 <td role="cell">Hombres de 15 a 130 años de edad que tienen como máxima escolaridad 3 grados aprobados en secundaria.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15SEC_<wbr>COM</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>incomplete_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>incomp_<wbr>15plus</code></th>
 <td role="cell">Personas de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a las personas que no especificaron los grados aprobados en el nivel señalado.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15SEC_<wbr>IN</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>incomplete_<wbr>f_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>incomp_<wbr>f_<wbr>15plus</code></th>
 <td role="cell">Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a las mujeres que no especificaron los grados aprobados en el nivel señalado.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15SEC_<wbr>INF</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>incomplete_<wbr>m_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>lower_<wbr>sec_<wbr>incomp_<wbr>m_<wbr>15plus</code></th>
 <td role="cell">Hombres de 15 a 130 años de edad que tienen como máxima escolaridad hasta segundo grado aprobado de secundaria. Incluye a los hombres que no especificaron los grados aprobados en el nivel señalado.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15SEC_<wbr>INM</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>mean_<wbr>school_<wbr>years_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>mean_<wbr>school_<wbr>yrs_<wbr>15plus</code></th>
 <td role="cell">Resultado de dividir el monto de grados escolares aprobados por las personas de 15 a 130 años de edad entre las personas del mismo grupo de edad. Excluye a las personas que no especificaron los grados aprobados.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>GRAPROES</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>mean_<wbr>school_<wbr>years_<wbr>f_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>mean_<wbr>school_<wbr>yrs_<wbr>f_<wbr>15plus</code></th>
 <td role="cell">Resultado de dividir el monto de grados escolares aprobados por las mujeres de 15 a 130 años de edad entre las mujeres del mismo grupo de edad. Excluye a las mujeres que no especificaron los grados aprobados.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>GRAPROES_<wbr>F</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>mean_<wbr>school_<wbr>years_<wbr>m_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>mean_<wbr>school_<wbr>yrs_<wbr>m_<wbr>15plus</code></th>
 <td role="cell">Resultado de dividir el monto de grados escolares aprobados por los hombres de 15 a 130 años de edad entre los hombres del mismo grupo de edad. Excluye a los hombres que no especificaron los grados aprobados.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>GRAPROES_<wbr>M</code></td>
@@ -4314,24 +4314,6 @@
 <td role="cell">Nombre oficial del municipio o delegación política en el caso del Distrito Federal. (2010)<br>Nombre oficial del municipio o demarcación territorial en el caso de la Ciudad de México. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Published values: Alfanumérico</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>NOM_<wbr>MUN</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>not_<wbr>in_<wbr>labor_<wbr>force_<wbr>age_<wbr>12plus</code></th>
-<td role="cell">Personas de 12 años y más pensionadas o jubiladas, estudiantes, dedicadas a los quehaceres del hogar, que tienen alguna limitación física o mental permanente que le impide trabajar. (2010)<br>Personas de 12 a 130 años de edad pensionadas o jubiladas; estudiantes; dedicadas a los quehaceres del hogar; están incapacitadas permanentemente para trabajar; o no trabajan. (2020)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PE_<wbr>INAC</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>not_<wbr>in_<wbr>labor_<wbr>force_<wbr>f_<wbr>age_<wbr>12plus</code></th>
-<td role="cell">Mujeres de 12 años y más pensionadas o jubiladas, estudiantes, dedicadas a los quehaceres del hogar, que tienen alguna limitación física o mental permanente que le impide trabajar. (2010)<br>Mujeres de 12 a 130 años de edad pensionadas o jubiladas; estudiantes; dedicadas a los quehaceres del hogar; están incapacitadas permanentemente para trabajar; o no trabajan. (2020)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PE_<wbr>INAC_<wbr>F</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>not_<wbr>in_<wbr>labor_<wbr>force_<wbr>m_<wbr>age_<wbr>12plus</code></th>
-<td role="cell">Hombres de 12 años y más pensionados o jubilados, estudiantes, dedicados a los quehaceres del hogar, que tienen alguna limitación física o mental permanente que le impide trabajar. (2010)<br>Hombres de 12 a 130 años de edad pensionados o jubilados; estudiantes; dedicados a los quehaceres del hogar; están incapacitados permanentemente para trabajar; o no trabajan. (2020)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PE_<wbr>INAC_<wbr>M</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>occ_<wbr>priv_<wbr>2plus_<wbr>bedrooms</code></th>
@@ -4430,6 +4412,24 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>TVIVHAB</code></td>
 </tr>
 <tr role="row">
+<th scope="row" role="rowheader"><code>out_<wbr>labor_<wbr>force_<wbr>12plus</code></th>
+<td role="cell">Personas de 12 años y más pensionadas o jubiladas, estudiantes, dedicadas a los quehaceres del hogar, que tienen alguna limitación física o mental permanente que le impide trabajar. (2010)<br>Personas de 12 a 130 años de edad pensionadas o jubiladas; estudiantes; dedicadas a los quehaceres del hogar; están incapacitadas permanentemente para trabajar; o no trabajan. (2020)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PE_<wbr>INAC</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>out_<wbr>labor_<wbr>force_<wbr>f_<wbr>12plus</code></th>
+<td role="cell">Mujeres de 12 años y más pensionadas o jubiladas, estudiantes, dedicadas a los quehaceres del hogar, que tienen alguna limitación física o mental permanente que le impide trabajar. (2010)<br>Mujeres de 12 a 130 años de edad pensionadas o jubiladas; estudiantes; dedicadas a los quehaceres del hogar; están incapacitadas permanentemente para trabajar; o no trabajan. (2020)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PE_<wbr>INAC_<wbr>F</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>out_<wbr>labor_<wbr>force_<wbr>m_<wbr>12plus</code></th>
+<td role="cell">Hombres de 12 años y más pensionados o jubilados, estudiantes, dedicados a los quehaceres del hogar, que tienen alguna limitación física o mental permanente que le impide trabajar. (2010)<br>Hombres de 12 a 130 años de edad pensionados o jubilados; estudiantes; dedicados a los quehaceres del hogar; están incapacitados permanentemente para trabajar; o no trabajan. (2020)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PE_<wbr>INAC_<wbr>M</code></td>
+</tr>
+<tr role="row">
 <th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>age_<wbr>12_<wbr>14</code></th>
 <td role="cell">Personas de 12 a 14 años de edad que no van a la escuela.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
@@ -4448,10 +4448,16 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P6A11_<wbr>NOA</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>f_<wbr>age_<wbr>12_<wbr>14</code></th>
+<th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>f_<wbr>12_<wbr>14</code></th>
 <td role="cell">Mujeres de 12 a 14 años de edad que no van a la escuela.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P12A14NOAF</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>f_<wbr>6_<wbr>11</code></th>
+<td role="cell">Mujeres de 6 a 11 años de edad que no van a la escuela.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P6A11_<wbr>NOAF</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>f_<wbr>age_<wbr>3_<wbr>5</code></th>
@@ -4460,16 +4466,16 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P3A5_<wbr>NOA_<wbr>F</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>f_<wbr>age_<wbr>6_<wbr>11</code></th>
-<td role="cell">Mujeres de 6 a 11 años de edad que no van a la escuela.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P6A11_<wbr>NOAF</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>m_<wbr>age_<wbr>12_<wbr>14</code></th>
+<th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>m_<wbr>12_<wbr>14</code></th>
 <td role="cell">Hombres de 12 a 14 años de edad que no van a la escuela.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P12A14NOAM</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>m_<wbr>6_<wbr>11</code></th>
+<td role="cell">Hombres de 6 a 11 años de edad que no van a la escuela.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P6A11_<wbr>NOAM</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>m_<wbr>age_<wbr>3_<wbr>5</code></th>
@@ -4478,10 +4484,106 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P3A5_<wbr>NOA_<wbr>M</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>out_<wbr>of_<wbr>school_<wbr>m_<wbr>age_<wbr>6_<wbr>11</code></th>
-<td role="cell">Hombres de 6 a 11 años de edad que no van a la escuela.</td>
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>0_<wbr>14</code></th>
+<td role="cell">Personas de cero a 14 años de edad. (2010)<br>Personas de 0 a 14 años de edad. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P6A11_<wbr>NOAM</code></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>POB0_<wbr>14</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>0_<wbr>2</code></th>
+<td role="cell">Personas de 0 a 2 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published values: 0…999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>0A2</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>12_<wbr>14</code></th>
+<td role="cell">Personas de 12 a 14 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>12A14</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>12plus</code></th>
+<td role="cell">Personas de 12 a 130 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>12YMAS</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>15_<wbr>17</code></th>
+<td role="cell">Personas de 15 a 17 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>15A17</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>15_<wbr>64</code></th>
+<td role="cell">Personas de 15 a 64 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>POB15_<wbr>64</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>15plus</code></th>
+<td role="cell">Personas de 15 a 130 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>15YMAS</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>18_<wbr>24</code></th>
+<td role="cell">Personas de 18 a 24 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>18A24</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>18plus</code></th>
+<td role="cell">Personas de 18 a 130 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>18YMAS</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>3_<wbr>5</code></th>
+<td role="cell">Personas de 3 a 5 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3A5</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>3plus</code></th>
+<td role="cell">Personas de 3 a 130 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3YMAS</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>5plus</code></th>
+<td role="cell">Personas de 5 a 130 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>5YMAS</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>60plus</code></th>
+<td role="cell">Personas de 60 a 130 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>60YMAS</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>65plus</code></th>
+<td role="cell">Personas de 65 a 130 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>POB65_<wbr>MAS</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>6_<wbr>11</code></th>
+<td role="cell">Personas de 6 a 11 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>6A11</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>age_<wbr>8_<wbr>14</code></th>
+<td role="cell">Personas de 8 a 14 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>8A14</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>f_<wbr>age_<wbr>0_<wbr>2</code></th>
+<td role="cell">Mujeres de 0 a 2 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published values: 0.,.999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>0A2_<wbr>F</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>pop_<wbr>f_<wbr>age_<wbr>12_<wbr>14</code></th>
@@ -4526,6 +4628,12 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>18YMAS_<wbr>F</code></td>
 </tr>
 <tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>f_<wbr>age_<wbr>3_<wbr>5</code></th>
+<td role="cell">Mujeres de 3 a 5 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3A5_<wbr>F</code></td>
+</tr>
+<tr role="row">
 <th scope="row" role="rowheader"><code>pop_<wbr>f_<wbr>age_<wbr>3plus</code></th>
 <td role="cell">Mujeres de 3 a 130 años de edad.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
@@ -4544,10 +4652,40 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>60YMAS_<wbr>F</code></td>
 </tr>
 <tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>f_<wbr>age_<wbr>6_<wbr>11</code></th>
+<td role="cell">Mujeres de 6 a 11 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>6A11_<wbr>F</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>f_<wbr>age_<wbr>8_<wbr>14</code></th>
+<td role="cell">Mujeres de 8 a 14 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>8A14_<wbr>F</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>0_<wbr>2</code></th>
+<td role="cell">Hombres de 0 a 2 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>0A2_<wbr>M</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>12_<wbr>14</code></th>
+<td role="cell">Hombres de 12 a 14 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>12A14_<wbr>M</code></td>
+</tr>
+<tr role="row">
 <th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>12plus</code></th>
 <td role="cell">Hombres de 12 a 130 años de edad.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>12YMAS_<wbr>M</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>15_<wbr>17</code></th>
+<td role="cell">Hombres de 15 a 17 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>15A17_<wbr>M</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>15plus</code></th>
@@ -4556,10 +4694,34 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>15YMAS_<wbr>M</code></td>
 </tr>
 <tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>18_<wbr>24</code></th>
+<td role="cell">Hombres de 18 a 24 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>18A24_<wbr>M</code></td>
+</tr>
+<tr role="row">
 <th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>18plus</code></th>
 <td role="cell">Hombres de 18 a 130 años de edad.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>18YMAS_<wbr>M</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>3_<wbr>5</code></th>
+<td role="cell">Hombres de 3 a 5 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3A5_<wbr>M</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>3plus</code></th>
+<td role="cell">Hombres de 3 a 130 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3YMAS_<wbr>M</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>5plus</code></th>
+<td role="cell">Hombres de 5 a 130 años de edad.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>5YMAS_<wbr>M</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>60plus</code></th>
@@ -4568,100 +4730,16 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>60YMAS_<wbr>M</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>0_<wbr>14</code></th>
-<td role="cell">Personas de cero a 14 años de edad. (2010)<br>Personas de 0 a 14 años de edad. (2020)</td>
+<th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>6_<wbr>11</code></th>
+<td role="cell">Hombres de 6 a 11 años de edad.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>POB0_<wbr>14</code></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>6A11_<wbr>M</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>0_<wbr>2</code></th>
-<td role="cell">Personas de 0 a 2 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published values: 0…999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>0A2</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>12_<wbr>14</code></th>
-<td role="cell">Personas de 12 a 14 años de edad.</td>
+<th scope="row" role="rowheader"><code>pop_<wbr>m_<wbr>age_<wbr>8_<wbr>14</code></th>
+<td role="cell">Hombres de 8 a 14 años de edad.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>12A14</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>12_<wbr>plus</code></th>
-<td role="cell">Personas de 12 a 130 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>12YMAS</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>15_<wbr>17</code></th>
-<td role="cell">Personas de 15 a 17 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>15A17</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>15_<wbr>64</code></th>
-<td role="cell">Personas de 15 a 64 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>POB15_<wbr>64</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>15_<wbr>plus</code></th>
-<td role="cell">Personas de 15 a 130 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>15YMAS</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>18_<wbr>24</code></th>
-<td role="cell">Personas de 18 a 24 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>18A24</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>18_<wbr>plus</code></th>
-<td role="cell">Personas de 18 a 130 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>18YMAS</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>3_<wbr>5</code></th>
-<td role="cell">Personas de 3 a 5 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3A5</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>3_<wbr>plus</code></th>
-<td role="cell">Personas de 3 a 130 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3YMAS</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>5_<wbr>plus</code></th>
-<td role="cell">Personas de 5 a 130 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>5YMAS</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>60_<wbr>plus</code></th>
-<td role="cell">Personas de 60 a 130 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>60YMAS</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>65_<wbr>plus</code></th>
-<td role="cell">Personas de 65 a 130 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>POB65_<wbr>MAS</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>6_<wbr>11</code></th>
-<td role="cell">Personas de 6 a 11 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>6A11</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>age_<wbr>8_<wbr>14</code></th>
-<td role="cell">Personas de 8 a 14 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>8A14</code></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>8A14_<wbr>M</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>population_<wbr>female</code></th>
@@ -4670,88 +4748,10 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>POBFEM</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>female_<wbr>age_<wbr>0_<wbr>2</code></th>
-<td role="cell">Mujeres de 0 a 2 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published values: 0.,.999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>0A2_<wbr>F</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>female_<wbr>age_<wbr>3_<wbr>5</code></th>
-<td role="cell">Mujeres de 3 a 5 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3A5_<wbr>F</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>female_<wbr>age_<wbr>6_<wbr>11</code></th>
-<td role="cell">Mujeres de 6 a 11 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>6A11_<wbr>F</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>female_<wbr>age_<wbr>8_<wbr>14</code></th>
-<td role="cell">Mujeres de 8 a 14 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>8A14_<wbr>F</code></td>
-</tr>
-<tr role="row">
 <th scope="row" role="rowheader"><code>population_<wbr>male</code></th>
 <td role="cell">Total de hombres que residen habitualmente en el país, entidad federativa, municipio y localidad. Incluye la estimación del número de hombres en viviendas particulares sin información de ocupantes. Incluye a la población que no especificó su edad. (2010)<br>Total de hombres que residen habitualmente en el país, la entidad federativa, el municipio o la demarcación territorial y la localidad. Incluye la estimación del número de hombres en viviendas particulares sin información de ocupantes. Incluye a la población que no especificó su edad. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>POBMAS</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>male_<wbr>age_<wbr>0_<wbr>2</code></th>
-<td role="cell">Hombres de 0 a 2 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>0A2_<wbr>M</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>male_<wbr>age_<wbr>12_<wbr>14</code></th>
-<td role="cell">Hombres de 12 a 14 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>12A14_<wbr>M</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>male_<wbr>age_<wbr>15_<wbr>17</code></th>
-<td role="cell">Hombres de 15 a 17 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>15A17_<wbr>M</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>male_<wbr>age_<wbr>18_<wbr>24</code></th>
-<td role="cell">Hombres de 18 a 24 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>18A24_<wbr>M</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>male_<wbr>age_<wbr>3_<wbr>5</code></th>
-<td role="cell">Hombres de 3 a 5 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3A5_<wbr>M</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>male_<wbr>age_<wbr>3_<wbr>plus</code></th>
-<td role="cell">Hombres de 3 a 130 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>3YMAS_<wbr>M</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>male_<wbr>age_<wbr>5_<wbr>plus</code></th>
-<td role="cell">Hombres de 5 a 130 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>5YMAS_<wbr>M</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>male_<wbr>age_<wbr>6_<wbr>11</code></th>
-<td role="cell">Hombres de 6 a 11 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>6A11_<wbr>M</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>population_<wbr>male_<wbr>age_<wbr>8_<wbr>14</code></th>
-<td role="cell">Hombres de 8 a 14 años de edad.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P_<wbr>8A14_<wbr>M</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>population_<wbr>total</code></th>
@@ -4760,67 +4760,67 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>POBTOT</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>preschool_<wbr>at_<wbr>most_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>preschool_<wbr>max_<wbr>15plus</code></th>
 <td role="cell">Personas de 15 a 130 años de edad que no aprobaron ningún grado de escolaridad o que solo tienen nivel preescolar (2010)<br>Personas de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15YM_<wbr>SE</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>preschool_<wbr>at_<wbr>most_<wbr>f_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>preschool_<wbr>max_<wbr>f_<wbr>15plus</code></th>
 <td role="cell">Mujeres de 15 a 130 años de edad que no aprobaron ningún grado de escolaridad o que solo tienen nivel preescolar (2010)<br>Mujeres de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15YM_<wbr>SE_<wbr>F</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>preschool_<wbr>at_<wbr>most_<wbr>m_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>preschool_<wbr>max_<wbr>m_<wbr>15plus</code></th>
 <td role="cell">Hombres de 15 a 130 años de edad que no aprobaron ningún grado de escolaridad o que solo tienen nivel preescolar (2010)<br>Hombres de 15 a 130 años de edad que no aprobaron ningún grado escolar o que sólo tienen nivel preescolar. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15YM_<wbr>SE_<wbr>M</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>prev_<wbr>other_<wbr>mx_<wbr>state_<wbr>age_<wbr>5plus</code></th>
+<th scope="row" role="rowheader"><code>prev_<wbr>other_<wbr>mx_<wbr>state_<wbr>5plus</code></th>
 <td role="cell">Personas de 5 a 130 años de edad que en el año 2005 residían en otra entidad federativa. (2010)<br>Personas de 5 a 130 años de edad que en el 2015 residían en otra entidad federativa. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published values: 0…999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PRESOE05</code> (2010)<br><code>PRESOE15</code> (2020)</td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>prev_<wbr>same_<wbr>state_<wbr>age_<wbr>5plus</code></th>
+<th scope="row" role="rowheader"><code>prev_<wbr>same_<wbr>state_<wbr>5plus</code></th>
 <td role="cell">Personas de 5 a 130 años de edad que en los años 2005 y 2010 residían en la misma entidad federativa. (2010)<br>Personas de 5 a 130 años de edad que entre 2015 y 2020 residían en la misma entidad federativa. (2020)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published values: 0…999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>PRES2005</code> (2010)<br><code>PRES2015</code> (2020)</td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>primary_<wbr>complete_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>primary_<wbr>complete_<wbr>15plus</code></th>
 <td role="cell">Personas de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15PRI_<wbr>CO</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>primary_<wbr>complete_<wbr>f_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>primary_<wbr>complete_<wbr>f_<wbr>15plus</code></th>
 <td role="cell">Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15PRI_<wbr>COF</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>primary_<wbr>complete_<wbr>m_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>primary_<wbr>complete_<wbr>m_<wbr>15plus</code></th>
 <td role="cell">Hombres de 15 a 130 años de edad que tienen como máxima escolaridad 6 grados aprobados en primaria.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15PRI_<wbr>COM</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>primary_<wbr>incomplete_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>primary_<wbr>incomp_<wbr>15plus</code></th>
 <td role="cell">Personas de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a las personas que no especificaron los grados aprobados en el nivel señalado.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15PRI_<wbr>IN</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>primary_<wbr>incomplete_<wbr>f_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>primary_<wbr>incomp_<wbr>f_<wbr>15plus</code></th>
 <td role="cell">Mujeres de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a las mujeres que no especificaron los grados aprobados en el nivel señalado.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15PRI_<wbr>INF</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>primary_<wbr>incomplete_<wbr>m_<wbr>age_<wbr>15plus</code></th>
+<th scope="row" role="rowheader"><code>primary_<wbr>incomp_<wbr>m_<wbr>15plus</code></th>
 <td role="cell">Hombres de 15 a 130 años de edad que tienen como máxima escolaridad hasta el quinto grado aprobado en primaria. Incluye a los hombres que no especificaron los grados aprobados en el nivel señalado.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div class="docs-var-variant"><small>2010</small><div>Published values: 0,...,999999999</div></div><div class="docs-var-variant"><small>2020</small><div>Published range: 0...999999999</div></div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>P15PRI_<wbr>INM</code></td>

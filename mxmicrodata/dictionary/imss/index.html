@@ -583,7 +583,7 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../IMSS/">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open <strong>Coverage</strong> under a module to see the exact list of periods. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. Survey, population census, and SAIC readers also accept these names in <code>variables=</code>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
 <p>Under <strong>Original fields</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <p>The <a href="https://datos.imss.gob.mx/dataset/diccionario-de-datos-puestos-de-trabajo-afiliados-y-asegurados-sin-un-empleo-asociado">official IMSS workbook</a> has the original definitions and dimension codes. <code>layout-2026-07-21</code> is the workbook's update, not a data month. <code>2024-12</code> is a checked monthly header with definitions from that workbook. Check later or earlier actual headers before assuming the same columns.</p>
 <h2 id="asg"><code>asg</code><a class="headerlink" href="#asg" title="Permanent link">&para;</a></h2>
@@ -907,7 +907,7 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>rango_<wbr>edad</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>daily_<wbr>contrib_<wbr>wage_<wbr>bill_<wbr>mxn</code></th>
+<th scope="row" role="rowheader"><code>daily_<wbr>contrib_<wbr>bill_<wbr>mxn</code></th>
 <td role="cell">Masa salarial asociada a puestos de trabajo afiliados</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Nominal Mexican pesos per day</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>masa_<wbr>sal_<wbr>ta</code></td>
@@ -919,28 +919,28 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_<wbr>delegacion</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>imss_<wbr>industry_<wbr>level_<wbr>1_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>imss_<wbr>municipality_<wbr>code</code></th>
+<td role="cell">Identificador del municipio (catálogo IMSS)</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_<wbr>municipio</code></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><code>imss_<wbr>sector_<wbr>1</code></th>
 <td role="cell">Identificador de sector económico a 1 posición (división, catálogo IMSS)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sector_<wbr>economico_<wbr>1</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>imss_<wbr>industry_<wbr>level_<wbr>2_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>imss_<wbr>sector_<wbr>2</code></th>
 <td role="cell">Identificador de sector económico a 2 posiciones (grupo, catálogo IMSS)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sector_<wbr>economico_<wbr>2</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>imss_<wbr>industry_<wbr>level_<wbr>4_<wbr>code</code></th>
+<th scope="row" role="rowheader"><code>imss_<wbr>sector_<wbr>4</code></th>
 <td role="cell">Identificador de sector económico a 4 posiciones (fracción, catálogo IMSS)</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>sector_<wbr>economico_<wbr>4</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>imss_<wbr>municipality_<wbr>code</code></th>
-<td role="cell">Identificador del municipio (catálogo IMSS)</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>cve_<wbr>municipio</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>imss_<wbr>state_<wbr>code</code></th>

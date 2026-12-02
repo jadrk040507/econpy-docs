@@ -635,7 +635,7 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../MICRODATA/#enim-2015-mexico-mics">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open <strong>Coverage</strong> under a module to see the exact list of periods. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. Survey, population census, and SAIC readers also accept these names in <code>variables=</code>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
 <p>Under <strong>Original fields</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <h2 id="cd"><code>cd</code><a class="headerlink" href="#cd" title="Permanent link">&para;</a></h2>
 <p>Documented edition: 2015.</p>
@@ -1350,19 +1350,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>cluster_<wbr>code</code></th>
 <td role="cell">Número de conglomerado</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH1</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>var</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">Número de hogar</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH2</code></td>
 </tr>
 <tr role="row">
@@ -1374,13 +1374,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Numero de linea del niño</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>CF4</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 </tbody></table></div>
@@ -4722,19 +4722,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>cluster_<wbr>code</code></th>
 <td role="cell">Número de conglomerado</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH1</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>var</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">Número de hogar</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH2</code></td>
 </tr>
 <tr role="row">
@@ -4746,13 +4746,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número de línea del niño</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>UF4</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 </tbody></table></div>
@@ -6230,19 +6230,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>cluster_<wbr>code</code></th>
 <td role="cell">Número de conglomerado</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH1</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>var</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">Número de hogar</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH2</code></td>
 </tr>
 <tr role="row">
@@ -6254,7 +6254,7 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 </tbody></table></div>
@@ -6714,19 +6714,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>cluster_<wbr>code</code></th>
 <td role="cell">Número de conglomerado</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH1</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>var</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">Número de hogar</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH2</code></td>
 </tr>
 <tr role="row">
@@ -6738,13 +6738,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número de residente</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HL1</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 </tbody></table></div>
@@ -9558,19 +9558,19 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>cluster_<wbr>code</code></th>
 <td role="cell">Número de conglomerado</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH1</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>design_<wbr>stratum_<wbr>code</code></th>
 <td role="cell">&lt;E&gt; Estrato para calcular varianzas = Estado+Estrato de urbanidad. STRATUM</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>est_<wbr>var</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>hh_<wbr>num</code></th>
 <td role="cell">Número de hogar</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>HH2</code></td>
 </tr>
 <tr role="row">
@@ -9582,13 +9582,13 @@
 <tr role="row">
 <th scope="row" role="rowheader"><code>person_<wbr>line</code></th>
 <td role="cell">Número de línea de mujer</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>WM4</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>psu_<wbr>code</code></th>
 <td role="cell">&lt;D&gt; UPM - Geográfica - Muestra. MICS CLUSTER</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <span class="docs-var-coverage">Not documented</span></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Source identifier kept as text</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>upm</code></td>
 </tr>
 </tbody></table></div>

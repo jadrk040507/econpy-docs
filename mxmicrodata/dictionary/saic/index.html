@@ -583,7 +583,7 @@
 <p><a href="../../DICTIONARY/">All dictionaries</a> · <a href="../../SAIC/">Dataset guide</a></p>
 <p><a href="original.csv">Original fields and definitions (CSV)</a> · <a href="harmonized.csv">Harmonized fields and their inputs (CSV)</a></p>
 <p>Each module below covers <strong>all documented editions</strong>. Open <strong>Coverage</strong> under a module to see the exact list of periods. Each harmonized name appears once per module, with edition ranges wherever the inputs or definitions change. The original CSV has one row per edition and field, with types, lengths, catalogues, and valid codes where available.</p>
-<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
+<p><strong>Harmonized variables</strong> shows the concise names returned by <a href="../../DICTIONARY/#short-harmonized-names"><code>short_names()</code></a>. Survey, population census, and SAIC readers also accept these names in <code>variables=</code>. <strong>Values</strong> shows the documented range, unit, or codes and meanings. Ranges marked <strong>Published</strong> come from the source codebook; the reader does not necessarily enforce them. Editions are listed where availability, inputs, definitions, or values differ. The harmonized CSV includes the default <code>variable</code> and all edition-specific details.</p>
 <p>Under <strong>Original fields</strong>, <strong>Returned as</strong> gives the default name. A <code>source_…</code> name means the reader keeps the source values. <code>&lt;release&gt;</code> stands for the actual edition. A dash means no separate output column is documented. <strong>Input to</strong> lists variables that use the field together with other inputs.</p>
 <p>Years are economic reference years. The original dictionary comes from the national archive for each census edition.</p>
 <h2 id="economico"><code>economico</code><a class="headerlink" href="#economico" title="Permanent link">&para;</a></h2>
@@ -2017,16 +2017,16 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>H001A</code></td>
 </tr>
 <tr role="row">
+<th scope="row" role="rowheader"><code>gfcf_<wbr>mxn_<wbr>mn</code></th>
+<td role="cell">Formación bruta de capital fijo (millones de pesos): Es el valor de los activos fijos comprados y adquiridos por la unidad económica (hayan sido nacionales o importados, nuevos o usados), menos el valor de las ventas de activos fijos realizadas. Incluye: como parte de las compras de activos fijos, el valor de las renovaciones, mejoras y reformas mayores realizadas a los activos fijos que prolongaron su vida útil en más de un año o aumentaron su productividad y los activos fijos producidos por la unidad económica para uso propio.</td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Millions of Mexican pesos. Published values: 0-999999999999.9999</div></td>
+<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>A221A</code></td>
+</tr>
+<tr role="row">
 <th scope="row" role="rowheader"><code>gross_<wbr>census_<wbr>va_<wbr>mxn_<wbr>mn</code></th>
 <td role="cell">Valor agregado censal bruto (millones de pesos): Es el valor de la producción que se añade durante el proceso de trabajo por la actividad creadora y de transformación del personal ocupado, el capital y la organización (factores de la producción), ejercida sobre los materiales que se consumen en la realización de la actividad económica. Aritméticamente, el Valor Agregado Censal Bruto (VACB) resulta de restar a la Producción Bruta Total el Consumo Intermedio. Se le llama bruto porque no se le ha deducido el consumo de capital fijo.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Millions of Mexican pesos. Published values: 0-9999999.99999999</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>A131A</code></td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader"><code>gross_<wbr>fixed_<wbr>cap_<wbr>form_<wbr>mxn_<wbr>mn</code></th>
-<td role="cell">Formación bruta de capital fijo (millones de pesos): Es el valor de los activos fijos comprados y adquiridos por la unidad económica (hayan sido nacionales o importados, nuevos o usados), menos el valor de las ventas de activos fijos realizadas. Incluye: como parte de las compras de activos fijos, el valor de las renovaciones, mejoras y reformas mayores realizadas a los activos fijos que prolongaron su vida útil en más de un año o aumentaron su productividad y los activos fijos producidos por la unidad económica para uso propio.</td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Millions of Mexican pesos. Published values: 0-999999999999.9999</div></td>
-<td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>A221A</code></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader"><code>gross_<wbr>output_<wbr>mxn_<wbr>mn</code></th>
@@ -2053,7 +2053,7 @@
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>SUBRAMA</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader"><code>intermed_<wbr>consumption_<wbr>mxn_<wbr>mn</code></th>
+<th scope="row" role="rowheader"><code>intermed_<wbr>consum_<wbr>mxn_<wbr>mn</code></th>
 <td role="cell">Consumo intermedio (millones de pesos): Es el importe de los bienes y servicios consumidos por la unidad económica para el desarrollo de sus actividades, tanto los materiales que se integraron físicamente a los productos obtenidos (bienes y servicios), como todos aquellos que proporcionaron las condiciones propicias para llevar a cabo la producción. Incluye: los gastos por contratación de servicios de vigilancia, intendencia, jardinería; pagos a terceros por servicios de reparación y mantenimiento corriente; los gastos por la reparación de activos fijos para uso propio, y aquéllos para mejorar las condiciones de trabajo. Excluye: las mercancías compradas para su reventa. Los bienes y servicios se valoran a precios comprador.</td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Values</span> <div>Millions of Mexican pesos. Published values: 0-999999999999.9999</div></td>
 <td role="cell"><span class="docs-var-label" aria-hidden="true">Inputs</span> <code>A121A</code></td>
