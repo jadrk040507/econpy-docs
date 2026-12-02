@@ -1,0 +1,31 @@
+survey,release,table,variable,source_codes,measure,comparability,descriptor
+enim,2015,hh,cluster_code,HH1,household cluster identifier,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hh,household_number,HH2,household number in cluster,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hh,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hh,design_stratum_code,est_var,variance estimation stratum,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hh,module_weight,hhweight,weight,"Normalized survey weight, not a population expansion factor.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hl,cluster_code,HH1,household cluster identifier,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hl,household_number,HH2,household number in cluster,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hl,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hl,design_stratum_code,est_var,variance estimation stratum,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hl,module_weight,hhweight,weight,"Normalized survey weight, not a population expansion factor.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hl,person_line,HL1,household roster line,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,hl,age_years,HL6,recorded age in years,,https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,wm,cluster_code,HH1,household cluster identifier,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,wm,household_number,HH2,household number in cluster,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,wm,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,wm,design_stratum_code,est_var,variance estimation stratum,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,wm,module_weight,wmweight,weight,"Normalized survey weight, not a population expansion factor.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,wm,person_line,WM4,household roster line,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,ch,cluster_code,HH1,household cluster identifier,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,ch,household_number,HH2,household number in cluster,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,ch,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,ch,design_stratum_code,est_var,variance estimation stratum,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,ch,module_weight,chweight,weight,"Normalized survey weight, not a population expansion factor.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,ch,person_line,UF4,household roster line,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,cd,cluster_code,HH1,household cluster identifier,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,cd,household_number,HH2,household number in cluster,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,cd,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,cd,design_stratum_code,est_var,variance estimation stratum,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,cd,module_weight,cdweight,weight,"Normalized survey weight, not a population expansion factor.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php
+enim,2015,cd,person_line,CF4,household roster line,"Use only within this survey, release, and the documented sample or module.",https://encuestas.insp.mx/repositorio/encuestas/ENIM2015/descargas.php

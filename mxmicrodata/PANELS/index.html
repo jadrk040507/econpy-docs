@@ -353,7 +353,15 @@
     
       <li>
         <a class="docs-nav__link" href="../">
-          mxmicrodata
+          mxmicrodata overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release and field catalogues
         </a>
       </li>
     
@@ -384,6 +392,14 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../CENSUS/">
+          Population census (ITER and AGEB)
+        </a>
+      </li>
+    
+  
+    
+      <li>
         <a class="docs-nav__link" href="../INPC/">
           Consumer prices (INPC)
         </a>
@@ -394,6 +410,14 @@
       <li>
         <a class="docs-nav__link" href="../SAIC/">
           Economic census (SAIC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          mxmicrodata API reference
         </a>
       </li>
     
@@ -492,6 +516,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="IMSS: published monthly ASG cells">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imss-grouping-fields-and-measures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IMSS grouping fields and measures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -574,6 +615,36 @@ without addressing sampling, attrition, and weights.</p>
 <p>Use <code>labor.groupby(["release", "link_status"]).size()</code> to see which rows
 linked, started a new segment, or failed a linkage check. A nonmissing
 <code>panel_id</code> alone does not imply a link to any other quarter.</p>
+<table>
+<thead>
+<tr>
+<th><code>link_status</code></th>
+<th>Meaning for this returned row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>linked_from_previous</code></td>
+<td>Passed the consistency checks against an adjacent-quarter record.</td>
+</tr>
+<tr>
+<td><code>segment_start</code></td>
+<td>Eligible unique candidate without an accepted predecessor.</td>
+</tr>
+<tr>
+<td><code>ineligible</code></td>
+<td>Failed input-key, visit, interview, or residency eligibility.</td>
+</tr>
+<tr>
+<td><code>ambiguous_key</code></td>
+<td>Candidate key is duplicated within the requested quarter.</td>
+</tr>
+<tr>
+<td><code>inconsistent_candidate</code></td>
+<td>Candidate predecessor exists but fails a residency, sex, or age check.</td>
+</tr>
+</tbody>
+</table>
 <p>See INEGI's <a href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/enoe_325_fd_c_bas_amp.pdf">file structure</a>
 and <a href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/seguimiento_enoe-etoe-enoen.pdf">follow-up note</a>.
 The 2020 interruption and telephone-sample transition are outside the
@@ -650,6 +721,9 @@ rows, uniquely linkable rows, and ambiguous rows per release, before the
 </code></pre></div>
 <p>The <a href="https://datos.imss.gob.mx/group/asegurados">ASG portal</a> publishes
 monthly employer-registration aggregates, <strong>not worker or firm records</strong>.
+For an online query, set <code>download_dir</code>. For a local CSV, <code>path=</code> can be
+used without it. If an older file uses a different encoding, pass
+its encoding to <code>Client(encoding=...)</code>; the default is <code>utf-8-sig</code>.
 If the portal refuses programmatic access, download the official files and
 pass <code>paths={"2024-11": "...", "2024-12": "..."}</code> to <code>series()</code>, or pass a
 single <code>path=</code> to <code>raw()</code> or <code>iter_table()</code>. The client also accepts direct
@@ -662,6 +736,49 @@ wage, use the summed wage bill divided by <code>jobs_with_contribution_wage</cod
 not the total number of jobs. Published ASG fields outside the reviewed
 crosswalk remain accessible under their source names in <code>raw()</code> or as
 <code>source__</code> fields in <code>table()</code>.</p>
+<h3 id="imss-grouping-fields-and-measures">IMSS grouping fields and measures<a class="headerlink" href="#imss-grouping-fields-and-measures" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source field</th>
+<th>Normalized field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cve_delegacion</code>, <code>cve_subdelegacion</code></td>
+<td><code>imss_delegation_code</code>, <code>imss_subdelegation_code</code></td>
+</tr>
+<tr>
+<td><code>cve_entidad</code>, <code>cve_municipio</code></td>
+<td><code>imss_state_code</code>, <code>imss_municipality_code</code></td>
+</tr>
+<tr>
+<td><code>sector_economico_1</code> through <code>sector_economico_4</code></td>
+<td><code>imss_industry_level_1_code</code> through <code>imss_industry_level_4_code</code></td>
+</tr>
+<tr>
+<td><code>sexo</code>, <code>rango_edad</code></td>
+<td><code>sex_code</code>, <code>age_band_code</code></td>
+</tr>
+<tr>
+<td><code>ta</code>, <code>asegurados</code>, <code>ta_sal</code></td>
+<td><code>registered_jobs</code>, <code>insured_total</code>, <code>jobs_with_contribution_wage</code></td>
+</tr>
+<tr>
+<td><code>tpu</code>, <code>tpc</code>, <code>teu</code>, <code>tec</code></td>
+<td><code>permanent_urban_jobs</code>, <code>permanent_rural_jobs</code>, <code>temporary_urban_jobs</code>, <code>temporary_rural_jobs</code></td>
+</tr>
+<tr>
+<td><code>masa_sal_ta</code></td>
+<td><code>daily_contribution_wage_bill_mxn</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>series()</code> accepts one or several normalized grouping fields and sums
+the selected measures within each month. Its output key is <code>month</code>
+plus the fields in <code>group_by=</code>. Include both state and municipality
+when the analysis needs to retain both code levels.</p>
 <p>To compute a monthly mean daily contribution wage for a state, request
 its wage bill and the corresponding job count:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">state_wages</span> <span class="o">=</span> <span class="n">imss</span><span class="o">.</span><span class="n">series</span><span class="p">(</span>

@@ -16,7 +16,7 @@
         <link rel="prev" href="../PANELS/">
       
       
-        <link rel="next" href="../INPC/">
+        <link rel="next" href="../CENSUS/">
       
       
         
@@ -349,7 +349,15 @@
     
       <li>
         <a class="docs-nav__link" href="../">
-          mxmicrodata
+          mxmicrodata overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release and field catalogues
         </a>
       </li>
     
@@ -380,6 +388,14 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../CENSUS/">
+          Population census (ITER and AGEB)
+        </a>
+      </li>
+    
+  
+    
+      <li>
         <a class="docs-nav__link" href="../INPC/">
           Consumer prices (INPC)
         </a>
@@ -390,6 +406,14 @@
       <li>
         <a class="docs-nav__link" href="../SAIC/">
           Economic census (SAIC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          mxmicrodata API reference
         </a>
       </li>
     
@@ -463,6 +487,17 @@
     <span class="md-ellipsis">
       
         List supported months and inspect the variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-observed-responses-before-comparing-months" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check observed responses before comparing months
       
     </span>
   </a>
@@ -618,6 +653,24 @@ the survey ZIPs:</p>
 <p>Count distinct months, since the crosswalk has one row per mapped
 variable per month. To limit a download, pass selected month codes from
 that list as <code>release=</code> and reviewed field names as <code>variables=</code>.</p>
+<h3 id="check-observed-responses-before-comparing-months">Check observed responses before comparing months<a class="headerlink" href="#check-observed-responses-before-comparing-months" title="Permanent link">&para;</a></h3>
+<p>The harmonized table keeps the original response codes, including unknown
+and nonresponse codes. Tabulate those codes first; then consult the
+questionnaire for each release before constructing a share or index:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">tabulation</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"household_economy_expected_code"</span><span class="p">],</span> <span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">responses</span><span class="o">=</span><span class="p">(</span><span class="s2">"respondent_weight"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">with_weight</span><span class="o">=</span><span class="p">(</span><span class="s2">"respondent_weight"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">tabulation</span><span class="p">)</span>
+</code></pre></div>
+<p>This counts adult questionnaire rows. <code>with_weight</code> checks that a weight
+is present; it is not a weighted population estimate. For a weighted
+response share, set both the numerator and denominator using the same
+month, sample (<code>"enco"</code> or <code>"enco_ampliada"</code>), eligible universe, and
+response-code rules.</p>
 <h2 id="geography-weights-and-linkage">Geography, weights, and linkage<a class="headerlink" href="#geography-weights-and-linkage" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>CD</code> identifies the survey city, not a store or a municipality. The
@@ -686,13 +739,13 @@ that list as <code>release=</code> and reviewed field names as <code>variables=<
         
         
           
-          <a href="../INPC/" class="md-footer__link md-footer__link--next" aria-label="Next: Consumer prices (INPC)">
+          <a href="../CENSUS/" class="md-footer__link md-footer__link--next" aria-label="Next: Population census (ITER and AGEB)">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Consumer prices (INPC)
+                Population census (ITER and AGEB)
               </div>
             </div>
             <div class="md-footer__button md-icon">

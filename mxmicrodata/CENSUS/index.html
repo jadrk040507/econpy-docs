@@ -1,0 +1,834 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for seven Python packages for economic data.">
+      
+      
+      
+        <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/CENSUS/">
+      
+      
+        <link rel="prev" href="../ENCO/">
+      
+      
+        <link rel="next" href="../INPC/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/econpy.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Population census (ITER and AGEB) - econpy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/reference.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#population-census-iter-urban-agebs-and-blocks" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="econpy" class="md-header__button md-logo" aria-label="econpy" data-md-component="logo">
+      <span class="docs-wordmark">econpy</span>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            econpy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Population census (ITER and AGEB)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jadrk040507/econpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    econpy on GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav id="docs-navigation" class="md-nav md-nav--primary docs-nav" aria-label="Navigation" data-md-level="0">
+  <div class="docs-nav__drawer-bar">
+    <a class="docs-wordmark" href="../..">econpy</a>
+    <button class="docs-nav__close md-icon" type="button" aria-label="Close navigation">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+  <div class="docs-nav__body" data-md-scrollfix>
+    
+    
+    
+      <details class="docs-nav__contents">
+        <summary>On this page</summary>
+        <ul class="md-nav__list">
+          
+            <li><a class="docs-nav__link" href="#coverage-and-geographic-levels">Coverage and geographic levels</a></li>
+          
+            <li><a class="docs-nav__link" href="#observation-keys">Observation keys</a></li>
+          
+            <li><a class="docs-nav__link" href="#look-up-comparable-variables">Look up comparable variables</a></li>
+          
+            <li><a class="docs-nav__link" href="#work-with-an-original-file-offline">Work with an original file offline</a></li>
+          
+            <li><a class="docs-nav__link" href="#compare-areas-across-years">Compare areas across years</a></li>
+          
+        </ul>
+      </details>
+    
+    <ul class="md-nav__list">
+      
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../..">
+          Overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../install/">
+          Installation
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../data/">
+          Working with data
+        </a>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">Time series</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../inegipy/">
+          INEGI Indicator Bank
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../banxicopy/">
+          Banxico SIE
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../fredpy/">
+          FRED and ALFRED
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">International datasets</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../wdipy/">
+          World Development Indicators
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../pwtpy/">
+          Penn World Table
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../oecdpy/">
+          OECD Data Explorer
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li class="docs-nav__group">
+        <span class="docs-nav__label">Mexico</span>
+        <ul class="md-nav__list">
+          
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../">
+          mxmicrodata overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release and field catalogues
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../MICRODATA/">
+          Survey microdata
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../PANELS/">
+          Panels and IMSS
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../ENCO/">
+          Consumer confidence (ENCO)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="./" aria-current="page">
+          Population census (ITER and AGEB)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../INPC/">
+          Consumer prices (INPC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../SAIC/">
+          Economic census (SAIC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          mxmicrodata API reference
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../../license/">
+          License
+        </a>
+      </li>
+    
+  
+
+    </ul>
+    
+      <div class="docs-nav__source"><a href="https://github.com/jadrk040507/econpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    econpy on GitHub
+  </div>
+</a></div>
+    
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#coverage-and-geographic-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage and geographic levels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observation-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#look-up-comparable-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Look up comparable variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#work-with-an-original-file-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work with an original file offline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compare-areas-across-years" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare areas across years
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="population-census-iter-urban-agebs-and-blocks">Population census: ITER, urban AGEBs, and blocks<a class="headerlink" href="#population-census-iter-urban-agebs-and-blocks" title="Permanent link">&para;</a></h1>
+<p><code>mxmicrodata.census</code> reads official INEGI geographic aggregates. It does
+not read person or household records. For municipal establishment and
+employment measures, see the separate <a href="../SAIC/">Economic Census (SAIC)</a>.</p>
+<h2 id="coverage-and-geographic-levels">Coverage and geographic levels<a class="headerlink" href="#coverage-and-geographic-levels" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th><code>dataset</code></th>
+<th>Supported <code>years</code></th>
+<th>Valid <code>level</code> values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"iter"</code></td>
+<td>1990, 1995, 2000, 2005, 2010, 2020</td>
+<td><code>"state"</code>, <code>"municipality"</code>, <code>"locality"</code></td>
+<td><code>"locality"</code></td>
+</tr>
+<tr>
+<td><code>"ageb"</code></td>
+<td>2010, 2020</td>
+<td><code>"ageb"</code>, <code>"block"</code></td>
+<td><code>"ageb"</code></td>
+</tr>
+</tbody>
+</table>
+<p>ITER includes the 1995 and 2005 population counts. The supported AGEB
+product covers <strong>urban</strong> basic geostatistical areas and blocks; it does
+not add rural AGEBs. These are the releases wired into the client, not
+the full set of products INEGI has ever published. See INEGI's
+<a href="https://www.inegi.org.mx/app/scitel/Default?ev=9">ITER</a>
+and <a href="https://www.inegi.org.mx/app/scitel/Default?ev=10">urban AGEB and block</a> downloads.
+For older urban releases outside the client, see INEGI's
+<a href="https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/historicos/1290/702825419691/702825419691.pdf">1990 AGEB tables</a>
+and its <a href="https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/historicos/1329/702825006519/702825006519_1.pdf">2000 census report</a>
+on historical SCINCE products.</p>
+<p>Pass a year, a list, or <code>"all"</code>, and use state codes from <code>"01"</code> through
+<code>"32"</code>. The default <code>states="all"</code> requests 32 archives per selected year.
+Start with a state and a short variable list before downloading national
+block data.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.census</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">crosswalk</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">census</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/census"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">municipal</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">table</span><span class="p">(</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"iter"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="p">[</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">2020</span><span class="p">],</span> <span class="n">states</span><span class="o">=</span><span class="s2">"01"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"municipality"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"population_total"</span><span class="p">],</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">blocks</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">table</span><span class="p">(</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"ageb"</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="mi">2020</span><span class="p">,</span> <span class="n">states</span><span class="o">=</span><span class="s2">"01"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"block"</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"population_total"</span><span class="p">],</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">municipal</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)[</span><span class="s2">"population_total"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">]))</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">blocks</span><span class="p">[[</span><span class="s2">"geo_id"</span><span class="p">,</span> <span class="s2">"population_total"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre></div>
+<p><code>level="municipality"</code> and <code>level="state"</code> in ITER select official
+totals. Do not derive those totals by summing the returned locality
+rows: the locality selection omits the summary codes <code>9998</code> and <code>9999</code>,
+and some locality values are suppressed.</p>
+<h2 id="observation-keys">Observation keys<a class="headerlink" href="#observation-keys" title="Permanent link">&para;</a></h2>
+<p>Within a table at one geographic level, <code>(year, geo_id)</code> identifies
+each row. <code>geo_id</code> concatenates source codes without separators:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Components, in order</th>
+<th style="text-align: right;">Text width</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State</td>
+<td><code>state_code</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Municipality</td>
+<td><code>state_code</code>, <code>municipality_code</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Locality</td>
+<td>State, municipality, <code>locality_code</code></td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>AGEB</td>
+<td>State, municipality, locality, <code>ageb_code</code></td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Block</td>
+<td>State, municipality, locality, AGEB, <code>block_code</code></td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>Keep all of these fields as strings. AGEB codes can end in a letter.
+The longer source-key columns can also appear in tables of higher-level
+totals; use the row's selected level when interpreting <code>geo_id</code>.</p>
+<h2 id="look-up-comparable-variables">Look up comparable variables<a class="headerlink" href="#look-up-comparable-variables" title="Permanent link">&para;</a></h2>
+<p><code>crosswalk()</code> uses the included reviewed mappings and does not download
+ZIPs. Inspect the source code, population universe, comparability note,
+and descriptor for each release:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">mappings</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="s2">"iter"</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">years</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">mappings</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Supported ITER releases:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">years</span><span class="p">),</span> <span class="n">years</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">mappings</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">mappings</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"population_age_15_plus"</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>                   <span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"source_code"</span><span class="p">,</span> <span class="s2">"universe"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">,</span> <span class="s2">"comparability"</span><span class="p">]])</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Crosswalk status</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mapped</code></td>
+<td>The package has a reviewed mapping for the release.</td>
+</tr>
+<tr>
+<td><code>mapped_with_caveat</code></td>
+<td>The package maps the field; read the comparability note before combining it.</td>
+</tr>
+<tr>
+<td><code>not_mapped</code></td>
+<td>The package has no reviewed mapping for that variable in that release. This does not establish that INEGI never published it.</td>
+</tr>
+</tbody>
+</table>
+<p>Without <code>variables=</code>, <code>table()</code> returns the reviewed columns and keeps
+other source fields under year-specific names such as
+<code>source_ageb_2020__PCLIM_VIS</code>. With <code>variables=</code>, select reviewed names
+mapped in at least one requested year. An unmapped year and a suppressed
+value can both appear as <code>NA</code>; use the crosswalk to distinguish them.
+Harmonized counts are nullable integers, and means such as schooling
+are nullable floating-point values. A suppression marker is not zero.</p>
+<h2 id="work-with-an-original-file-offline">Work with an original file offline<a class="headerlink" href="#work-with-an-original-file-offline" title="Permanent link">&para;</a></h2>
+<p><code>raw()</code> reads one official state archive with its original headers and
+codes. It reuses a ZIP under its original filename in <code>download_dir</code>,
+including <code>iter_01csv20.zip</code> for the 2020 ITER example. You can then apply
+the same transformation to the raw DataFrame:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.census</span><span class="w"> </span><span class="kn">import</span> <span class="n">harmonize</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">original</span> <span class="o">=</span> <span class="n">census</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="mi">2020</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"01"</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">localities</span> <span class="o">=</span> <span class="n">harmonize</span><span class="p">(</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">original</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="s2">"iter"</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="mi">2020</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"locality"</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"population_total"</span><span class="p">],</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">localities</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"source_variables"</span><span class="p">][</span><span class="mi">2020</span><span class="p">])</span>
+</code></pre></div>
+<p>The original archive metadata identifies the source URL, official
+descriptor, and cache path where present. <code>harmonize()</code> also accepts a
+DataFrame you loaded yourself with the original headers and geographic
+codes.</p>
+<h2 id="compare-areas-across-years">Compare areas across years<a class="headerlink" href="#compare-areas-across-years" title="Permanent link">&para;</a></h2>
+<p>Matching source codes alone does not establish stable boundaries. If your
+research has a reviewed geographic correspondence, supply the columns
+<code>year</code>, <code>geo_id</code>, and <code>stable_geo_id</code> to <code>map_geography()</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.census</span><span class="w"> </span><span class="kn">import</span> <span class="n">map_geography</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">correspondence</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="s2">"municipality_correspondence.csv"</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s2">"geo_id"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span> <span class="s2">"stable_geo_id"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">},</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">with_stable_ids</span> <span class="o">=</span> <span class="n">map_geography</span><span class="p">(</span><span class="n">municipal</span><span class="p">,</span> <span class="n">correspondence</span><span class="p">)</span>
+</code></pre></div>
+<p>The correspondence must cover every requested row and assign only one
+stable ID to each source year and geography. Several source areas may
+map to a common stable ID; the function attaches labels and leaves the
+rows separate. It does not allocate split areas, adjust boundaries, or
+aggregate measures. Choose how to combine additive counts and construct
+nonadditive statistics separately. To add SAIC context at the
+municipality level, use an explicit <a href="../SAIC/#attach-municipal-context-to-iter-or-ageb">pairing of reference years</a>.
+The package uses INEGI descriptors for its variable crosswalk. IPUMS
+<a href="https://international.ipums.org/international-action/variables/GEO2_MX"><code>GEO2_MX</code></a>
+is a separate system of stable municipality groupings; it is not an
+AGEB or block correspondence.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../ENCO/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Consumer confidence (ENCO)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Consumer confidence (ENCO)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../INPC/" class="md-footer__link md-footer__link--next" aria-label="Next: Consumer prices (INPC)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Consumer prices (INPC)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../assets/navigation.js"></script>
+      
+    
+  </body>
+</html>

@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/INPC/">
       
       
-        <link rel="prev" href="../ENCO/">
+        <link rel="prev" href="../CENSUS/">
       
       
         <link rel="next" href="../SAIC/">
@@ -353,7 +353,15 @@
     
       <li>
         <a class="docs-nav__link" href="../">
-          mxmicrodata
+          mxmicrodata overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release and field catalogues
         </a>
       </li>
     
@@ -384,6 +392,14 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../CENSUS/">
+          Population census (ITER and AGEB)
+        </a>
+      </li>
+    
+  
+    
+      <li>
         <a class="docs-nav__link" href="./" aria-current="page">
           Consumer prices (INPC)
         </a>
@@ -394,6 +410,14 @@
       <li>
         <a class="docs-nav__link" href="../SAIC/">
           Economic census (SAIC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          mxmicrodata API reference
         </a>
       </li>
     
@@ -491,6 +515,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#audit-a-monthly-change-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit a monthly change rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#choose-unfiltered-or-filtered-modern-prices" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -570,6 +605,37 @@ and product specification or published serial number.
 published statistical aggregates. The package reads both from their
 official portals without an API key. <strong>Neither product is the underlying
 store-level INPC microdata.</strong></p>
+<table>
+<thead>
+<tr>
+<th>What you need</th>
+<th>Reader</th>
+<th>Observation key or lookup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current INEGI export of monthly prices by public specification</td>
+<td><a href="#inegis-monthly-price-export-by-specification"><code>inpc.Client</code></a></td>
+<td>Basket, month, city, generic code, quote number</td>
+</tr>
+<tr>
+<td>Published historical prices, notices, and corrections</td>
+<td><a href="#monthly-price-history-from-the-dof"><code>inpc_history.Client</code></a> and <code>inpc_dof.Client</code></td>
+<td>Historical segment or basket, observation month, source keys and notice IDs</td>
+</tr>
+<tr>
+<td>An offline candidate price-change panel</td>
+<td><a href="#replicating-gagnons-price-change-filter"><code>inpc_archive</code> and <code>inpc_replication</code></a></td>
+<td>Segment, observation month, and <code>dof_key</code> in the modern panel</td>
+</tr>
+<tr>
+<td>Official general CPI</td>
+<td><a href="#official-general-cpi-indices"><code>inpc_indices.Client</code></a></td>
+<td>Official series ID and <code>period_end</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="monthly-price-history-from-the-dof">Monthly price history from the DOF<a class="headerlink" href="#monthly-price-history-from-the-dof" title="Permanent link">&para;</a></h2>
 <p>Install <code>mxmicrodata[price-history]</code> for the historical workspaces,
 spreadsheets, and PDF annex. No MATLAB runtime or external PDF utility is
@@ -661,6 +727,15 @@ Use <code>history.dof.replacements()</code> to read the separate substitution no
 including its specification, unit, reference price, and reason.
 The October 2026 notice contains 1,974 records, including 151 marked
 <code>CIERRE DE FUENTE DE INFORMACION</code>.</p>
+<p>To inspect original publication metadata for a known notice:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">prices_notice</span> <span class="o">=</span> <span class="n">history</span><span class="o">.</span><span class="n">dof</span><span class="o">.</span><span class="n">prices</span><span class="p">(</span><span class="n">month</span><span class="o">=</span><span class="s2">"2026-10"</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">"5804516"</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">prices_notice</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">])</span>
+</code></pre></div>
+<p><code>month</code> refers to the data being reported, whereas <code>published</code> in the
+metadata, when available, is the original notice date. Use the notice
+number and date when citing a specific publication. See the
+<a href="../REFERENCE/#consumer-prices-indices-and-archive-workflows">API reference</a>
+for local files and discovery options.</p>
 <p>With <code>include_replacements=True</code>, candidate trajectories continue only within
 a basket, across adjacent months that share the same public key, have positive
 prices with a ratio from 1/5 to 5, and have no listed replacement in the later
@@ -675,7 +750,7 @@ basket changes.</p>
 <h3 id="save-month-by-month">Save month-by-month<a class="headerlink" href="#save-month-by-month" title="Permanent link">&para;</a></h3>
 <p>From a clean checkout with <code>mxmicrodata[price-history]</code> installed, build a
 complete archive for the offline replication reader:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">python -m mxmicrodata.inpc_archive --archive downloads/inpc --end 2026-10</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">python -m mxmicrodata.inpc_archive --archive downloads/inpc --end 2026-10</span>
 </code></pre></div>
 <p>The archive builder writes <code>coverage.csv</code>, <code>monthly/</code> and <code>replacements/</code>
 with JSON provenance alongside each extract, in a new directory. Original
@@ -695,6 +770,32 @@ fails the build. Only official DOF files supply prices.</p>
 <p>Treat city, generic, and quote codes as strings when reopening the CSVs.
 Use <code>(segment, period, city_code, generic_code, quote_number)</code> to locate
 a public observation, not to identify a physical establishment.</p>
+<table>
+<thead>
+<tr>
+<th>Archive item</th>
+<th>What is stored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coverage.csv</code></td>
+<td>One inventory row per archived month, with the source, segment, row count, price notice IDs, publication date where known, and paths to the extracts.</td>
+</tr>
+<tr>
+<td><code>monthly/YYYY-MM.csv.gz</code> and <code>.json</code></td>
+<td>Published price rows and the corresponding provenance.</td>
+</tr>
+<tr>
+<td><code>replacements/YYYY-MM.csv.gz</code> and <code>.json</code></td>
+<td>Parsed substitution notice and provenance where a notice was archived.</td>
+</tr>
+<tr>
+<td>Original-notice cache (<code>&lt;archive&gt;-sources/</code> by default)</td>
+<td>Original files and associated discovery metadata for auditing or rebuilding.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="replicating-gagnons-price-change-filter">Replicating Gagnon's price-change filter<a class="headerlink" href="#replicating-gagnons-price-change-filter" title="Permanent link">&para;</a></h2>
 <p><code>mxmicrodata.inpc_replication</code> ports the transformation from Gagnon's
 cleaned, unfiltered workspaces (<code>csu</code>) to his filtered workspaces (<code>csf</code>).
@@ -707,14 +808,14 @@ within <code>1e-8</code>. The filter changed 293,492 prices in the first release
 329,236 in the second. This reproduces the filtering of his cleaned
 inputs, not the manual reconstruction of those inputs or the paper's
 weighted aggregates.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc_replication</span><span class="w"> </span><span class="kn">import</span> <span class="n">historical_benchmark</span><span class="p">,</span> <span class="n">iter_historical_filtered</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">historical_benchmark</span><span class="p">(</span><span class="n">segment</span><span class="o">=</span><span class="s2">"gagnon-1993"</span><span class="p">,</span> <span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">))</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">september</span><span class="p">,</span> <span class="o">=</span> <span class="n">iter_historical_filtered</span><span class="p">(</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">segment</span><span class="o">=</span><span class="s2">"gagnon-1993"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"1993-09"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"1993-09"</span><span class="p">,</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">,</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">september</span><span class="p">[[</span><span class="s2">"average_price_mxn"</span><span class="p">,</span> <span class="s2">"adjusted_price_mxn"</span><span class="p">,</span> <span class="s2">"averaging_adjusted"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc_replication</span><span class="w"> </span><span class="kn">import</span> <span class="n">historical_benchmark</span><span class="p">,</span> <span class="n">iter_historical_filtered</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">historical_benchmark</span><span class="p">(</span><span class="n">segment</span><span class="o">=</span><span class="s2">"gagnon-1993"</span><span class="p">,</span> <span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">))</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">september</span><span class="p">,</span> <span class="o">=</span> <span class="n">iter_historical_filtered</span><span class="p">(</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">segment</span><span class="o">=</span><span class="s2">"gagnon-1993"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"1993-09"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"1993-09"</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">september</span><span class="p">[[</span><span class="s2">"average_price_mxn"</span><span class="p">,</span> <span class="s2">"adjusted_price_mxn"</span><span class="p">,</span> <span class="s2">"averaging_adjusted"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </code></pre></div>
 <p>The <strong>2011+ extension</strong> keeps the DOF prices and recomputes auditable
 change indicators from the archived price and replacement notices.
@@ -737,22 +838,39 @@ prices from INEGI. The <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo
 is identified by its body, not the agenda entry that calls it May.</p>
 <p>Build the month-by-month extension and its summary from the local
 <code>coverage.csv</code>, <code>monthly/</code>, and <code>replacements/</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">python mxmicrodata/inpc_replication_example.py --archive downloads/inpc --historical</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="go">python mxmicrodata/inpc_replication_example.py --archive downloads/inpc --historical</span>
 </code></pre></div>
 <p><code>--historical</code> also verifies the two <code>csu</code> / <code>csf</code> pairs. It downloads
 any missing Gagnon workspaces before building the export, and records
 their hashes in the same manifest. <code>monthly-summary.csv</code> contains
 unweighted candidate change rates with their denominators; they are not
 official CPI aggregates or the sample used in Gagnon (2009).</p>
+<h3 id="audit-a-monthly-change-rate">Audit a monthly change rate<a class="headerlink" href="#audit-a-monthly-change-rate" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc_replication</span><span class="w"> </span><span class="kn">import</span> <span class="n">iter_dof_panel</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">september</span><span class="p">,</span> <span class="n">october</span> <span class="o">=</span> <span class="n">iter_dof_panel</span><span class="p">(</span><span class="s2">"downloads/inpc"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2026-09"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2026-10"</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">ordinary</span> <span class="o">=</span> <span class="n">october</span><span class="p">[</span><span class="s2">"ordinary_comparable"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">changes</span> <span class="o">=</span> <span class="n">october</span><span class="p">[</span><span class="s2">"price_increase"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">october</span><span class="p">[</span><span class="s2">"price_decrease"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">combined</span> <span class="o">=</span> <span class="n">october</span><span class="p">[</span><span class="s2">"change_denominator"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">events</span> <span class="o">=</span> <span class="n">october</span><span class="p">[</span><span class="s2">"change_or_replacement"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Ordinary increases or decreases:"</span><span class="p">,</span> <span class="n">changes</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">,</span> <span class="n">ordinary</span><span class="p">)</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Changes or eligible replacements:"</span><span class="p">,</span> <span class="n">events</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">,</span> <span class="n">combined</span><span class="p">)</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">october</span><span class="p">[</span><span class="s2">"comparison_status"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+</code></pre></div>
+<p>The ordinary denominator is eligible unlisted quote comparisons; the
+combined denominator also includes eligible matched replacements.
+Use the second ratio only if replacements belong in your estimand.
+The first output from an unfiltered block has no prior month in that
+block, so the example includes September to compute October.</p>
 <h3 id="choose-unfiltered-or-filtered-modern-prices">Choose unfiltered or filtered modern prices<a class="headerlink" href="#choose-unfiltered-or-filtered-modern-prices" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc_replication</span><span class="w"> </span><span class="kn">import</span> <span class="n">dof_averaging_schedule</span><span class="p">,</span> <span class="n">iter_dof_panel</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Each frame contains both versions for the same records.</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">months</span> <span class="o">=</span> <span class="n">iter_dof_panel</span><span class="p">(</span><span class="s2">"downloads/inpc"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2026-09"</span><span class="p">,</span> <span class="n">filtered</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">for</span> <span class="n">month</span> <span class="ow">in</span> <span class="n">months</span><span class="p">:</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">month</span><span class="p">[[</span><span class="s2">"dof_key"</span><span class="p">,</span> <span class="s2">"average_price_mxn"</span><span class="p">,</span> <span class="s2">"adjusted_price_mxn"</span><span class="p">,</span> <span class="s2">"averaging_adjusted"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">schedule</span> <span class="o">=</span> <span class="n">dof_averaging_schedule</span><span class="p">()</span>  <span class="c1"># Basket-specific codes and official source URLs</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc_replication</span><span class="w"> </span><span class="kn">import</span> <span class="n">dof_averaging_schedule</span><span class="p">,</span> <span class="n">iter_dof_panel</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Each frame contains both versions for the same records.</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">months</span> <span class="o">=</span> <span class="n">iter_dof_panel</span><span class="p">(</span><span class="s2">"downloads/inpc"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2026-09"</span><span class="p">,</span> <span class="n">filtered</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">for</span> <span class="n">month</span> <span class="ow">in</span> <span class="n">months</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">month</span><span class="p">[[</span><span class="s2">"dof_key"</span><span class="p">,</span> <span class="s2">"average_price_mxn"</span><span class="p">,</span> <span class="s2">"adjusted_price_mxn"</span><span class="p">,</span> <span class="s2">"averaging_adjusted"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">schedule</span> <span class="o">=</span> <span class="n">dof_averaging_schedule</span><span class="p">()</span>  <span class="c1"># Basket-specific codes and official source URLs</span>
 </code></pre></div>
 <table>
 <thead>
@@ -812,7 +930,7 @@ added, recent filtered estimates and comparison flags can be revised.
 the filter; it does not undo later revisions of the underlying archive
 or recover the historical dates at which notices became available.</p>
 <p>Export monthly paired files, the schedule and both summaries offline:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">python mxmicrodata/inpc_replication_example.py --archive downloads/inpc --filtered</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="go">python mxmicrodata/inpc_replication_example.py --archive downloads/inpc --filtered</span>
 </code></pre></div>
 <p>This writes to a versioned directory such as
 <code>downloads/inpc/gagnon-style-both-2026-10-v2.2/</code>, with a <code>manifest.json</code> of
@@ -827,29 +945,34 @@ comparison is a sensitivity check, not a weighted national frequency.</p>
 <p>To use your own quote-level evidence, attach it with <code>apply_reviews()</code>
 and call <code>adjust_averaging()</code> on the full comparison context <strong>before</strong>
 slicing the result. An <code>exclude</code> review removes comparisons touching
-that quote-month from both versions while retaining the original price.</p>
+that quote-month from both versions while retaining the original price.
+Supply one row per <code>(segment, period, dof_key)</code> in <code>reviews</code>, with a
+nonblank <code>review_evidence</code> and <code>admissibility_class</code> selected from
+<code>individual</code>, <code>store_sample</code>, <code>non_store_sample</code>, <code>variable_weight</code>,
+<code>service</code>, or <code>exclude</code>. Include <code>visits_per_month</code> to use that reviewed
+cadence in <code>adjust_averaging()</code>; other rows remain unreviewed.</p>
 <p>If the export is already on disk, open a month without running the filter
 again:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">october</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"downloads/inpc/gagnon-style-both-2026-10-v2.2/2026-10.csv.gz"</span><span class="p">,</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>                      <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="n">code</span><span class="p">:</span> <span class="s2">"string"</span> <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"city_code"</span><span class="p">,</span> <span class="s2">"generic_code"</span><span class="p">,</span> <span class="s2">"quote_number"</span><span class="p">)})</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">published</span> <span class="o">=</span> <span class="n">october</span><span class="p">[</span><span class="s2">"average_price_mxn"</span><span class="p">]</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">filtered</span> <span class="o">=</span> <span class="n">october</span><span class="p">[</span><span class="s2">"adjusted_price_mxn"</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">october</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"downloads/inpc/gagnon-style-both-2026-10-v2.2/2026-10.csv.gz"</span><span class="p">,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>                      <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="n">code</span><span class="p">:</span> <span class="s2">"string"</span> <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"city_code"</span><span class="p">,</span> <span class="s2">"generic_code"</span><span class="p">,</span> <span class="s2">"quote_number"</span><span class="p">)})</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">published</span> <span class="o">=</span> <span class="n">october</span><span class="p">[</span><span class="s2">"average_price_mxn"</span><span class="p">]</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">filtered</span> <span class="o">=</span> <span class="n">october</span><span class="p">[</span><span class="s2">"adjusted_price_mxn"</span><span class="p">]</span>
 </code></pre></div>
 <h2 id="inegis-monthly-price-export-by-specification">INEGI's monthly price export by specification<a class="headerlink" href="#inegis-monthly-price-export-by-specification" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">prices</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">catalog</span><span class="p">(</span><span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">)</span>  <span class="c1"># separate "city" and "generic" codes</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">available</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">months</span><span class="p">(</span><span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">)</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Months in the export catalogue:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">available</span><span class="p">),</span> <span class="n">available</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">available</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)[</span><span class="s2">"code"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">catalog</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"09"</span><span class="p">,</span> <span class="s2">"014"</span><span class="p">]),</span> <span class="p">[</span><span class="s2">"kind"</span><span class="p">,</span> <span class="s2">"code"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">]])</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">culiacan</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">table</span><span class="p">(</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-10"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-12"</span><span class="p">,</span> <span class="n">cities</span><span class="o">=</span><span class="s2">"09"</span><span class="p">,</span> <span class="n">generics</span><span class="o">=</span><span class="s2">"014"</span><span class="p">,</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">prices</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">catalog</span><span class="p">(</span><span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">)</span>  <span class="c1"># separate "city" and "generic" codes</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">available</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">months</span><span class="p">(</span><span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">)</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Months in the export catalogue:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">available</span><span class="p">),</span> <span class="n">available</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">available</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)[</span><span class="s2">"code"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">catalog</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"09"</span><span class="p">,</span> <span class="s2">"014"</span><span class="p">]),</span> <span class="p">[</span><span class="s2">"kind"</span><span class="p">,</span> <span class="s2">"code"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">]])</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">culiacan</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">table</span><span class="p">(</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-10"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-12"</span><span class="p">,</span> <span class="n">cities</span><span class="o">=</span><span class="s2">"09"</span><span class="p">,</span> <span class="n">generics</span><span class="o">=</span><span class="s2">"014"</span><span class="p">,</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -892,11 +1015,11 @@ source flags such as <code>DESENCADENADO</code>; blanks in price are not zeros.<
 <p>Use <code>iter_tables()</code> for many cities, codes, or months. It partitions
 requests that exceed INEGI's 200,000-row export limit, saves original CSVs
 when a directory is given, and yields one DataFrame at a time.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">prices</span><span class="o">.</span><span class="n">iter_tables</span><span class="p">(</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-08"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-09"</span><span class="p">,</span> <span class="n">cities</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">generics</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">):</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="c1"># Process or store one batch at a time.</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"period"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">prices</span><span class="o">.</span><span class="n">iter_tables</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">basket</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-08"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-09"</span><span class="p">,</span> <span class="n">cities</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">generics</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">):</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="c1"># Process or store one batch at a time.</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"period"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span>
 </code></pre></div>
 <p>To cover the complete published history, run this pattern separately for
 each basket using the endpoints of <code>prices.months(basket=basket)</code>. The
@@ -926,13 +1049,13 @@ along with each sampled establishment's chain, trade name and address.
 Its sample is not the INPC sample; the two cannot be joined at the store
 level using the public INPC export.</p>
 <h2 id="official-general-cpi-indices">Official general CPI indices<a class="headerlink" href="#official-general-cpi-indices" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc_indices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span> <span class="k">as</span> <span class="n">IndexClient</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">indices</span> <span class="o">=</span> <span class="n">IndexClient</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">)</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">regional</span> <span class="o">=</span> <span class="n">indices</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"region"</span><span class="p">,</span> <span class="n">start_year</span><span class="o">=</span><span class="mi">2018</span><span class="p">,</span> <span class="n">end_year</span><span class="o">=</span><span class="mi">2026</span><span class="p">)</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">states</span> <span class="o">=</span> <span class="n">indices</span><span class="o">.</span><span class="n">table</span><span class="p">(</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">level</span><span class="o">=</span><span class="s2">"state"</span><span class="p">,</span> <span class="n">areas</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">"semimonthly"</span><span class="p">,</span> <span class="n">start_year</span><span class="o">=</span><span class="mi">2024</span><span class="p">,</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.inpc_indices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span> <span class="k">as</span> <span class="n">IndexClient</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">indices</span> <span class="o">=</span> <span class="n">IndexClient</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/inpc"</span><span class="p">)</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">regional</span> <span class="o">=</span> <span class="n">indices</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"region"</span><span class="p">,</span> <span class="n">start_year</span><span class="o">=</span><span class="mi">2018</span><span class="p">,</span> <span class="n">end_year</span><span class="o">=</span><span class="mi">2026</span><span class="p">)</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">states</span> <span class="o">=</span> <span class="n">indices</span><span class="o">.</span><span class="n">table</span><span class="p">(</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">level</span><span class="o">=</span><span class="s2">"state"</span><span class="p">,</span> <span class="n">areas</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">"semimonthly"</span><span class="p">,</span> <span class="n">start_year</span><span class="o">=</span><span class="mi">2024</span><span class="p">,</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">)</span>
 </code></pre></div>
 <p><code>level=</code> accepts <code>national</code>, <code>region</code>, <code>state</code>, <code>city</code>, and <code>city_size</code>;
 <code>frequency=</code> accepts <code>monthly</code> or <code>semimonthly</code>. Regions are Frontera norte,
@@ -948,11 +1071,11 @@ itself. <code>raw()</code> accepts one area or a previously downloaded CSV.
 <code>end_year</code> defaults to <code>start_year</code> when omitted. Monthly observations
 use the last day of the month for <code>period_end</code>; semimonthly observations
 use day 15 or the last day and carry <code>half_month</code> equal to 1 or 2.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">regional</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"area_name"</span><span class="p">,</span> <span class="s2">"series_id"</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">first</span><span class="o">=</span><span class="p">(</span><span class="s2">"period_end"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="n">last</span><span class="o">=</span><span class="p">(</span><span class="s2">"period_end"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">rows_with_index</span><span class="o">=</span><span class="p">(</span><span class="s2">"index"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">regional</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"area_name"</span><span class="p">,</span> <span class="s2">"series_id"</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">first</span><span class="o">=</span><span class="p">(</span><span class="s2">"period_end"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="n">last</span><span class="o">=</span><span class="p">(</span><span class="s2">"period_end"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">rows_with_index</span><span class="o">=</span><span class="p">(</span><span class="s2">"index"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">))</span>
 </code></pre></div>
 
 
@@ -989,7 +1112,7 @@ use day 15 or the last day and carry <code>half_month</code> equal to 1 or 2.</p
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../ENCO/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Consumer confidence (ENCO)">
+          <a href="../CENSUS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Population census (ITER and AGEB)">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -999,7 +1122,7 @@ use day 15 or the last day and carry <code>half_month</code> equal to 1 or 2.</p
                 Previous
               </span>
               <div class="md-ellipsis">
-                Consumer confidence (ENCO)
+                Population census (ITER and AGEB)
               </div>
             </div>
           </a>

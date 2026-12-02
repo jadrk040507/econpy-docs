@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://jadrk040507.github.io/econpy-docs/mxmicrodata/MICRODATA/">
       
       
-        <link rel="prev" href="../">
+        <link rel="prev" href="../catalog/">
       
       
         <link rel="next" href="../PANELS/">
@@ -236,6 +236,8 @@
         <summary>On this page</summary>
         <ul class="md-nav__list">
           
+            <li><a class="docs-nav__link" href="#choose-raw-fields-harmonized-fields-or-a-join">Choose raw fields, harmonized fields, or a join</a></li>
+          
             <li><a class="docs-nav__link" href="#enoe-employment-and-occupation">ENOE · Employment and occupation</a></li>
           
             <li><a class="docs-nav__link" href="#enigh-household-income-and-expenditure-new-series">ENIGH · Household income and expenditure, New Series</a></li>
@@ -353,7 +355,15 @@
     
       <li>
         <a class="docs-nav__link" href="../">
-          mxmicrodata
+          mxmicrodata overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release and field catalogues
         </a>
       </li>
     
@@ -384,6 +394,14 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../CENSUS/">
+          Population census (ITER and AGEB)
+        </a>
+      </li>
+    
+  
+    
+      <li>
         <a class="docs-nav__link" href="../INPC/">
           Consumer prices (INPC)
         </a>
@@ -394,6 +412,14 @@
       <li>
         <a class="docs-nav__link" href="../SAIC/">
           Economic census (SAIC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          mxmicrodata API reference
         </a>
       </li>
     
@@ -451,6 +477,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#choose-raw-fields-harmonized-fields-or-a-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose raw fields, harmonized fields, or a join
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#enoe-employment-and-occupation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -458,6 +495,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="ENOE · Employment and occupation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reproduce-a-quarterly-employment-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce a quarterly employment count
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -523,6 +577,37 @@ reviewed mappings listed by <code>crosswalk()</code>. Releases can be stacked bu
 never linked respondent by respondent. Where no mapping has been verified,
 the column remains original text under a release-specific name, or can be
 read unchanged through <code>raw()</code>.</p>
+<h3 id="choose-raw-fields-harmonized-fields-or-a-join">Choose raw fields, harmonized fields, or a join<a class="headerlink" href="#choose-raw-fields-harmonized-fields-or-a-join" title="Permanent link">&para;</a></h3>
+<p>Use <code>columns=</code> for original mnemonics and <code>variables=</code> for reviewed
+output names. Include both identifiers and analysis fields when reading
+raw tables for a join. Use tables from the same release, check each
+key's uniqueness and the expected cardinality, then inspect unmatched
+rows. Keep instrument-specific missing and skip codes separate from
+recorded zeros.</p>
+<p>For example, attach the <code>upm</code> from the ENOE 2026 Q2 dwelling table to
+person roster rows. This adds a published dwelling attribute and keeps
+one row per roster record. If INEGI's endpoint is unavailable, download
+the official quarter archive through the program page and pass its path
+to both <code>raw()</code> calls.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">release</span> <span class="o">=</span> <span class="s2">"2026Q2"</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">dwelling_key</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cve_ent"</span><span class="p">,</span> <span class="s2">"con"</span><span class="p">,</span> <span class="s2">"v_sel"</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">,</span> <span class="s2">"mes_cal"</span><span class="p">]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">person_key</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="s2">"n_hog"</span><span class="p">,</span> <span class="s2">"h_mud"</span><span class="p">,</span> <span class="s2">"n_ren"</span><span class="p">]</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">dwelling</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="n">release</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"viv"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="s2">"upm"</span><span class="p">])</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">roster</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="n">release</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">person_key</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">if</span> <span class="n">dwelling</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">dwelling_key</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="n">roster</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">person_key</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Check the published keys before joining."</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">joined</span> <span class="o">=</span> <span class="n">roster</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">dwelling</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">dwelling_key</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">,</span> <span class="n">indicator</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">joined</span><span class="p">[</span><span class="s2">"_merge"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+</code></pre></div>
+<p>Check the key against the relationship diagram for the release you use.
+Inspect blanks or unmatched keys before applying an estimation filter.
+For stacks with multiple releases, include the release code in the key.</p>
 <h2 id="enoe-employment-and-occupation">ENOE · Employment and occupation<a class="headerlink" href="#enoe-employment-and-occupation" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -601,6 +686,18 @@ read unchanged through <code>raw()</code>.</p>
   choice of weights. See the <a href="../PANELS/#enoe-rotating-dwelling-sample">separate ENOE linkage reader</a>
   for candidate links between consecutive quarters.</li>
 </ul>
+<h3 id="reproduce-a-quarterly-employment-count">Reproduce a quarterly employment count<a class="headerlink" href="#reproduce-a-quarterly-employment-count" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">labor</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s2">"enoe"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="s2">"2026Q2"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sdem"</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">,</span> <span class="s2">"informal_main_job"</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">],</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">employed</span> <span class="o">=</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"employment_status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"employed"</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">informal</span> <span class="o">=</span> <span class="n">labor</span><span class="p">[</span><span class="s2">"informal_main_job"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">labor</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">employed</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>             <span class="c1"># 60,040,094</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">labor</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">employed</span> <span class="o">&amp;</span> <span class="n">informal</span><span class="p">,</span> <span class="s2">"quarter_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>  <span class="c1"># 33,083,675</span>
+</code></pre></div>
+<p>These are expansion-weighted point totals. Use the appropriate design
+strata and PSUs to estimate standard errors.</p>
 <h2 id="enigh-household-income-and-expenditure-new-series">ENIGH · Household income and expenditure, New Series<a class="headerlink" href="#enigh-household-income-and-expenditure-new-series" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -654,18 +751,18 @@ and 77,864 in the original <a href="https://www.inegi.org.mx/contenidos/saladepr
 These are not a real-income growth comparison.</p>
 <p>To reproduce those household-weighted means, compute a separate
 denominator for each release after excluding missing incomes or weights:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">households</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">)</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2022"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"concentradohogar"</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">],</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">complete</span> <span class="o">=</span> <span class="n">households</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">])</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">weighted</span> <span class="o">=</span> <span class="n">complete</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">weighted_income</span><span class="o">=</span><span class="n">complete</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">]</span> <span class="o">*</span> <span class="n">complete</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">],</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">totals</span> <span class="o">=</span> <span class="n">weighted</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)[[</span><span class="s2">"weighted_income"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">((</span><span class="n">totals</span><span class="p">[</span><span class="s2">"weighted_income"</span><span class="p">]</span> <span class="o">/</span> <span class="n">totals</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">households</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">download_dir</span><span class="o">=</span><span class="s2">"downloads/microdata"</span><span class="p">)</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="s2">"enigh"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2022"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"concentradohogar"</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">],</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">complete</span> <span class="o">=</span> <span class="n">households</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">])</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">weighted</span> <span class="o">=</span> <span class="n">complete</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">weighted_income</span><span class="o">=</span><span class="n">complete</span><span class="p">[</span><span class="s2">"quarterly_current_income_mxn"</span><span class="p">]</span> <span class="o">*</span> <span class="n">complete</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">],</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">totals</span> <span class="o">=</span> <span class="n">weighted</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)[[</span><span class="s2">"weighted_income"</span><span class="p">,</span> <span class="s2">"survey_weight"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nb">print</span><span class="p">((</span><span class="n">totals</span><span class="p">[</span><span class="s2">"weighted_income"</span><span class="p">]</span> <span class="o">/</span> <span class="n">totals</span><span class="p">[</span><span class="s2">"survey_weight"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">())</span>
 </code></pre></div>
 <p>This estimates means, not sampling variances. Use the official survey
 design information for standard errors.</p>
@@ -731,6 +828,14 @@ especially the sampling design and sample error appendices. This is a
 cross-section, not a panel. The package reads INSP's public release only;
 the <a href="https://mics.unicef.org/surveys">global UNICEF MICS catalog</a> has its
 own access terms and is not automated.</p>
+<p>To inspect a module's harmonized identifiers and weight before pulling
+questionnaire items, use its crosswalk:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata</span><span class="w"> </span><span class="kn">import</span> <span class="n">crosswalk</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">rules</span> <span class="o">=</span> <span class="n">crosswalk</span><span class="p">(</span><span class="s2">"enim"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"cd"</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">rules</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rules</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"person_line"</span><span class="p">,</span> <span class="s2">"module_weight"</span><span class="p">]),</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>                <span class="p">[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"source_codes"</span><span class="p">,</span> <span class="s2">"comparability"</span><span class="p">]])</span>
+</code></pre></div>
 <h2 id="ensanut-continua-health-and-nutrition">ENSANUT Continua · Health and nutrition<a class="headerlink" href="#ensanut-continua-health-and-nutrition" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -785,6 +890,15 @@ standardizes the first weight and height measures and their missing codes;
 <code>published_bmi</code> is the source BMI, without recalculation or implausibility
 screening. Additional INSP modules such as biomarkers or food-frequency
 files are not currently included.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">adults</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">harmonized</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="s2">"ensanut"</span><span class="p">,</span> <span class="n">release</span><span class="o">=</span><span class="p">[</span><span class="s2">"2023"</span><span class="p">,</span> <span class="s2">"2024"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"adultos"</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"reported_diabetes"</span><span class="p">,</span> <span class="s2">"reported_hypertension"</span><span class="p">,</span> <span class="s2">"module_weight"</span><span class="p">],</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">adults</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)[</span><span class="s2">"reported_diabetes"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+<p>The count shows code coverage and missingness, not weighted prevalence.
+Keep the pregnancy-only category separate when defining a numerator and
+apply the module's eligibility and weighting rules.</p>
 
 
 
@@ -820,7 +934,7 @@ files are not currently included.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: mxmicrodata">
+          <a href="../catalog/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Release and field catalogues">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -830,7 +944,7 @@ files are not currently included.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                mxmicrodata
+                Release and field catalogues
               </div>
             </div>
           </a>

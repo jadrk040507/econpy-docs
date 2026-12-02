@@ -16,7 +16,7 @@
         <link rel="prev" href="../INPC/">
       
       
-        <link rel="next" href="../../license/">
+        <link rel="next" href="../REFERENCE/">
       
       
         
@@ -349,7 +349,15 @@
     
       <li>
         <a class="docs-nav__link" href="../">
-          mxmicrodata
+          mxmicrodata overview
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../catalog/">
+          Release and field catalogues
         </a>
       </li>
     
@@ -380,6 +388,14 @@
   
     
       <li>
+        <a class="docs-nav__link" href="../CENSUS/">
+          Population census (ITER and AGEB)
+        </a>
+      </li>
+    
+  
+    
+      <li>
         <a class="docs-nav__link" href="../INPC/">
           Consumer prices (INPC)
         </a>
@@ -390,6 +406,14 @@
       <li>
         <a class="docs-nav__link" href="./" aria-current="page">
           Economic census (SAIC)
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="docs-nav__link" href="../REFERENCE/">
+          mxmicrodata API reference
         </a>
       </li>
     
@@ -454,6 +478,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Check available measures and coverage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#select-totals-industries-and-strata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select totals, industries, and strata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -540,6 +581,37 @@ nonmissing values of a selected measure:</p>
 even when two levels display the same code. Use <code>year=</code> with <code>raw()</code> or
 <code>dictionary()</code> and <code>years=</code> with <code>table()</code>; both take economic reference
 years rather than the census edition.</p>
+<h3 id="select-totals-industries-and-strata">Select totals, industries, and strata<a class="headerlink" href="#select-totals-industries-and-strata" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Selection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is the published national total?</td>
+<td><code>level="national"</code> with <code>states="all"</code> and the default <code>industries="total"</code>, <code>strata="total"</code></td>
+</tr>
+<tr>
+<td>What does INEGI publish for a given state?</td>
+<td><code>level="state"</code>, <code>states="01"</code> (or a list of state codes)</td>
+</tr>
+<tr>
+<td>What is reported for manufacturing?</td>
+<td><code>industries="31-33"</code>, <code>industry_level="sector"</code></td>
+</tr>
+<tr>
+<td>Which establishment strata appear in the file?</td>
+<td><code>strata="all"</code> to inspect separate rows; use a specific stratum for a nonoverlapping comparison</td>
+</tr>
+</tbody>
+</table>
+<p>Select published totals rather than adding rows from overlapping
+classification levels or size strata. A <code>variables=</code> selection accepts
+original mnemonics (for example, <code>"A131A"</code>) as well as package aliases
+(<code>"gross_census_value_added_million_mxn"</code>).</p>
 <h2 id="attach-municipal-context-to-iter-or-ageb">Attach municipal context to ITER or AGEB<a class="headerlink" href="#attach-municipal-context-to-iter-or-ageb" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.census</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span> <span class="k">as</span> <span class="n">CensusClient</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mxmicrodata.saic</span><span class="w"> </span><span class="kn">import</span> <span class="n">attach_context</span>
@@ -557,6 +629,11 @@ guarantee unchanged boundaries; validate geographic correspondence
 separately when comparing releases. On locality, AGEB or block rows,
 <code>saic_</code> columns describe the municipality and repeat within it. They are
 <strong>not</strong> local values and must not be summed across smaller areas.</p>
+<p>Audit the match before analysis with
+<code>combined.groupby("year")["saic_matched"].agg(["size", "sum"])</code>.
+For a municipal-level analysis, use an ITER table with
+<code>level="municipality"</code> instead of counting repeated SAIC values on
+smaller areas.</p>
 
 
 
@@ -609,13 +686,13 @@ separately when comparing releases. On locality, AGEB or block rows,
         
         
           
-          <a href="../../license/" class="md-footer__link md-footer__link--next" aria-label="Next: License">
+          <a href="../REFERENCE/" class="md-footer__link md-footer__link--next" aria-label="Next: mxmicrodata API reference">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                License
+                mxmicrodata API reference
               </div>
             </div>
             <div class="md-footer__button md-icon">

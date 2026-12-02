@@ -2,66 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/data/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/install/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/license/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/inegipy/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/banxicopy/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/fredpy/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/wdipy/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/pwtpy/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/oecdpy/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/mxmicrodata/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/mxmicrodata/MICRODATA/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/mxmicrodata/PANELS/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/mxmicrodata/ENCO/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/mxmicrodata/INPC/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://jadrk040507.github.io/econpy-docs/mxmicrodata/SAIC/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://jadrk040507.github.io/econpy-docs/mxmicrodata/CENSUS/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://jadrk040507.github.io/econpy-docs/mxmicrodata/REFERENCE/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://jadrk040507.github.io/econpy-docs/mxmicrodata/catalog/</loc>
+         <lastmod>2026-12-02</lastmod>
     </url>
 </urlset>

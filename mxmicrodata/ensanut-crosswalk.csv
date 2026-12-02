@@ -1,0 +1,119 @@
+survey,release,table,variable,source_codes,measure,comparability,descriptor
+ensanut,2023,hogar,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,hogar,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,hogar,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,hogar,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,hogar,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,hogar,household_size,num_int,recorded number of household members,,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2024,hogar,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,hogar,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,hogar,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,hogar,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,hogar,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,hogar,household_size,num_int,recorded number of household members,,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2023,integrantes,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,integrantes,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,integrantes,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,integrantes,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,integrantes,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,integrantes,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,integrantes,age_years,h0303,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,integrantes,sex,h0302,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2024,integrantes,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,integrantes,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,integrantes,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,integrantes,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,integrantes,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,integrantes,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,integrantes,age_years,h0303,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,integrantes,sex,h0302,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2023,menores,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,menores,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,menores,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,menores,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,menores,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,menores,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,menores,age_years,edad,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,menores,sex,sexo,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2024,menores,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,menores,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,menores,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,menores,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,menores,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,menores,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,menores,age_years,edad,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,menores,sex,sexo,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2023,adolescentes,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adolescentes,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adolescentes,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adolescentes,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adolescentes,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adolescentes,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adolescentes,age_years,edad,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adolescentes,sex,sexo,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2024,adolescentes,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adolescentes,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adolescentes,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adolescentes,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adolescentes,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adolescentes,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adolescentes,age_years,edad,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adolescentes,sex,sexo,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2023,adultos,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adultos,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adultos,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adultos,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adultos,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adultos,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adultos,age_years,edad,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adultos,sex,sexo,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adultos,reported_diabetes,a0301,category,Ever told by a doctor; pregnancy-only diagnosis is kept separate.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,adultos,reported_hypertension,a0401,category,Ever told by a doctor; pregnancy-only diagnosis is kept separate.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2024,adultos,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adultos,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adultos,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adultos,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adultos,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adultos,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adultos,age_years,edad,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adultos,sex,sexo,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adultos,reported_diabetes,a0301,category,Ever told by a doctor; pregnancy-only diagnosis is kept separate.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,adultos,reported_hypertension,a0401,category,Ever told by a doctor; pregnancy-only diagnosis is kept separate.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2023,utilizadores,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,utilizadores,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,utilizadores,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,utilizadores,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,utilizadores,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,utilizadores,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,utilizadores,age_years,edad,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,utilizadores,sex,sexo,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2024,utilizadores,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,utilizadores,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,utilizadores,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,utilizadores,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,utilizadores,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,utilizadores,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,utilizadores,age_years,edad,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,utilizadores,sex,sexo,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2023,antropometria,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,age_years,h0303,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,sex,h0302,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,first_measured_weight_kg,an01_1,kg,First measurement; 222.22 means not measured.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,first_measured_height_cm,an04_1,cm,First measurement; 222.2 means not measured.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2023,antropometria,published_bmi,imc,kg/m²,Published value; no plausibility reclassification.,https://ensanut.insp.mx/encuestas/ensanutcontinua2023/descargas.php
+ensanut,2024,antropometria,household_id,FOLIO_I,household identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,psu_code,upm,primary sampling unit,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,selection_stratum_code,est_sel,selection stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,urban_rural_stratum_code,estrato,urban/rural stratum,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,module_weight,ponde_f,weight,Use the weight for this module and release; not pooled.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,person_id,FOLIO_INT,member identifier,"Use only within this survey, release, and the documented sample or module.",https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,age_years,h0303,years,Roster age of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,sex,h0302,recorded sex,Roster sex of the selected member.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,first_measured_weight_kg,an01_1,kg,First measurement; 222.22 means not measured.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,first_measured_height_cm,an04_1,cm,First measurement; 222.2 means not measured.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
+ensanut,2024,antropometria,published_bmi,imc,kg/m²,Published value; no plausibility reclassification.,https://ensanut.insp.mx/encuestas/ensanutcontinua2024/descargas.php
